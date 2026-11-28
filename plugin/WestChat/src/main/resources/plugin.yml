@@ -4,7 +4,7 @@ main: it.westsmp.chat.WestChat
 api-version: '1.21'
 description: Chat in piccole maiuscole, menzioni, antispam e annunci
 authors: [Adryh01]
-softdepend: [LPC, Essentials]
+softdepend: [LPC, Essentials, WestBenvenuto]
 commands:
   pulisci:
     description: Pulisce la chat

@@ -4,7 +4,7 @@ main: it.westsmp.casse.WestCasse
 api-version: '1.21'
 description: Casse e chiavi di WestSMP
 authors: [Adryh01]
-softdepend: [Vault, Essentials, LuckPerms]
+softdepend: [Vault, Essentials, LuckPerms, WestKit]
 commands:
   casse:
     description: Anteprima dei premi

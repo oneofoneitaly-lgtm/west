@@ -12,6 +12,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Statistic;
 import org.bukkit.World;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
@@ -47,7 +48,7 @@ public final class WestClassifiche extends WestPlugin implements Listener {
             String tipo = a.length > 0 ? a[0].toLowerCase(java.util.Locale.ROOT) : "soldi";
             apri(p, TIPI.contains(tipo) ? tipo : "soldi");
         }, (s, a) -> a.length == 1 ? TIPI : List.of());
-        comandoGiocatore("ologramma", this::ologramma, (s, a) -> {
+        comando("ologramma", this::ologramma, (s, a) -> {
             if (a.length == 1) {
                 return List.of("crea", "rimuovi");
             }
@@ -205,18 +206,42 @@ public final class WestClassifiche extends WestPlugin implements Listener {
         }
     }
 
-    private void ologramma(Player p, String[] args) {
-        if (args.length == 2 && args[0].equalsIgnoreCase("crea") && TIPI.contains(args[1])) {
-            String id = "o" + System.currentTimeMillis();
-            Location l = p.getLocation().add(0, 1, 0);
-            String base = "ologrammi." + id + ".";
-            dati.yml().set(base + "tipo", args[1]);
-            dati.yml().set(base + "mondo", l.getWorld().getName());
-            dati.yml().set(base + "x", l.getX());
-            dati.yml().set(base + "y", l.getY());
-            dati.yml().set(base + "z", l.getZ());
-            dati.salva();
-            disegnaOlogrammi();
+    private void crea(String id, String tipo, Location l) {
+        String base = "ologrammi." + id + ".";
+        dati.yml().set(base + "tipo", tipo);
+        dati.yml().set(base + "mondo", l.getWorld().getName());
+        dati.yml().set(base + "x", l.getX());
+        dati.yml().set(base + "y", l.getY());
+        dati.yml().set(base + "z", l.getZ());
+        dati.salva();
+        TextDisplay vecchio = ologrammi.remove(id);
+        if (vecchio != null) {
+            vecchio.remove();
+        }
+        disegnaOlogrammi();
+    }
+
+    private void ologramma(CommandSender sender, String[] args) {
+        // /ologramma crea TIPO MONDO X Y Z: usata anche da WestLobby
+        if (args.length == 6 && args[0].equalsIgnoreCase("crea") && TIPI.contains(args[1])) {
+            World mondo = getServer().getWorld(args[2]);
+            try {
+                Location punto = new Location(mondo, Double.parseDouble(args[3]),
+                        Double.parseDouble(args[4]), Double.parseDouble(args[5]));
+                if (mondo != null) {
+                    // stesso nome per lo stesso punto: rifarlo non crea doppioni
+                    crea("f_" + args[1] + "_" + args[2], args[1], punto);
+                    invia(sender, "ologramma-creato");
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                // coordinate scritte male: si mostra l'uso
+            }
+            invia(sender, "uso-ologramma");
+        } else if (!(sender instanceof Player p)) {
+            invia(sender, "uso-ologramma");
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("crea") && TIPI.contains(args[1])) {
+            crea("o" + System.currentTimeMillis(), args[1], p.getLocation().add(0, 1, 0));
             invia(p, "ologramma-creato");
         } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
             ConfigurationSection s = dati.yml().getConfigurationSection("ologrammi");

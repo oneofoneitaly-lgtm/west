@@ -1,0 +1,27 @@
+name: WestKit
+version: '${version}'
+main: it.westsmp.kit.WestKit
+api-version: '1.21'
+description: Kit a tempo e kit delle casse di WestSMP
+authors: [Adryh01]
+# così /kit è questo e non quello di Essentials
+loadbefore: [Essentials]
+commands:
+  kit:
+    description: Ritira i tuoi kit
+    aliases: [kits]
+    permission: westkit.usa
+  westkit:
+    description: Ricarica il plugin
+    permission: westkit.admin
+permissions:
+  westkit.usa:
+    default: true
+  westkit.admin:
+    default: op
+  westkit.vip:
+    default: op
+  westkit.westside:
+    default: op
+  westkit.infernal:
+    default: op

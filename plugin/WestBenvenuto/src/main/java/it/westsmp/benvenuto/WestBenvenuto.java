@@ -1,6 +1,7 @@
 package it.westsmp.benvenuto;
 
 import it.westsmp.common.ComandoReload;
+import it.westsmp.common.Link;
 import it.westsmp.common.WestPlugin;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -26,8 +27,8 @@ public final class WestBenvenuto extends WestPlugin implements Listener {
     protected void avvia() {
         getServer().getPluginManager().registerEvents(this, this);
         comando("regole", semplice(sender -> righe("regole").forEach(sender::sendMessage)));
-        comando("discord", semplice(sender -> invia(sender, "link-discord")));
-        comando("sito", semplice(sender -> invia(sender, "link-sito")));
+        comando("discord", semplice(sender -> link(sender, "link-discord")));
+        comando("sito", semplice(sender -> link(sender, "link-sito")));
         comando("westbenvenuto", new ComandoReload(this));
     }
 
@@ -71,6 +72,16 @@ public final class WestBenvenuto extends WestPlugin implements Listener {
         event.motd(testo(getConfig().getString("motd.riga1"))
                 .append(Component.newline())
                 .append(testo(getConfig().getString("motd.riga2"))));
+    }
+
+    private void link(CommandSender sender, String chiave) {
+        String testo = Link.inserisci(getConfig().getString("messaggi." + chiave, ""),
+                getConfig().getString("link.discord"), getConfig().getString("link.sito"));
+        if (testo == null) {
+            invia(sender, "link-mancante");
+        } else {
+            sender.sendMessage(testo(testo));
+        }
     }
 
     private void daiKit(Player p) {

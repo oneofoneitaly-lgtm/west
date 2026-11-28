@@ -1,0 +1,5 @@
+# Il mondo di gioco usa il tema West di WestLobby (vale solo per i pezzi di mondo nuovi).
+# Il server aggiunge da solo le altre impostazioni al primo avvio.
+worlds:
+  world:
+    generator: WestLobby

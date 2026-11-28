@@ -1,5 +1,5 @@
 # WestCombat
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -46,6 +46,14 @@ comandi-bloccati:
   - zainetto
   - backpack
   - sell
+  - lobby
+  - hub
+  - kit
+  - kits
+  - ekit
+  - fly
+  - efly
+  - volo
 
 messaggi:
   inizio: "<prefisso><red>Sei in combattimento! <gray>Non uscire dal server."

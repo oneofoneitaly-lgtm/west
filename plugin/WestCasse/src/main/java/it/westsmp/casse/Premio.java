@@ -8,7 +8,7 @@ import java.util.Map;
 
 /** Un possibile premio di una cassa, letto dal config. */
 record Premio(String nome, int peso, Material icona, int quantita, boolean oggetto, double soldi,
-              List<String> comandi, boolean annuncia) {
+              List<String> comandi, boolean annuncia, String kit) {
 
     /** null se la voce del config non è valida. */
     static Premio leggi(Map<?, ?> voce) {
@@ -20,6 +20,11 @@ record Premio(String nome, int peso, Material icona, int quantita, boolean ogget
         if (voce.get("comandi") instanceof List<?> lista) {
             lista.forEach(c -> comandi.add(String.valueOf(c)));
         }
+        // un kit lo consegna WestKit, che lo mette da parte se l'inventario è pieno
+        String kit = voce.get("kit") == null ? null : String.valueOf(voce.get("kit"));
+        if (kit != null) {
+            comandi.add("westkit:kit dai {player} " + kit);
+        }
         int peso = numero(voce.get("peso"), 0);
         double soldi = numero(voce.get("soldi"), 0);
         if (peso <= 0 || icona == null || (materiale == null && soldi <= 0 && comandi.isEmpty())) {
@@ -28,7 +33,7 @@ record Premio(String nome, int peso, Material icona, int quantita, boolean ogget
         int quantita = Math.max(1, numero(voce.get("quantita"), 1));
         String nome = voce.get("nome") == null ? null : String.valueOf(voce.get("nome"));
         return new Premio(nome, peso, icona, quantita, materiale != null, soldi, comandi,
-                Boolean.TRUE.equals(voce.get("annuncia")));
+                Boolean.TRUE.equals(voce.get("annuncia")), kit);
     }
 
     private static int numero(Object o, int altrimenti) {

@@ -385,7 +385,7 @@ def inventari():
     h = tela(133); griglia(h, 43, 19, 5, 1); inventario_giocatore(h, 50); out['hopper'] = h
     return out
 
-SLOT_MENU = [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 38, 39, 40, 41, 42]
+SLOT_MENU = [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
 
 def sfondo_menu():
     """Parte alta del menu /menu (5 righe): 176x107, sopra la texture della cassa."""

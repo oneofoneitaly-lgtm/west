@@ -1,5 +1,5 @@
 # WestMenu - slot da 0 a (righe*9 - 1)
-versione: 3
+versione: 4
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -234,6 +234,24 @@ oggetti:
     descrizione:
       - "<yellow>▸ Clicca"
     comando: "regole"
+  kit:
+    slot: 37
+    materiale: IRON_CHESTPLATE
+    nome: "<green><bold>Kit"
+    descrizione:
+      - "<gray>I tuoi kit a tempo"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "kit"
+  lobby:
+    slot: 43
+    materiale: GRASS_BLOCK
+    nome: "<yellow><bold>Lobby"
+    descrizione:
+      - "<gray>Torna sull'isola"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "lobby"
   discord:
     slot: 42
     materiale: BLUE_DYE

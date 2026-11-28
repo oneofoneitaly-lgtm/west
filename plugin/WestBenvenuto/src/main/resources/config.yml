@@ -1,6 +1,13 @@
 # WestBenvenuto - colori in formato MiniMessage (<gold>, <#ff9a3c>, <gradient:...>)
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# I VOSTRI LINK: usati da /discord, /sito e dagli annunci automatici.
+# Finché sono vuoti gli annunci che li contengono non partono.
+link:
+  discord: ""   # es. "https://discord.gg/abc123"
+  sito: ""      # es. "https://www.westsmp.it"
 
 # Testo mostrato nella lista server (2 righe)
 motd:
@@ -25,8 +32,9 @@ messaggi:
   entrata: "<dark_gray>[<green>+<dark_gray>] <white><giocatore> <gray>è entrato nel server"
   uscita: "<dark_gray>[<red>-<dark_gray>] <white><giocatore> <gray>è uscito dal server"
   primo-ingresso: "<prefisso><yellow>Diamo il benvenuto a <white><giocatore><yellow>! <gray>(giocatore n° <white><numero><gray>)"
-  link-discord: "<prefisso><gray>Il nostro Discord: <click:open_url:'https://discord.gg/IL-TUO-LINK'><#7289da><underlined>https://discord.gg/IL-TUO-LINK</underlined></click>"
-  link-sito: "<prefisso><gray>Il nostro sito: <click:open_url:'https://www.example.com'><aqua><underlined>https://www.example.com</underlined></click>"
+  link-discord: "<prefisso><gray>Il nostro Discord: <click:open_url:'{discord}'><#7289da><underlined>{discord}</underlined></click>"
+  link-sito: "<prefisso><gray>Il nostro sito: <click:open_url:'{sito}'><aqua><underlined>{sito}</underlined></click>"
+  link-mancante: "<prefisso><gray>Questo link non è ancora disponibile."
 
 benvenuto-privato:
   - " "

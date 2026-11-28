@@ -1,0 +1,222 @@
+# WestKit - dopo le modifiche: /westkit reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# ogni-ore: 0 = il kit si vince solo nelle casse; più di 0 = si ritira con /kit
+# permesso: chi può ritirarlo (dato ai ranghi da WestRanghi)
+# oggetti: "MATERIALE:quantità incantesimo:livello"
+kit:
+  vip:
+    nome: "<green><bold>Kit VIP"
+    icona: EMERALD
+    ogni-ore: 12
+    permesso: westkit.vip
+    oggetti:
+      - "IRON_HELMET protection:2 unbreaking:2"
+      - "IRON_CHESTPLATE protection:2 unbreaking:2"
+      - "IRON_LEGGINGS protection:2 unbreaking:2"
+      - "IRON_BOOTS protection:2 unbreaking:2"
+      - "IRON_SWORD sharpness:2"
+      - "IRON_PICKAXE efficiency:3 unbreaking:2"
+      - "IRON_AXE efficiency:2"
+      - "BOW power:1"
+      - "ARROW:32"
+      - "COOKED_BEEF:32"
+      - "GOLDEN_APPLE:4"
+      - "TORCH:32"
+  westside:
+    nome: "<gold><bold>Kit Westside"
+    icona: GOLD_INGOT
+    ogni-ore: 24
+    permesso: westkit.westside
+    oggetti:
+      - "DIAMOND_HELMET protection:1"
+      - "DIAMOND_CHESTPLATE protection:1"
+      - "DIAMOND_LEGGINGS protection:1"
+      - "DIAMOND_BOOTS protection:1"
+      - "DIAMOND_SWORD sharpness:2"
+      - "DIAMOND_PICKAXE efficiency:3 fortune:1"
+      - "DIAMOND_AXE efficiency:3"
+      - "BOW power:2"
+      - "SHIELD unbreaking:2"
+      - "ARROW:64"
+      - "COOKED_BEEF:48"
+      - "GOLDEN_APPLE:8"
+      - "ENDER_PEARL:8"
+      - "EXPERIENCE_BOTTLE:16"
+  infernal:
+    nome: "<red><bold>Kit Infernal"
+    icona: BLAZE_POWDER
+    ogni-ore: 48
+    permesso: westkit.infernal
+    oggetti:
+      - "DIAMOND_HELMET protection:3 unbreaking:3"
+      - "DIAMOND_CHESTPLATE protection:3 unbreaking:3"
+      - "DIAMOND_LEGGINGS protection:3 unbreaking:3"
+      - "DIAMOND_BOOTS protection:3 unbreaking:3"
+      - "DIAMOND_SWORD sharpness:4 unbreaking:3 fire_aspect:1"
+      - "DIAMOND_PICKAXE efficiency:4 fortune:2 unbreaking:3"
+      - "DIAMOND_AXE efficiency:4 unbreaking:3"
+      - "DIAMOND_SHOVEL efficiency:4 unbreaking:3"
+      - "BOW power:4 unbreaking:2"
+      - "SHIELD unbreaking:3"
+      - "ARROW:64"
+      - "GOLDEN_CARROT:64"
+      - "GOLDEN_APPLE:16"
+      - "ENDER_PEARL:16"
+      - "EXPERIENCE_BOTTLE:32"
+      - "TOTEM_OF_UNDYING"
+  vagabondo:
+    nome: "<gray><bold>Kit Vagabondo"
+    icona: LEATHER_CHESTPLATE
+    ogni-ore: 0
+    oggetti:
+      - "LEATHER_HELMET"
+      - "LEATHER_CHESTPLATE"
+      - "LEATHER_LEGGINGS"
+      - "LEATHER_BOOTS"
+      - "STONE_SWORD"
+      - "STONE_PICKAXE"
+      - "STONE_AXE"
+      - "BREAD:16"
+      - "TORCH:32"
+      - "OAK_LOG:16"
+  cowboy:
+    nome: "<white><bold>Kit Cowboy"
+    icona: CHAINMAIL_CHESTPLATE
+    ogni-ore: 0
+    oggetti:
+      - "CHAINMAIL_HELMET"
+      - "CHAINMAIL_CHESTPLATE"
+      - "CHAINMAIL_LEGGINGS"
+      - "CHAINMAIL_BOOTS"
+      - "IRON_SWORD"
+      - "IRON_PICKAXE"
+      - "BOW"
+      - "ARROW:32"
+      - "COOKED_BEEF:24"
+      - "TORCH:32"
+      - "SADDLE"
+  minatore:
+    nome: "<green><bold>Kit Minatore"
+    icona: IRON_PICKAXE
+    ogni-ore: 0
+    oggetti:
+      - "IRON_HELMET"
+      - "IRON_CHESTPLATE"
+      - "IRON_LEGGINGS"
+      - "IRON_BOOTS"
+      - "IRON_SWORD sharpness:1"
+      - "IRON_PICKAXE efficiency:2 fortune:1 unbreaking:2"
+      - "IRON_SHOVEL efficiency:2"
+      - "COOKED_BEEF:32"
+      - "TORCH:64"
+      - "WATER_BUCKET"
+      - "GOLDEN_APPLE:2"
+  sceriffo:
+    nome: "<aqua><bold>Kit Sceriffo"
+    icona: IRON_CHESTPLATE
+    ogni-ore: 0
+    oggetti:
+      - "IRON_HELMET protection:2"
+      - "IRON_CHESTPLATE protection:2"
+      - "IRON_LEGGINGS protection:2"
+      - "IRON_BOOTS protection:2"
+      - "DIAMOND_SWORD sharpness:1"
+      - "IRON_PICKAXE efficiency:3"
+      - "BOW power:2"
+      - "SHIELD unbreaking:2"
+      - "ARROW:64"
+      - "COOKED_BEEF:32"
+      - "GOLDEN_APPLE:6"
+  fuorilegge:
+    nome: "<blue><bold>Kit Fuorilegge"
+    icona: DIAMOND_CHESTPLATE
+    ogni-ore: 0
+    oggetti:
+      - "DIAMOND_HELMET"
+      - "DIAMOND_CHESTPLATE"
+      - "DIAMOND_LEGGINGS"
+      - "DIAMOND_BOOTS"
+      - "DIAMOND_SWORD sharpness:2"
+      - "DIAMOND_PICKAXE efficiency:2"
+      - "BOW power:2"
+      - "ARROW:64"
+      - "COOKED_BEEF:32"
+      - "GOLDEN_APPLE:8"
+      - "ENDER_PEARL:8"
+  pistolero:
+    nome: "<light_purple><bold>Kit Pistolero"
+    icona: DIAMOND_SWORD
+    ogni-ore: 0
+    oggetti:
+      - "DIAMOND_HELMET protection:3 unbreaking:2"
+      - "DIAMOND_CHESTPLATE protection:3 unbreaking:2"
+      - "DIAMOND_LEGGINGS protection:3 unbreaking:2"
+      - "DIAMOND_BOOTS protection:3 unbreaking:2"
+      - "DIAMOND_SWORD sharpness:4 unbreaking:2"
+      - "DIAMOND_PICKAXE efficiency:4 fortune:2"
+      - "DIAMOND_AXE efficiency:3"
+      - "BOW power:4 punch:1"
+      - "ARROW:64"
+      - "GOLDEN_CARROT:48"
+      - "GOLDEN_APPLE:16"
+      - "ENDER_PEARL:12"
+      - "TOTEM_OF_UNDYING"
+  re-del-west:
+    nome: "<gold><bold>Kit Re del West"
+    icona: NETHERITE_CHESTPLATE
+    ogni-ore: 0
+    oggetti:
+      - "NETHERITE_HELMET protection:3 unbreaking:3"
+      - "NETHERITE_CHESTPLATE protection:3 unbreaking:3"
+      - "NETHERITE_LEGGINGS protection:3 unbreaking:3"
+      - "NETHERITE_BOOTS protection:3 unbreaking:3"
+      - "NETHERITE_SWORD sharpness:4 unbreaking:3 looting:2"
+      - "NETHERITE_PICKAXE efficiency:4 fortune:3 unbreaking:3"
+      - "NETHERITE_AXE efficiency:4 unbreaking:3"
+      - "BOW power:4 flame:1 unbreaking:3"
+      - "ARROW:128"
+      - "GOLDEN_CARROT:64"
+      - "GOLDEN_APPLE:24"
+      - "ENDER_PEARL:16"
+      - "TOTEM_OF_UNDYING:2"
+  leggenda:
+    nome: "<gradient:#ff3c3c:#ffd56b><bold>Kit Leggenda"
+    icona: ENCHANTED_GOLDEN_APPLE
+    ogni-ore: 0
+    oggetti:
+      - "NETHERITE_HELMET protection:4 unbreaking:3 mending:1"
+      - "NETHERITE_CHESTPLATE protection:4 unbreaking:3 mending:1"
+      - "NETHERITE_LEGGINGS protection:4 unbreaking:3 mending:1"
+      - "NETHERITE_BOOTS protection:4 unbreaking:3 mending:1"
+      - "NETHERITE_SWORD sharpness:5 looting:3 fire_aspect:2 unbreaking:3 mending:1"
+      - "NETHERITE_PICKAXE efficiency:5 fortune:3 unbreaking:3 mending:1"
+      - "NETHERITE_AXE efficiency:5 sharpness:4 unbreaking:3 mending:1"
+      - "NETHERITE_SHOVEL efficiency:5 unbreaking:3 mending:1"
+      - "BOW power:5 flame:1 punch:2 infinity:1 unbreaking:3"
+      - "ELYTRA unbreaking:3 mending:1"
+      - "FIREWORK_ROCKET:64"
+      - "ARROW"
+      - "GOLDEN_CARROT:64"
+      - "ENCHANTED_GOLDEN_APPLE:4"
+      - "ENDER_PEARL:16"
+      - "TOTEM_OF_UNDYING:3"
+
+messaggi:
+  uso-kit: "<prefisso><gray>Usa: <white>/kit <gray>oppure <white>/kit NOME"
+  uso-dai: "<prefisso><gray>Usa: <white>/kit dai GIOCATORE KIT"
+  kit-sconosciuto: "<prefisso><red>Kit disponibili: <white><tipi>"
+  solo-casse: "<prefisso><gray>Il <kit> <gray>si vince nelle <yellow>/casse<gray>."
+  serve-rango: "<prefisso><red>Il <kit> <red>è riservato a un rango superiore."
+  attesa: "<prefisso><gray>Potrai riprendere il <kit> <gray>tra <white><tempo><gray>."
+  inventario-pieno: "<prefisso><red>Servono <white><posti> <red>posti liberi nell'inventario."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, riprova tra poco."
+  ritirato: "<prefisso><green>Hai ritirato il <kit><green>!"
+  ricevuto: "<prefisso><green>Hai ricevuto il <kit><green>!"
+  messo-da-parte: "<prefisso><yellow>Il <kit> <yellow>non ci sta: libera l'inventario e scrivi <click:run_command:'/kit'><white><underlined>/kit</underlined></click>"
+  ricordo-deposito: "<prefisso><yellow>Hai dei kit da ritirare: <click:run_command:'/kit'><white><underlined>/kit</underlined></click>"
+  regalato: "<prefisso><green>Dato il <kit> <green>a <white><giocatore><green>."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  non-permesso: "<prefisso><red>Non hai il permesso."

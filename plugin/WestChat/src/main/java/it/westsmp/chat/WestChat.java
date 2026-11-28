@@ -1,5 +1,8 @@
 package it.westsmp.chat;
 
+import java.util.ArrayList;
+import org.bukkit.plugin.Plugin;
+import it.westsmp.common.Link;
 import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Font;
 import it.westsmp.common.WestPlugin;
@@ -69,12 +72,27 @@ public final class WestChat extends WestPlugin implements Listener {
         }
         long periodo = Math.max(1, getConfig().getInt("annunci.ogni-minuti", 8)) * 60L * 20L;
         annunci = getServer().getScheduler().runTaskTimer(this, () -> {
-            List<String> lista = getConfig().getStringList("annunci.lista");
+            List<String> lista = annunciPronti();
             if (lista.isEmpty() || getServer().getOnlinePlayers().isEmpty()) {
                 return;
             }
             getServer().broadcast(testo(lista.get(Math.floorMod(prossimoAnnuncio++, lista.size()))));
         }, periodo, periodo);
+    }
+
+    /** Gli annunci con i link inseriti; quelli senza il loro link vengono saltati. */
+    private List<String> annunciPronti() {
+        Plugin benvenuto = getServer().getPluginManager().getPlugin("WestBenvenuto");
+        String discord = benvenuto == null ? null : benvenuto.getConfig().getString("link.discord");
+        String sito = benvenuto == null ? null : benvenuto.getConfig().getString("link.sito");
+        List<String> pronti = new ArrayList<>();
+        for (String annuncio : getConfig().getStringList("annunci.lista")) {
+            String completo = Link.inserisci(annuncio, discord, sito);
+            if (completo != null) {
+                pronti.add(completo);
+            }
+        }
+        return pronti;
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

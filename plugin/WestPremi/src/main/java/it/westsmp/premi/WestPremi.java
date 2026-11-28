@@ -13,6 +13,7 @@ import org.bukkit.Sound;
 import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.io.File;
@@ -41,7 +42,7 @@ public final class WestPremi extends WestPlugin {
         getServer().getPluginManager().registerEvents(new Gui.Gestore(this), this);
         comandoGiocatore("daily", (p, a) -> giornaliero(p), (s, a) -> List.of());
         comandoGiocatore("missioni", (p, a) -> missioni.apri(p), (s, a) -> List.of());
-        comandoGiocatore("afkzona", this::zona,
+        comando("afkzona", this::zona,
                 (s, a) -> a.length == 1 ? List.of("imposta", "rimuovi") : List.of());
         comando("westpremi", new ComandoReload(this));
         getServer().getScheduler().runTaskTimer(this, this::ogniMinuto, 1200L, 1200L);
@@ -180,27 +181,37 @@ public final class WestPremi extends WestPlugin {
 
     // ---------------- zona AFK ----------------
 
-    private void zona(Player p, String[] args) {
+    private void zona(CommandSender sender, String[] args) {
         if (args.length >= 1 && args[0].equalsIgnoreCase("imposta")) {
             int raggio = args.length > 1 ? Cifre.intero(args[1], 0) : 5;
-            if (raggio < 1 || raggio > 100) {
-                invia(p, "uso-zona");
+            Location l = null;
+            if (args.length == 6) {
+                // /afkzona imposta RAGGIO MONDO X Y Z: usata anche da WestLobby
+                World mondo = getServer().getWorld(args[2]);
+                if (mondo != null) {
+                    l = new Location(mondo, Cifre.intero(args[3], 0) + 0.5, Cifre.intero(args[4], 0),
+                            Cifre.intero(args[5], 0) + 0.5);
+                }
+            } else if (sender instanceof Player p) {
+                l = p.getLocation();
+            }
+            if (raggio < 1 || raggio > 100 || l == null) {
+                invia(sender, "uso-zona");
                 return;
             }
-            Location l = p.getLocation();
             dati.yml().set("zona.mondo", l.getWorld().getName());
             dati.yml().set("zona.x", l.getX());
             dati.yml().set("zona.y", l.getY());
             dati.yml().set("zona.z", l.getZ());
             dati.yml().set("zona.raggio", raggio);
             salva();
-            invia(p, "zona-impostata", val("raggio", raggio));
+            invia(sender, "zona-impostata", val("raggio", raggio));
         } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
             dati.yml().set("zona", null);
             salva();
-            invia(p, "zona-rimossa");
+            invia(sender, "zona-rimossa");
         } else {
-            invia(p, "uso-zona");
+            invia(sender, "uso-zona");
         }
     }
 

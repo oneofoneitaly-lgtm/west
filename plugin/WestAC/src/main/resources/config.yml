@@ -1,0 +1,46 @@
+# WestAC - dopo le modifiche: /westac reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# controlli attivi
+controlli:
+  volo: true
+  velocita: true
+  distanza: true
+  autoclick: true
+  killaura: true
+  nuker: true
+  piazzamento: true
+  xray: true
+# punti di un controllo a partire dai quali lo staff è avvisato e l'azione annullata
+avvisa-da: 3
+secondi-tra-avvisi: 5
+secondi-per-scalare-un-punto: 20
+# fly e speed: riporta il giocatore all'ultimo punto a terra
+riporta-indietro: true
+# 0 = non espellere mai. Prima di attivarlo (es. 15) prova per qualche giorno.
+# Nessuno viene mai bannato in automatico.
+espelli-da: 0
+# limiti (più alti = meno falsi allarmi)
+velocita-massima: 11
+distanza-massima: 4.0
+clic-massimi-al-secondo: 20
+blocchi-scavati-massimi-al-secondo: 30
+blocchi-piazzati-massimi-al-secondo: 20
+# avviso x-ray: quante vene diverse in quanti minuti
+xray:
+  minuti: 20
+  vene-di-diamanti: 10
+  detriti-antichi: 12
+
+messaggi:
+  avviso: "<dark_gray>[<red><bold>AC</bold><dark_gray>] <white><giocatore> <gray>» <yellow><controllo> <gray>(<dettaglio>, ping <ping>) <dark_gray>punti <punti>"
+  espulso: "<red><bold>WestSMP<reset><newline><gray>Sei stato espulso dall'anticheat."
+  uso: "<prefisso><gray>Usa: <white>/ac info NOME<gray>, <white>/ac reset NOME <gray>o <white>/ac avvisi"
+  info: "<prefisso><white><giocatore> <gray>(ping <ping>) violazioni: <yellow><elenco>"
+  azzerato: "<prefisso><gray>Dati di <white><giocatore> <gray>azzerati."
+  solo-admin: "<prefisso><red>Solo gli admin possono azzerare i dati."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non online."
+  avvisi-accesi: "<prefisso><green>Avvisi anticheat attivati."
+  avvisi-spenti: "<prefisso><gray>Avvisi anticheat disattivati."

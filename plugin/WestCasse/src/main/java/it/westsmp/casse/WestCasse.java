@@ -138,6 +138,9 @@ public final class WestCasse extends WestPlugin implements Listener {
             righe.add("<gray>Probabilità: <yellow>"
                     + String.format(java.util.Locale.ITALY, "%.1f%%", premio.peso() * 100.0 / totale));
         }
+        if (premio.kit() != null && totale > 0) {
+            righe.add("<yellow>▸ Clicca per vedere cosa contiene");
+        }
         ItemStack base = new ItemStack(premio.icona(),
                 Math.max(1, Math.min(premio.quantita(), premio.icona().getMaxStackSize())));
         return Oggetti.crea(this, base, descrizione(premio), righe);
@@ -199,6 +202,19 @@ public final class WestCasse extends WestPlugin implements Listener {
     }
 
     private void cassa(CommandSender sender, String[] args) {
+        // /cassa crea TIPO MONDO X Y Z: usata anche da WestLobby
+        if (args.length == 6 && args[0].equalsIgnoreCase("crea")) {
+            World mondo = getServer().getWorld(args[2]);
+            if (!tipi().contains(args[1]) || mondo == null) {
+                invia(sender, "tipo-sconosciuto", val("tipi", String.join(", ", tipi())));
+                return;
+            }
+            Block scelto = mondo.getBlockAt(Cifre.intero(args[3], 0), Cifre.intero(args[4], 0),
+                    Cifre.intero(args[5], 0));
+            registra(scelto, args[1]);
+            invia(sender, "cassa-creata", val("tipo", args[1]));
+            return;
+        }
         if (!(sender instanceof Player p)) {
             invia(sender, "solo-giocatori");
             return;
@@ -210,9 +226,7 @@ public final class WestCasse extends WestPlugin implements Listener {
             } else if (b == null) {
                 invia(p, "guarda-blocco");
             } else {
-                casse.put(posizione(b), args[1]);
-                dati.yml().set("posizioni." + posizione(b), args[1]);
-                dati.salva();
+                registra(b, args[1]);
                 invia(p, "cassa-creata", val("tipo", args[1]));
             }
         } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
@@ -226,6 +240,16 @@ public final class WestCasse extends WestPlugin implements Listener {
             }
         } else {
             invia(p, "uso-cassa");
+        }
+    }
+
+    private void registra(Block b, String tipo) {
+        casse.put(posizione(b), tipo);
+        dati.yml().set("posizioni." + posizione(b), tipo);
+        dati.salva();
+        TextDisplay vecchia = scritte.remove(posizione(b));
+        if (vecchia != null) {
+            vecchia.remove();
         }
     }
 
@@ -298,7 +322,13 @@ public final class WestCasse extends WestPlugin implements Listener {
         Gui gui = new Gui(6, testo("<bold>" + nome(tipo)));
         int totale = Premio.totale(lista);
         for (int i = 0; i < Math.min(45, lista.size()); i++) {
-            gui.metti(i, mostra(lista.get(i), totale));
+            Premio premio = lista.get(i);
+            String kit = premio.kit();
+            if (kit == null) {
+                gui.metti(i, mostra(premio, totale));
+            } else {
+                gui.metti(i, mostra(premio, totale), clic -> clic.giocatore().performCommand("westkit:kit vedi " + kit));
+            }
         }
         gui.metti(49, Oggetti.crea(this, Material.ARROW, "<yellow>◂ Tutte le casse"),
                 clic -> elenco(clic.giocatore()));

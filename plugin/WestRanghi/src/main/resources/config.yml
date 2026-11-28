@@ -1,5 +1,5 @@
 # WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -51,6 +51,8 @@ ranghi:
       - "westlavori.limite.3"
       - "westaste.limite.10"
       - "westcosmetici.vip"
+      - "westkit.vip"
+      - "westlobby.volo"
       - "essentials.sethome.multiple.vip"
       - "essentials.back"
       - "essentials.back.ondeath"
@@ -68,6 +70,7 @@ ranghi:
       - "westlavori.limite.3"
       - "westaste.limite.15"
       - "westcosmetici.westside"
+      - "westkit.westside"
       - "essentials.workbench"
       - "essentials.recipe"
   infernal:
@@ -81,6 +84,7 @@ ranghi:
       - "westlavori.limite.4"
       - "westaste.limite.20"
       - "westcosmetici.infernal"
+      - "westkit.infernal"
       - "essentials.sethome.multiple.staff"
       - "essentials.anvil"
       - "essentials.feed"
@@ -117,6 +121,7 @@ ranghi:
       - "weststaff.punisci.avviso"
       - "weststaff.punisci.espulsione"
       - "weststaff.punisci.muto"
+      - "westac.avvisi"
       - "essentials.kick"
       - "essentials.mute"
       - "essentials.unmute"
@@ -166,6 +171,7 @@ ranghi:
       - "essentials.gamemode"
       - "essentials.gamemode.*"
       - "essentials.fly"
+      - "westlobby.volo.ovunque"
       - "essentials.heal"
       - "essentials.give"
       - "essentials.setwarp"
@@ -178,6 +184,7 @@ ranghi:
     permessi:
       - "weststaff.livello.6"
       - "westcasse.admin"
+      - "westnpc.admin"
       - "westpremi.admin"
       - "westclassifiche.admin"
       - "westclan.admin"
@@ -188,6 +195,7 @@ ranghi:
       - "essentials.broadcast"
       - "westcombat.admin"
       - "westchat.admin"
+      - "westac.admin"
   manager:
     peso: 80
     simbolo: "\uE00E"
@@ -220,6 +228,7 @@ ranghi:
       - "-weststaff.livello.9"
       - "weststaff.livello.8"
       - "-westcombat.bypass"
+      - "-westac.esente"
       - "-essentials.keepinv"
       - "-essentials.keepxp"
       - "-essentials.silentjoin"
