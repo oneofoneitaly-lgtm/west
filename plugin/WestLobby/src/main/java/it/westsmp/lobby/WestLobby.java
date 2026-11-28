@@ -58,8 +58,20 @@ public final class WestLobby extends WestPlugin {
         getServer().getScheduler().runTaskTimer(this, volo::controlla, 20L, 5L);
         comandoGiocatore("fly", (p, a) -> volo.comando(p), (s, a) -> List.of());
         comandoGiocatore("lobby", (p, a) -> viaggi.comando(p), (s, a) -> List.of());
-        comando("westlobby", this::amministra, (s, a) -> a.length == 1
-                ? List.of("reload", "ricostruisci", "spawnvolo") : List.of());
+        comando("westlobby", this::amministra, (s, a) -> {
+            if (a.length == 1) {
+                return List.of("reload", "ricostruisci", "scritta", "spawnvolo");
+            }
+            if (!a[0].equalsIgnoreCase("scritta")) {
+                return List.of();
+            }
+            if (a.length == 2) {
+                List<String> nomi = new java.util.ArrayList<>(nomiScritte());
+                nomi.add("tutte");
+                return nomi;
+            }
+            return a.length == 3 ? List.of("su", "giu", "qui", "reset") : List.of();
+        });
         // i mondi si possono creare solo quando il server ha finito di avviarsi
         getServer().getScheduler().runTask(this, this::prepara);
     }
@@ -206,18 +218,92 @@ public final class WestLobby extends WestPlugin {
                 continue;
             }
             String testo = getConfig().getString("scritte." + s.chiave(), "");
-            int cx = (int) Math.floor(s.x()) >> 4;
-            int cz = (int) Math.floor(s.z()) >> 4;
-            if (testo.isEmpty() || !lobby.isChunkLoaded(cx, cz)) {
+            Location l = postoScritta(s);
+            if (testo.isEmpty() || !lobby.isChunkLoaded(l.getBlockX() >> 4, l.getBlockZ() >> 4)) {
                 continue;
             }
-            Location l = new Location(lobby, s.x(), Vuoto.QUOTA + s.y(), s.z());
             scritte.put(s.chiave(), lobby.spawn(l, TextDisplay.class, t -> {
                 t.setPersistent(false);
                 t.setBillboard(Display.Billboard.CENTER);
                 t.text(testo(testo));
             }));
         }
+    }
+
+    /** Dove sta una scritta: il punto scelto con /westlobby scritta, altrimenti quello di partenza. */
+    private Location postoScritta(Isola.Scritta s) {
+        String base = "scritte." + s.chiave() + ".";
+        return new Location(lobby, dati.yml().getDouble(base + "x", s.x()),
+                dati.yml().getDouble(base + "y", Vuoto.QUOTA + s.y()),
+                dati.yml().getDouble(base + "z", s.z()));
+    }
+
+    /** /westlobby scritta NOME su|giu [blocchi] | qui | reset */
+    private void sposta(CommandSender sender, String[] args) {
+        if (lobby == null) {
+            invia(sender, "lobby-non-pronta");
+            return;
+        }
+        String nome = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+        String azione = args.length > 2 ? args[2].toLowerCase(Locale.ROOT) : "";
+        List<Isola.Scritta> scelte = isola.scritte.stream()
+                .filter(s -> nome.equals("tutte") || s.chiave().equals(nome)).toList();
+        if (scelte.isEmpty()) {
+            invia(sender, "uso-scritta", val("nomi", String.join(", ", nomiScritte())));
+            return;
+        }
+        double passo = 0;
+        Location qui = null;
+        if (azione.equals("su") || azione.equals("giu")) {
+            passo = args.length > 3 ? numero(args[3]) : 0.5;
+            // il confronto scritto così scarta anche "NaN"
+            if (!(passo > 0 && passo <= 30)) {
+                invia(sender, "uso-scritta", val("nomi", String.join(", ", nomiScritte())));
+                return;
+            }
+            if (azione.equals("giu")) {
+                passo = -passo;
+            }
+        } else if (azione.equals("qui") && scelte.size() == 1) {
+            if (!(sender instanceof Player p) || !p.getWorld().equals(lobby)) {
+                invia(sender, "scritta-solo-lobby");
+                return;
+            }
+            qui = p.getEyeLocation();
+        } else if (!azione.equals("reset")) {
+            invia(sender, "uso-scritta", val("nomi", String.join(", ", nomiScritte())));
+            return;
+        }
+        for (Isola.Scritta s : scelte) {
+            String base = "scritte." + s.chiave();
+            if (azione.equals("reset")) {
+                dati.yml().set(base, null);
+            } else {
+                Location l = qui != null ? qui : postoScritta(s).add(0, passo, 0);
+                dati.yml().set(base + ".x", l.getX());
+                dati.yml().set(base + ".y", l.getY());
+                dati.yml().set(base + ".z", l.getZ());
+            }
+            TextDisplay vecchia = scritte.remove(s.chiave());
+            if (vecchia != null) {
+                vecchia.remove();
+            }
+        }
+        dati.salva();
+        cura();
+        invia(sender, "scritta-spostata", val("nome", nome));
+    }
+
+    private static double numero(String testo) {
+        try {
+            return Double.parseDouble(testo.replace(',', '.'));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private List<String> nomiScritte() {
+        return isola.scritte.stream().map(Isola.Scritta::chiave).toList();
     }
 
     private void particelle() {
@@ -248,6 +334,8 @@ public final class WestLobby extends WestPlugin {
                 }
                 invia(sender, "ricostruita", val("blocchi", isola.blocchi().size()));
             }
+        } else if (args.length >= 1 && args[0].equalsIgnoreCase("scritta")) {
+            sposta(sender, args);
         } else if (args.length >= 1 && args[0].equalsIgnoreCase("spawnvolo")) {
             int raggio = args.length > 1 ? Cifre.intero(args[1], 0) : 60;
             if (!(sender instanceof Player p) || !p.getWorld().equals(gioco()) || raggio < 1 || raggio > 1000) {

@@ -1,5 +1,5 @@
 # WestLobby - dopo le modifiche: /westlobby reload
-versione: 1
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -17,6 +17,7 @@ bordo-mondo: 10000
 volo:
   raggio-spawn: 60
 # scritte fluttuanti ("" per toglierne una)
+# per spostarle: /westlobby scritta NOME su|giu [blocchi] | qui | reset
 scritte:
   benvenuto: "<gold><bold>WestSMP<reset><newline><white>Benvenuto, cowboy!<newline><gray>Segui la strada fino al portale"
   portale: "<yellow><bold>ENTRA NELL'SMP"
@@ -27,7 +28,10 @@ scritte:
   afk: "<aqua><bold>ZONA AFK<reset><newline><gray>Riposa e guadagna"
 
 messaggi:
-  uso: "<prefisso><gray>Usa: <white>/westlobby reload<gray>, <white>ricostruisci si <gray>o <white>spawnvolo RAGGIO"
+  uso: "<prefisso><gray>Usa: <white>/westlobby reload<gray>, <white>ricostruisci si<gray>, <white>scritta <gray>o <white>spawnvolo RAGGIO"
+  uso-scritta: "<prefisso><gray>Usa: <white>/westlobby scritta NOME su|giu [blocchi]|qui|reset<newline><gray>Nomi: <white><nomi>, tutte <gray>(qui vale per una sola)"
+  scritta-solo-lobby: "<prefisso><red>Per usare qui devi essere in lobby."
+  scritta-spostata: "<prefisso><green>Fatto: <white><nome>"
   lobby-non-pronta: "<prefisso><red>La lobby non è ancora pronta."
   mondo-mancante: "<prefisso><red>Il mondo di gioco non è disponibile."
   attesa: "<prefisso><gray>Vai in lobby tra <#ff9a3c><secondi>s<gray>, non muoverti!"

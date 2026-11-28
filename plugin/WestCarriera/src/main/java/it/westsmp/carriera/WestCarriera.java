@@ -50,7 +50,7 @@ public final class WestCarriera extends WestPlugin implements Listener {
             }
         }, (s, a) -> a.length == 1 ? null : List.of());
         comando("westcarriera", new it.westsmp.common.ComandoReload(this));
-        getServer().getScheduler().runTaskTimer(this, pass::leggiContatori, 100L, 400L);
+        getServer().getScheduler().runTaskTimer(this, () -> pass.leggiContatori(), 100L, 400L);
         getServer().getScheduler().runTaskTimer(this, titoli::controlla, 200L, 600L);
         getServer().getScheduler().runTaskTimer(this, pass::minuto, 1200L, 1200L);
         getServer().getScheduler().runTaskTimer(this, this::salva, 1200L, 1200L);

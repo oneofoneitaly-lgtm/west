@@ -13,9 +13,12 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Directional;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Display;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
@@ -52,6 +55,8 @@ public final class WestCasse extends WestPlugin implements Listener {
     /** "mondo;x;y;z" -> tipo di cassa */
     private final Map<String, String> casse = new HashMap<>();
     private final Map<String, TextDisplay> scritte = new HashMap<>();
+    /** il modello della resource pack disegnato sopra il blocco della cassa */
+    private final Map<String, ItemDisplay> modelli = new HashMap<>();
     private NamespacedKey chiave;
     private Dati dati;
 
@@ -91,6 +96,8 @@ public final class WestCasse extends WestPlugin implements Listener {
         new ArrayList<>(aperture.values()).forEach(Apertura::consegna);
         scritte.values().forEach(TextDisplay::remove);
         scritte.clear();
+        modelli.values().forEach(ItemDisplay::remove);
+        modelli.clear();
         Gui.chiudiTutti();
     }
 
@@ -98,6 +105,48 @@ public final class WestCasse extends WestPlugin implements Listener {
     protected void ricarica() {
         scritte.values().forEach(TextDisplay::remove);
         scritte.clear();
+        modelli.values().forEach(ItemDisplay::remove);
+        modelli.clear();
+        scritte();
+        getServer().getOnlinePlayers().forEach(this::aggiornaChiavi);
+    }
+
+    /** Il modello "cassa" o "chiave" di un tipo; null se i modelli sono spenti o il tipo non ne ha. */
+    private NamespacedKey modello(String genere, String tipo) {
+        if (!getConfig().getBoolean("modelli", true)) {
+            return null;
+        }
+        // senza secondo argomento: nei config già creati vale quello scritto nel plugin
+        String nome = getConfig().getString("casse." + tipo + ".modello");
+        return nome == null || nome.isBlank() ? null : NamespacedKey.fromString("westsmp:" + genere + "_" + nome);
+    }
+
+    private static ItemStack vesti(ItemStack item, NamespacedKey aspetto) {
+        if (aspetto != null) {
+            ItemMeta meta = item.getItemMeta();
+            meta.setItemModel(aspetto);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    /** Con il modello non serve il luccichio, che coprirebbe i colori. */
+    private void aspettoChiave(ItemStack item, String tipo) {
+        NamespacedKey aspetto = modello("chiave", tipo);
+        ItemMeta meta = item.getItemMeta();
+        meta.setItemModel(aspetto);
+        meta.setEnchantmentGlintOverride(aspetto == null ? Boolean.TRUE : null);
+        item.setItemMeta(meta);
+    }
+
+    /** Anche le chiavi ricevute prima prendono l'aspetto attuale. */
+    private void aggiornaChiavi(Player p) {
+        for (ItemStack item : p.getInventory().getContents()) {
+            String tipo = tipoChiave(item);
+            if (tipo != null) {
+                aspettoChiave(item, tipo);
+            }
+        }
     }
 
     private List<String> tipi() {
@@ -143,7 +192,15 @@ public final class WestCasse extends WestPlugin implements Listener {
         }
         ItemStack base = new ItemStack(premio.icona(),
                 Math.max(1, Math.min(premio.quantita(), premio.icona().getMaxStackSize())));
-        return Oggetti.crea(this, base, descrizione(premio), righe);
+        ItemStack icona = Oggetti.crea(this, base, descrizione(premio), righe);
+        for (String comando : premio.comandi()) {
+            // un premio che dà una chiave mostra il modello di quella chiave
+            String[] parti = comando.split(" ");
+            if (parti.length >= 4 && parti[0].endsWith("chiave") && parti[1].equals("dai")) {
+                vesti(icona, modello("chiave", parti[3]));
+            }
+        }
+        return icona;
     }
 
     private ItemStack creaChiave(String tipo, int quante) {
@@ -152,8 +209,8 @@ public final class WestCasse extends WestPlugin implements Listener {
                 List.of("<gray>Usala sulla cassa <white>" + tipo, "<gray>allo spawn"));
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(chiave, PersistentDataType.STRING, tipo);
-        meta.setEnchantmentGlintOverride(true);
         item.setItemMeta(meta);
+        aspettoChiave(item, tipo);
         return item;
     }
 
@@ -168,24 +225,38 @@ public final class WestCasse extends WestPlugin implements Listener {
         return b.getWorld().getName() + ";" + b.getX() + ";" + b.getY() + ";" + b.getZ();
     }
 
-    /** Tiene le scritte sopra le casse nei chunk caricati. */
+    /** Tiene modelli e scritte delle casse nei chunk caricati. */
     private void scritte() {
         casse.forEach((pos, tipo) -> {
-            TextDisplay vecchia = scritte.get(pos);
-            if (vecchia != null && vecchia.isValid()) {
-                return;
-            }
             String[] v = pos.split(";");
             World mondo = getServer().getWorld(v[0]);
             if (mondo == null) {
                 return;
             }
             int x = Integer.parseInt(v[1]);
+            int y = Integer.parseInt(v[2]);
             int z = Integer.parseInt(v[3]);
             if (!mondo.isChunkLoaded(x >> 4, z >> 4)) {
                 return;
             }
-            Location l = new Location(mondo, x + 0.5, Integer.parseInt(v[2]) + 1.3, z + 0.5);
+            NamespacedKey aspetto = modello("cassa", tipo);
+            Block blocco = mondo.getBlockAt(x, y, z);
+            ItemDisplay cassa = modelli.get(pos);
+            if (aspetto == null || blocco.getType() == Material.AIR) {
+                // niente modello sospeso in aria se il blocco è stato tolto
+                if (cassa != null) {
+                    cassa.remove();
+                    modelli.remove(pos);
+                }
+            } else if (cassa == null || !cassa.isValid()) {
+                modelli.put(pos, mostraCassa(blocco, aspetto));
+            }
+            TextDisplay vecchia = scritte.get(pos);
+            if (vecchia != null && vecchia.isValid()) {
+                return;
+            }
+            // con il modello la scritta sta più in alto, sopra la decorazione
+            Location l = new Location(mondo, x + 0.5, y + (aspetto == null ? 1.3 : 1.75), z + 0.5);
             scritte.put(pos, mondo.spawn(l, TextDisplay.class, t -> {
                 t.setPersistent(false);
                 t.setBillboard(Display.Billboard.CENTER);
@@ -198,6 +269,30 @@ public final class WestCasse extends WestPlugin implements Listener {
             }
             e.getValue().remove();
             return true;
+        });
+        modelli.entrySet().removeIf(e -> {
+            if (casse.containsKey(e.getKey())) {
+                return false;
+            }
+            e.getValue().remove();
+            return true;
+        });
+    }
+
+    /** Un oggetto fluttuante grande quanto il blocco, che lo ricopre. Non intercetta i clic. */
+    private ItemDisplay mostraCassa(Block b, NamespacedKey aspetto) {
+        ItemStack oggetto = vesti(new ItemStack(Material.PAPER), aspetto);
+        float verso = 0f;
+        if (b.getBlockData() instanceof Directional d
+                && (d.getFacing() == BlockFace.EAST || d.getFacing() == BlockFace.WEST)) {
+            verso = 90f;
+        }
+        Location l = new Location(b.getWorld(), b.getX() + 0.5, b.getY() + 0.5, b.getZ() + 0.5, verso, 0f);
+        return b.getWorld().spawn(l, ItemDisplay.class, m -> {
+            m.setPersistent(false);
+            m.setItemStack(oggetto);
+            // dentro un blocco pieno non arriva luce: la si imposta a mano
+            m.setBrightness(new Display.Brightness(13, 15));
         });
     }
 
@@ -251,6 +346,11 @@ public final class WestCasse extends WestPlugin implements Listener {
         if (vecchia != null) {
             vecchia.remove();
         }
+        ItemDisplay modello = modelli.remove(posizione(b));
+        if (modello != null) {
+            modello.remove();
+        }
+        scritte();
     }
 
     private void chiavi(CommandSender sender, String[] args) {
@@ -310,8 +410,9 @@ public final class WestCasse extends WestPlugin implements Listener {
                 break;
             }
             Material icona = Material.matchMaterial(getConfig().getString("casse." + tipo + ".icona", "CHEST"));
-            gui.metti(slot, Oggetti.crea(this, icona == null ? Material.CHEST : icona, "<bold>" + nome(tipo),
-                    "<yellow>▸ Clicca per vedere i premi"), clic -> anteprima(clic.giocatore(), tipo));
+            ItemStack cassa = Oggetti.crea(this, icona == null ? Material.CHEST : icona, "<bold>" + nome(tipo),
+                    "<yellow>▸ Clicca per vedere i premi");
+            gui.metti(slot, vesti(cassa, modello("cassa", tipo)), clic -> anteprima(clic.giocatore(), tipo));
             slot += 2;
         }
         gui.apri(p);
@@ -508,6 +609,7 @@ public final class WestCasse extends WestPlugin implements Listener {
     @EventHandler
     public void entra(PlayerJoinEvent event) {
         Player p = event.getPlayer();
+        aggiornaChiavi(p);
         getServer().getScheduler().runTaskLater(this, () -> {
             ConfigurationSection s = dati.yml().getConfigurationSection("attesa." + p.getUniqueId());
             if (!p.isOnline() || s == null) {

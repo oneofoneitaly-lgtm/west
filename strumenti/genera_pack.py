@@ -1,5 +1,5 @@
 """Genera il resource pack WestSMP. Uso: python genera_pack.py (richiede Pillow)."""
-import json, os, random, shutil, zipfile
+import json, math, os, random, shutil, zipfile
 from PIL import Image, ImageDraw
 
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -414,6 +414,246 @@ def sfondo_menu():
         d.rectangle([bx, 98, bx+15, 101], fill=(176, 126, 72, 255))
     return img
 
+# ---------------- casse e chiavi ----------------
+# tipo: legno scuro/chiaro, metallo scuro/medio/chiaro, gemma scura/media/chiara
+CASSE = {
+ 'comune': {'legno': [(112,70,36),(150,98,52),(182,126,70)], 'metallo': [(62,62,70),(112,114,124),(176,180,190)],
+            'gemma': [(150,92,40),(214,150,66),(250,208,128)]},
+ 'raro':   {'legno': [(58,38,34),(82,54,46),(108,74,60)], 'metallo': [(24,66,128),(46,126,210),(140,208,255)],
+            'gemma': [(20,130,150),(52,214,226),(196,255,255)]},
+ 'epico':  {'legno': [(52,26,78),(76,40,112),(104,60,148)], 'metallo': [(104,74,150),(172,142,214),(232,214,255)],
+            'gemma': [(150,30,180),(226,84,240),(255,196,255)]},
+ 'leggendario': {'legno': [(46,14,16),(78,22,22),(112,36,30)], 'metallo': [(150,92,8),(232,170,28),(255,236,130)],
+            'gemma': [(130,10,20),(226,36,46),(255,170,150)]},
+}
+
+def assi(col, lato=32):
+    """Assi di legno orizzontali, con venature e giunture."""
+    rnd = random.Random(sum(col[1]))
+    img = Image.new('RGBA', (lato, lato))
+    for y in range(lato):
+        asse = y // 8
+        base = mix(col[1], col[0] if asse % 2 else col[2], .28)
+        for x in range(lato):
+            c = base
+            if y % 8 == 0: c = mix(col[0], (0, 0, 0), .45)
+            elif y % 8 == 1: c = mix(base, col[2], .55)
+            elif y % 8 == 7: c = mix(base, col[0], .7)
+            n = rnd.choice([-6, -3, 0, 0, 0, 3, 6])
+            img.putpixel((x, y), tuple(max(0, min(255, v + n)) for v in c) + (255,))
+        for _ in range(2):
+            if y % 8 in (3, 5):
+                x0 = rnd.randrange(lato - 6)
+                for x in range(x0, x0 + rnd.randrange(3, 7)):
+                    img.putpixel((x, y), mix(base, col[0], .85) + (255,))
+    d = ImageDraw.Draw(img)
+    for asse in range(lato // 8):
+        x = (asse * 13 + 5) % lato
+        d.line([(x, asse*8 + 1), (x, asse*8 + 7)], fill=mix(col[0], (0, 0, 0), .3) + (255,))
+    return img
+
+def lamina(col, lato=16):
+    """Metallo: bordo in rilievo e borchie."""
+    img = Image.new('RGBA', (lato, lato))
+    for x in range(lato):
+        for y in range(lato):
+            c = mix(col[1], col[2], .35) if (x + y) % 11 < 3 else col[1]
+            if x == 0 or y == 0: c = col[2]
+            if x == lato-1 or y == lato-1: c = col[0]
+            img.putpixel((x, y), c + (255,))
+    d = ImageDraw.Draw(img)
+    for x, y in [(3, 3), (11, 3), (3, 11), (11, 11), (7, 7)]:
+        d.rectangle([x, y, x+1, y+1], fill=col[0] + (255,))
+        d.point((x, y), fill=col[2] + (255,))
+    return img
+
+def cristallo(col, lato=16):
+    img = Image.new('RGBA', (lato, lato))
+    for x in range(lato):
+        for y in range(lato):
+            t = (x + y) / (2*lato - 2)
+            c = mix(col[2], col[1], t*2) if t < .5 else mix(col[1], col[0], t*2 - 1)
+            if x in (0, lato-1) or y in (0, lato-1): c = col[0]
+            if (x, y) in ((3, 3), (4, 3), (3, 4), (5, 2), (2, 5)): c = (255, 255, 255)
+            img.putpixel((x, y), c + (255,))
+    return img
+
+def serratura(col):
+    img = lamina(col)
+    d = ImageDraw.Draw(img)
+    scuro = (20, 12, 10, 255)
+    d.rectangle([6, 4, 9, 7], fill=scuro); d.rectangle([5, 5, 10, 6], fill=scuro)
+    d.rectangle([7, 8, 8, 11], fill=scuro)
+    return img
+
+def parte(da, a, texture, ritaglio=None, rotazione=None):
+    """Un cuboide del modello; le coordinate della texture seguono la grandezza delle facce."""
+    dx, dy, dz = (min(16, max(.5, a[i] - da[i])) for i in range(3))
+    misure = {'north': (dx, dy), 'south': (dx, dy), 'east': (dz, dy), 'west': (dz, dy), 'up': (dx, dz), 'down': (dx, dz)}
+    facce = {}
+    for faccia, (w, h) in misure.items():
+        uv = ritaglio if ritaglio else [0, 0, round(w, 2), round(h, 2)]
+        facce[faccia] = {"uv": uv, "texture": '#' + texture}
+    e = {"from": [round(v, 3) for v in da], "to": [round(v, 3) for v in a], "faces": facce}
+    if rotazione:
+        e["rotation"] = rotazione
+    return e
+
+def modello_cassa(tipo):
+    # il corpo riempie esattamente un blocco: copre barili, casse e blocchi pieni
+    e = [parte((-.02, -.02, -.02), (16.02, 10.2, 16.02), 'legno'),
+         parte((-.35, 10.2, -.35), (16.35, 10.9, 16.35), 'metallo'),
+         parte((-.2, 10.9, -.2), (16.2, 16.05, 16.2), 'coperchio')]
+    # zoccolo e spigoli di metallo
+    e.append(parte((-.4, -.04, -.4), (16.4, 1.4, 16.4), 'metallo'))
+    for x in (-.5, 14.3):
+        for z in (-.5, 14.3):
+            e.append(parte((x, 1.4, z), (x + 2.2, 10.2, z + 2.2), 'metallo'))
+            e.append(parte((x, 10.9, z), (x + 2.2, 16.4, z + 2.2), 'metallo'))
+    # fasce sopra il coperchio
+    for x in (3.2, 11):
+        e.append(parte((x, 16.05, -.45), (x + 1.8, 16.55, 16.45), 'metallo'))
+        e.append(parte((x, 10.9, -.45), (x + 1.8, 16.05, -.2), 'metallo'))
+        e.append(parte((x, 10.9, 16.2), (x + 1.8, 16.05, 16.45), 'metallo'))
+    # serratura uguale davanti e dietro, così va bene in ogni verso
+    for z0, z1, g0, g1 in ((-1.1, -.02, -1.6, -1.1), (16.02, 17.1, 17.1, 17.6)):
+        e.append(parte((5.5, 6.5, z0), (10.5, 12.5, z1), 'serratura', [0, 0, 16, 16]))
+        if tipo != 'comune':
+            e.append(parte((7, 12.5, z0), (9, 14.5, z1), 'gemma', [0, 0, 16, 16],
+                           {"origin": [8, 13.5, (z0 + z1) / 2], "axis": "z", "angle": 45}))
+    # maniglie sui fianchi
+    for x0, x1 in ((-1, -.02), (16.02, 17)):
+        e.append(parte((x0, 7, 5), (x1, 8.2, 11), 'metallo'))
+    # ornamento in cima, diverso per ogni rarità
+    if tipo == 'comune':
+        for z in (6, 9):
+            e.append(parte((-.3, 16.05, z), (16.3, 16.7, z + 1), 'corda'))
+        e.append(parte((6.5, 16.05, 5.5), (9.5, 17.3, 10.5), 'corda'))
+    elif tipo == 'raro':
+        e.append(parte((5.5, 16.05, 5.5), (10.5, 17, 10.5), 'metallo'))
+        # diamante: stretto sotto, largo al centro, a punta sopra
+        for lato, y0, y1 in ((.9, 17, 17.9), (2.2, 17.9, 19.4), (1.4, 19.4, 20.2), (.6, 20.2, 20.9)):
+            e.append(parte((8 - lato, y0, 8 - lato), (8 + lato, y1, 8 + lato), 'gemma', [0, 0, 16, 16],
+                           {"origin": [8, 18, 8], "axis": "y", "angle": 45}))
+    elif tipo == 'epico':
+        e.append(parte((4.5, 16.05, 4.5), (11.5, 16.8, 11.5), 'metallo'))
+        e.append(parte((6.6, 16.8, 6.6), (9.4, 20.8, 9.4), 'gemma', [0, 0, 16, 16],
+                       {"origin": [8, 17, 8], "axis": "y", "angle": 45}))
+        for cx, cz, asse, angolo in ((5, 8, 'z', 22.5), (11, 8, 'z', -22.5), (8, 5, 'x', -22.5), (8, 11, 'x', 22.5)):
+            e.append(parte((cx - .9, 16.6, cz - .9), (cx + .9, 19.2, cz + .9), 'gemma', [0, 0, 16, 16],
+                           {"origin": [cx, 16.8, cz], "axis": asse, "angle": angolo}))
+    else:  # stella da sceriffo d'oro con rubino
+        e.append(parte((4.5, 16.05, 4.5), (11.5, 16.9, 11.5), 'metallo'))
+        e.append(parte((7.3, 16.9, 7.5), (8.7, 18, 8.5), 'metallo'))
+        # la stella a righe, dall'alto verso il basso
+        for x0, x1, y0, y1 in ((7.4, 8.6, 24.4, 25.5), (6.9, 9.1, 23.3, 24.4), (6.3, 9.7, 22.4, 23.3),
+                               (2.4, 13.6, 21.4, 22.4), (3.8, 12.2, 20.4, 21.4), (5, 11, 19.4, 20.4),
+                               (4.6, 11.4, 18.6, 19.4), (4.2, 7.3, 17.8, 18.6), (8.7, 11.8, 17.8, 18.6)):
+            e.append(parte((x0, y0, 7.3), (x1, y1, 8.7), 'metallo'))
+        e.append(parte((7, 20.4, 6.9), (9, 22.4, 9.1), 'gemma', [0, 0, 16, 16],
+                       {"origin": [8, 21.4, 8], "axis": "z", "angle": 45}))
+    base = f'westsmp:item/cassa_{tipo}_'
+    nomi = ['legno', 'coperchio', 'metallo', 'serratura', 'gemma'] + (['corda'] if tipo == 'comune' else [])
+    texture = {n: base + n for n in nomi}
+    texture['particle'] = base + 'legno'
+    return {"parent": "minecraft:block/block", "textures": texture, "elements": e,
+            "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1, 0], "scale": [.54, .54, .54]}}}
+
+def texture_cassa(tipo):
+    col = CASSE[tipo]
+    legno = assi(col['legno'])
+    coperchio = assi([mix(c, (255, 255, 255), .07) for c in col['legno']])
+    t = {'legno': legno, 'coperchio': coperchio, 'metallo': lamina(col['metallo']),
+         'serratura': serratura(col['metallo']), 'gemma': cristallo(col['gemma'])}
+    if tipo == 'comune':
+        corda = Image.new('RGBA', (16, 16))
+        for x in range(16):
+            for y in range(16):
+                c = [(214, 178, 118), (188, 148, 90), (150, 112, 64)][((x + y) // 2) % 3]
+                corda.putpixel((x, y), c + (255,))
+        t['corda'] = corda
+    return t
+
+def dentro_stella(x, y, cx, cy, fuori=9.6, dentro=4.6):
+    angoli = [math.radians(-135 + i*36) for i in range(10)]
+    punte = [(cx + math.cos(a) * (dentro if i % 2 else fuori), cy + math.sin(a) * (dentro if i % 2 else fuori))
+             for i, a in enumerate(angoli)]
+    colpi = False
+    for (x0, y0), (x1, y1) in zip(punte, punte[1:] + punte[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            colpi = not colpi
+    return colpi
+
+def chiave(tipo):
+    """Chiave 32x32 in diagonale: testa in alto a sinistra, denti in basso a destra."""
+    col = CASSE[tipo]
+    met, gem = col['metallo'] if tipo != 'comune' else [(104,66,30),(184,126,58),(244,196,116)], col['gemma']
+    forma = set()
+    def punto(x, y):
+        if 0 <= x < 32 and 0 <= y < 32: forma.add((x, y))
+    cx, cy = 9, 9
+    for x in range(32):
+        for y in range(32):
+            dx, dy = x - cx, y - cy
+            if tipo == 'comune':      # anello tondo
+                dentro = 11 <= dx*dx + dy*dy <= 36
+            elif tipo == 'raro':      # rombo traforato
+                dentro = abs(dx) + abs(dy) <= 9 and (abs(dx), abs(dy)) not in ((4, 0), (5, 0), (0, 4), (0, 5))
+            elif tipo == 'epico':     # tre petali attorno alla gemma
+                dentro = (dx*dx + dy*dy <= 25 or any((x-a)**2 + (y-b)**2 <= r for a, b, r in
+                          ((10, 4, 11), (4, 10, 11), (4, 4, 8)))) and (x, y) not in ((10, 4), (4, 10), (4, 4))
+            else:                     # stella a cinque punte, una verso l'angolo
+                dentro = dentro_stella(x, y, cx, cy)
+            if dentro: punto(x, y)
+    for i in range(13, 28):          # gambo
+        punto(i, i); punto(i+1, i); punto(i, i+1)
+        if i < 27:
+            punto(i+2, i)
+            if tipo == 'leggendario': punto(i, i+2)
+    denti = {'comune': [(21, 4), (25, 4)], 'raro': [(19, 4), (22, 3), (25, 5)],
+             'epico': [(18, 5), (22, 3), (25, 5)], 'leggendario': [(18, 6), (21, 3), (24, 6)]}[tipo]
+    for inizio, lungo in denti:       # denti sotto il gambo
+        for k in range(lungo):
+            punto(inizio - k, inizio + 2 + k); punto(inizio + 1 - k, inizio + 2 + k)
+    for i in (14, 15):                # collare
+        for k in range(-3, 4):
+            punto(i + k, i - k); punto(i + k + 1, i - k)
+    img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    for x, y in forma:
+        t = (x + y) / 56
+        c = mix(met[2], met[1], min(1, t*1.8))
+        if (x+1, y) not in forma or (x, y+1) not in forma: c = met[0]
+        elif (x-1, y) not in forma or (x, y-1) not in forma: c = met[2]
+        img.putpixel((x, y), c + (255,))
+    if tipo != 'comune':              # gemma al centro della testa
+        for x in range(cx-3, cx+4):
+            for y in range(cy-3, cy+4):
+                s = abs(x-cx) + abs(y-cy)
+                if s <= 2:
+                    img.putpixel((x, y), (gem[2] if x+y < cx+cy else gem[1] if x+y == cx+cy else gem[0]) + (255,))
+        img.putpixel((cx-1, cy-1), (255, 255, 255, 255))
+    img = contorno(img, (26, 14, 10, 255))
+    if tipo in ('epico', 'leggendario'):
+        for x, y in ((24, 6), (5, 24)) + (((27, 14),) if tipo == 'leggendario' else ()):
+            for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2)):
+                forte = abs(dx) + abs(dy) < 2
+                img.putpixel((x+dx, y+dy), ((255, 255, 255) if forte else gem[2]) + (255,))
+    return img
+
+def casse_e_chiavi():
+    risorse = os.path.join(PACK, 'assets', 'westsmp')
+    def oggetto(nome, modello):
+        scrivi_json(os.path.join(risorse, 'models', 'item', nome + '.json'), modello)
+        scrivi_json(os.path.join(risorse, 'items', nome + '.json'),
+                    {"model": {"type": "minecraft:model", "model": "westsmp:item/" + nome}})
+    for tipo in CASSE:
+        for parte_, img in texture_cassa(tipo).items():
+            salva(img, 'westsmp', 'textures', 'item', f'cassa_{tipo}_{parte_}.png')
+        oggetto('cassa_' + tipo, modello_cassa(tipo))
+        salva(chiave(tipo), 'westsmp', 'textures', 'item', 'chiave_' + tipo + '.png')
+        oggetto('chiave_' + tipo, {"parent": "minecraft:item/handheld",
+                                   "textures": {"layer0": "westsmp:item/chiave_" + tipo}})
+
 def salva(img, *parti):
     percorso = os.path.join(PACK, 'assets', *parti)
     os.makedirs(os.path.dirname(percorso), exist_ok=True)
@@ -451,6 +691,8 @@ def principale():
         base = ('minecraft', 'textures', 'gui', 'sprites', 'container', forno)
         salva(fiamma(True), *base, 'lit_progress.png')
         salva(freccia(24, 16, (236, 120, 24, 255)), *base, 'burn_progress.png')
+
+    casse_e_chiavi()
 
     scrivi_json(os.path.join(PACK, 'pack.mcmeta'), {"pack": {
         "description": "§6WestSMP §fpack ufficiale", "min_format": [75, 0], "max_format": 999}})

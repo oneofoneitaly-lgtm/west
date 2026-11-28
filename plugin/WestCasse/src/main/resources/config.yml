@@ -3,12 +3,17 @@ versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
+# modelli = aspetto personalizzato di casse e chiavi (serve la resource pack); false = blocchi normali
+# modello (dentro una cassa) = quale usare: comune, raro, epico o leggendario
+modelli: true
+
 # kit = un kit di WestKit; soldi = denaro; comandi = eseguiti dalla console ({player} = nome)
 # materiale + quantita = un oggetto singolo. peso = più è alto più il premio è probabile
 casse:
   comune:
     nome: "<white>Cassa Comune"
     icona: CHEST
+    modello: comune
     premi:
       - {kit: vagabondo, nome: "<gray>Kit Vagabondo", icona: LEATHER_CHESTPLATE, peso: 40}
       - {kit: cowboy, nome: "<white>Kit Cowboy", icona: CHAINMAIL_CHESTPLATE, peso: 28}
@@ -19,6 +24,7 @@ casse:
   raro:
     nome: "<aqua>Cassa Rara"
     icona: ENDER_CHEST
+    modello: raro
     premi:
       - {kit: minatore, nome: "<green>Kit Minatore", icona: IRON_PICKAXE, peso: 34}
       - {kit: sceriffo, nome: "<aqua>Kit Sceriffo", icona: IRON_CHESTPLATE, peso: 30}
@@ -29,6 +35,7 @@ casse:
   epico:
     nome: "<light_purple>Cassa Epica"
     icona: PURPLE_SHULKER_BOX
+    modello: epico
     premi:
       - {kit: sceriffo, nome: "<aqua>Kit Sceriffo", icona: IRON_CHESTPLATE, peso: 24}
       - {kit: fuorilegge, nome: "<blue>Kit Fuorilegge", icona: DIAMOND_CHESTPLATE, peso: 34}
@@ -39,6 +46,7 @@ casse:
   leggendario:
     nome: "<gold>Cassa Leggendaria"
     icona: BEACON
+    modello: leggendario
     premi:
       - {kit: pistolero, nome: "<light_purple>Kit Pistolero", icona: DIAMOND_SWORD, peso: 38}
       - {kit: re-del-west, nome: "<gold>Kit Re del West", icona: NETHERITE_CHESTPLATE, peso: 30, annuncia: true}

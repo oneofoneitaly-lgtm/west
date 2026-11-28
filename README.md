@@ -63,6 +63,8 @@ I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene
 La lobby (mondo `lobby`) si costruisce da sola al primo avvio, con le 4 casse, due classifiche e
 la zona AFK. Chi entra arriva in lobby; il portale lo riporta dov'era nell'SMP.
 Se modifichi l'isola con la creativa e vuoi rifarla: `/westlobby ricostruisci si`.
+Casse e chiavi hanno modelli propri nella resource pack (`modelli: false` in WestCasse per i blocchi normali).
+Scritte fluttuanti: `/westlobby scritta NOME su|giu [blocchi]`, `qui` o `reset` (`tutte` per muoverle insieme).
 
 Il mondo di gioco (`world`) ha deserti, mesa e savane, fiumi, mari e qualche foresta. Lo attiva
 `server/bukkit.yml`. **Vale solo per i pezzi di mondo nuovi:** se il server ha già un `world`,
