@@ -1,5 +1,5 @@
 # WestCombat
-versione: 3
+versione: 4
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -54,6 +54,22 @@ comandi-bloccati:
   - fly
   - efly
   - volo
+  - duello
+  - duel
+  - corsa
+  - corse
+  - race
+  - miniere
+  - dungeon
+  - miniera
+  - parkour
+  - risorse
+  - risorsa
+  - cavallo
+  - stalla
+  - attivita
+  - eventi-west
+  - giochi
 
 messaggi:
   inizio: "<prefisso><red>Sei in combattimento! <gray>Non uscire dal server."

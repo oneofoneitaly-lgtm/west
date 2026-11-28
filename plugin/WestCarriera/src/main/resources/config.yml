@@ -1,0 +1,560 @@
+# WestCarriera - dopo le modifiche: /westcarriera reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+abilita:
+  livello-massimo: 50
+  # soldi al passaggio di livello, moltiplicati per il livello
+  soldi-per-livello: 50
+  miniera:
+    nome: "Miniera"
+    vantaggio: "{percento}% di bottino doppio dai minerali"
+    percento-per-livello: 0.6
+    percento-massimo: 30
+    # i blocchi piazzati dai giocatori non contano
+    esperienza:
+      COAL_ORE: 5
+      COPPER_ORE: 5
+      IRON_ORE: 8
+      GOLD_ORE: 12
+      NETHER_GOLD_ORE: 6
+      NETHER_QUARTZ_ORE: 5
+      REDSTONE_ORE: 8
+      LAPIS_ORE: 10
+      DIAMOND_ORE: 30
+      EMERALD_ORE: 40
+      ANCIENT_DEBRIS: 60
+  combattimento:
+    nome: "Combattimento"
+    vantaggio: "+{percento}% di danno contro i mostri"
+    percento-per-livello: 0.3
+    percento-massimo: 15
+    esperienza-base: 8
+    esperienza:
+      ENDERMAN: 15
+      BLAZE: 15
+      WITHER_SKELETON: 20
+      ELDER_GUARDIAN: 200
+      WARDEN: 400
+      WITHER: 500
+      ENDER_DRAGON: 600
+  pesca:
+    nome: "Pesca"
+    vantaggio: "{percento}% di pesce doppio"
+    percento-per-livello: 0.6
+    percento-massimo: 30
+    esperienza:
+      pesce: 15
+      altro: 25
+
+titoli:
+  novellino:
+    nome: "Novellino"
+    colore: "7"
+    descrizione: "Gioca 1 ora"
+    tipo: "ore"
+    serve: 1
+    soldi: 250
+  veterano:
+    nome: "Veterano"
+    colore: "e"
+    descrizione: "Gioca 24 ore"
+    tipo: "ore"
+    serve: 24
+    soldi: 2500
+  leggenda:
+    nome: "Leggenda"
+    colore: "6"
+    descrizione: "Gioca 100 ore"
+    tipo: "ore"
+    serve: 100
+    soldi: 10000
+  duellante:
+    nome: "Duellante"
+    colore: "c"
+    descrizione: "Vinci 10 duelli"
+    tipo: "contatore:duelli"
+    serve: 10
+    soldi: 2000
+  pistolero:
+    nome: "Pistolero"
+    colore: "4"
+    descrizione: "Uccidi 50 giocatori"
+    tipo: "uccisioni"
+    serve: 50
+    soldi: 5000
+  cacciatore:
+    nome: "Cacciatore"
+    colore: "a"
+    descrizione: "Uccidi 500 mostri"
+    tipo: "mostri"
+    serve: 500
+    soldi: 3000
+  sterminatore:
+    nome: "Sterminatore"
+    colore: "2"
+    descrizione: "Uccidi 5000 mostri"
+    tipo: "mostri"
+    serve: 5000
+    soldi: 10000
+  pescatore:
+    nome: "Pescatore"
+    colore: "b"
+    descrizione: "Pesca 100 pesci"
+    tipo: "pesci"
+    serve: 100
+    soldi: 1500
+  lupo_di_mare:
+    nome: "Lupo di mare"
+    colore: "3"
+    descrizione: "Vinci 5 gare di pesca"
+    tipo: "contatore:pesca"
+    serve: 5
+    soldi: 4000
+  minatore:
+    nome: "Minatore"
+    colore: "8"
+    descrizione: "Miniera livello 15"
+    tipo: "abilita:miniera"
+    serve: 15
+    soldi: 2000
+  re_miniere:
+    nome: "Re delle miniere"
+    colore: "f"
+    descrizione: "Miniera livello 40"
+    tipo: "abilita:miniera"
+    serve: 40
+    soldi: 10000
+  guerriero:
+    nome: "Guerriero"
+    colore: "c"
+    descrizione: "Combattimento livello 25"
+    tipo: "abilita:combattimento"
+    serve: 25
+    soldi: 5000
+  maestro_pesca:
+    nome: "Maestro pescatore"
+    colore: "9"
+    descrizione: "Pesca livello 25"
+    tipo: "abilita:pesca"
+    serve: 25
+    soldi: 5000
+  fantino:
+    nome: "Fantino"
+    colore: "e"
+    descrizione: "Vinci 5 corse"
+    tipo: "contatore:corse"
+    serve: 5
+    soldi: 2500
+  esploratore:
+    nome: "Esploratore"
+    colore: "2"
+    descrizione: "Completa 10 miniere abbandonate"
+    tipo: "contatore:miniere"
+    serve: 10
+    soldi: 5000
+  acrobata:
+    nome: "Acrobata"
+    colore: "d"
+    descrizione: "Completa il parkour"
+    tipo: "contatore:parkour"
+    serve: 1
+    soldi: 1000
+  cercatore:
+    nome: "Cercatore d'oro"
+    colore: "6"
+    descrizione: "Trova 10 tesori"
+    tipo: "contatore:tesori"
+    serve: 10
+    soldi: 4000
+  cacciataglie:
+    nome: "Cacciataglie"
+    colore: "4"
+    descrizione: "Batti il Bandito 3 volte"
+    tipo: "contatore:boss"
+    serve: 3
+    soldi: 6000
+  sostenitore:
+    nome: "Sostenitore"
+    colore: "d"
+    descrizione: "Vota il server 30 volte"
+    tipo: "contatore:voti"
+    serve: 30
+    soldi: 5000
+  affarista:
+    nome: "Affarista"
+    colore: "a"
+    descrizione: "Compra 10 affari dal mercante"
+    tipo: "contatore:affari"
+    serve: 10
+    soldi: 3000
+  ricco:
+    nome: "Ricco"
+    colore: "a"
+    descrizione: "Possiedi 100.000$"
+    tipo: "soldi"
+    serve: 100000
+    soldi: 2000
+  magnate:
+    nome: "Magnate"
+    colore: "6"
+    descrizione: "Possiedi 1.000.000$"
+    tipo: "soldi"
+    serve: 1000000
+    soldi: 10000
+
+pass:
+  durata-giorni: 60
+  livelli: 30
+  esperienza-per-livello: 1000
+  massimo-giornaliero: 3000
+  # in soldi di gioco (0 = non si compra: /pass dai NOME o permesso westpass.premium)
+  prezzo-premium: 100000
+  esperienza:
+    tempo: 50       # ogni 5 minuti giocati muovendosi
+    minerale: 3
+    mostro: 5
+    pesce: 10
+    boss: 500
+    duelli: 100
+    corse: 100
+    miniere: 300
+    parkour: 200
+    tesori: 150
+    pesca: 300
+    voti: 100
+    affari: 20
+  premi:
+    "1":
+      gratis:
+        nome: "600$"
+        soldi: 600
+        comandi: []
+      premium:
+        nome: "1.150$"
+        soldi: 1150
+        comandi: []
+    "2":
+      gratis:
+        nome: "700$"
+        soldi: 700
+        comandi: []
+      premium:
+        nome: "1.300$"
+        soldi: 1300
+        comandi: []
+    "3":
+      gratis:
+        nome: "800$"
+        soldi: 800
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "4":
+      gratis:
+        nome: "900$"
+        soldi: 900
+        comandi: []
+      premium:
+        nome: "1.600$"
+        soldi: 1600
+        comandi: []
+    "5":
+      gratis:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+      premium:
+        nome: "Chiave rara"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} raro 1"
+    "6":
+      gratis:
+        nome: "1.100$"
+        soldi: 1100
+        comandi: []
+      premium:
+        nome: "1.900$"
+        soldi: 1900
+        comandi: []
+    "7":
+      gratis:
+        nome: "1.200$"
+        soldi: 1200
+        comandi: []
+      premium:
+        nome: "2.050$"
+        soldi: 2050
+        comandi: []
+    "8":
+      gratis:
+        nome: "1.300$"
+        soldi: 1300
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "9":
+      gratis:
+        nome: "1.400$"
+        soldi: 1400
+        comandi: []
+      premium:
+        nome: "2.350$"
+        soldi: 2350
+        comandi: []
+    "10":
+      gratis:
+        nome: "Chiave rara"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} raro 1"
+      premium:
+        nome: "Kit Cowboy"
+        soldi: 0
+        comandi:
+          - "westkit:kit dai {player} cowboy"
+    "11":
+      gratis:
+        nome: "1.600$"
+        soldi: 1600
+        comandi: []
+      premium:
+        nome: "2.650$"
+        soldi: 2650
+        comandi: []
+    "12":
+      gratis:
+        nome: "1.700$"
+        soldi: 1700
+        comandi: []
+      premium:
+        nome: "2.800$"
+        soldi: 2800
+        comandi: []
+    "13":
+      gratis:
+        nome: "1.800$"
+        soldi: 1800
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "14":
+      gratis:
+        nome: "1.900$"
+        soldi: 1900
+        comandi: []
+      premium:
+        nome: "3.100$"
+        soldi: 3100
+        comandi: []
+    "15":
+      gratis:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+      premium:
+        nome: "Chiave epica"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} epico 1"
+    "16":
+      gratis:
+        nome: "2.100$"
+        soldi: 2100
+        comandi: []
+      premium:
+        nome: "3.400$"
+        soldi: 3400
+        comandi: []
+    "17":
+      gratis:
+        nome: "2.200$"
+        soldi: 2200
+        comandi: []
+      premium:
+        nome: "3.550$"
+        soldi: 3550
+        comandi: []
+    "18":
+      gratis:
+        nome: "2.300$"
+        soldi: 2300
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "19":
+      gratis:
+        nome: "2.400$"
+        soldi: 2400
+        comandi: []
+      premium:
+        nome: "3.850$"
+        soldi: 3850
+        comandi: []
+    "20":
+      gratis:
+        nome: "Chiave rara"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} raro 1"
+      premium:
+        nome: "Kit Sceriffo"
+        soldi: 0
+        comandi:
+          - "westkit:kit dai {player} sceriffo"
+    "21":
+      gratis:
+        nome: "2.600$"
+        soldi: 2600
+        comandi: []
+      premium:
+        nome: "4.150$"
+        soldi: 4150
+        comandi: []
+    "22":
+      gratis:
+        nome: "2.700$"
+        soldi: 2700
+        comandi: []
+      premium:
+        nome: "4.300$"
+        soldi: 4300
+        comandi: []
+    "23":
+      gratis:
+        nome: "2.800$"
+        soldi: 2800
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "24":
+      gratis:
+        nome: "2.900$"
+        soldi: 2900
+        comandi: []
+      premium:
+        nome: "4.600$"
+        soldi: 4600
+        comandi: []
+    "25":
+      gratis:
+        nome: "Chiave rara"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} raro 1"
+      premium:
+        nome: "2 chiavi epiche"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} epico 2"
+    "26":
+      gratis:
+        nome: "3.100$"
+        soldi: 3100
+        comandi: []
+      premium:
+        nome: "4.900$"
+        soldi: 4900
+        comandi: []
+    "27":
+      gratis:
+        nome: "3.200$"
+        soldi: 3200
+        comandi: []
+      premium:
+        nome: "5.050$"
+        soldi: 5050
+        comandi: []
+    "28":
+      gratis:
+        nome: "3.300$"
+        soldi: 3300
+        comandi: []
+      premium:
+        nome: "Chiave comune"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} comune 1"
+    "29":
+      gratis:
+        nome: "3.400$"
+        soldi: 3400
+        comandi: []
+      premium:
+        nome: "5.350$"
+        soldi: 5350
+        comandi: []
+    "30":
+      gratis:
+        nome: "Chiave epica"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} epico 1"
+      premium:
+        nome: "Chiave leggendaria"
+        soldi: 0
+        comandi:
+          - "westcasse:chiave dai {player} leggendario 1"
+
+voti:
+  # SOSTITUISCI i link con quelli veri dei siti dove hai iscritto il server
+  siti:
+    - "<gray>1. <click:open_url:'https://esempio.it/vota1'><yellow><underlined>Clicca qui per votare (sito 1)</underlined></click>"
+    - "<gray>2. <click:open_url:'https://esempio.it/vota2'><yellow><underlined>Clicca qui per votare (sito 2)</underlined></click>"
+  premio:
+    soldi: 500
+    comandi:
+      - "westcasse:chiave dai {player} comune 1"
+  festa:
+    voti: 20
+    premio:
+      soldi: 1500
+      comandi:
+        - "westcasse:chiave dai {player} raro 1"
+
+messaggi:
+  inventario-pieno: "<prefisso><red>Libera uno spazio nell'inventario."
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  abilita-livello: "<prefisso><gold><abilita> <gray>è salita al livello <white><livello><gray>!"
+  abilita-pesce-doppio: "<prefisso><aqua>Pesca doppia!"
+  abilita-top: "<prefisso><gold>Classifica <abilita>"
+  abilita-top-riga: "<gray><posto>. <white><giocatore> <gold>liv. <livello>"
+  uso-abilita: "<prefisso><gray>Usa: <white>/abilita top miniera|combattimento|pesca"
+  titolo-sbloccato: "<prefisso><white><giocatore> <gray>ha sbloccato il titolo <gold><titolo><gray>!"
+  titolo-scelto: "<prefisso><green>Ora usi il titolo <gold><titolo><green>."
+  titolo-tolto: "<prefisso><gray>Titolo tolto."
+  pass-livello: "<prefisso><gold>Pass livello <white><livello><gold>! <gray>Ritira il premio con <white>/pass"
+  pass-nuova-stagione: "<prefisso><gold><bold>È iniziata la stagione <numero> del Pass del West!"
+  pass-ritirato: "<prefisso><green>Hai ritirato: <white><premio>"
+  pass-conferma: "<prefisso><gray>Il premium di questa stagione costa <gold><prezzo><gray>. Conferma con <white>/pass premium si"
+  pass-premium-attivo: "<prefisso><light_purple>Pass premium attivo!"
+  pass-gia-premium: "<prefisso><gray>Hai già il premium."
+  pass-non-in-vendita: "<prefisso><red>Il premium non si compra in gioco."
+  pass-dato: "<prefisso><green>Premium dato a <white><giocatore><green>."
+  uso-pass-dai: "<prefisso><gray>Usa: <white>/pass dai NOME"
+  voto-annuncio: "<prefisso><white><giocatore> <gray>ha votato il server su <sito>! <yellow>/vota"
+  voto-grazie: "<prefisso><green>Grazie per il voto! <gray>Premi ricevuti: <white><quanti>"
+  voto-festa: "<prefisso><gold><bold>VOTE PARTY! <yellow>Premio per tutti gli online!"
+  voto-titolo: "<prefisso><gold>Vota il server e ricevi premi:"
+  voto-progresso: "<prefisso><gray>Vote party: <white><voti><gray>/<white><soglia>"
+  voto-registrato: "<prefisso><green>Voto di <white><giocatore> <green>registrato."
+  uso-votoricevuto: "<prefisso><red>Usa /votoricevuto NOME [sito] con un giocatore già entrato."

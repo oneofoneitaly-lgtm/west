@@ -1,5 +1,5 @@
 # WestChat - il formato (rango, nome, colori) si imposta in plugins/LPC/config.yml
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -40,6 +40,12 @@ annunci:
     - "<newline><prefisso><red><bold>ATTENZIONE</bold><newline><reset>  <gray>Non uscire dal server durante un combattimento:<newline>  <gray>moriresti e perderesti gli oggetti.<newline>"
     - "<newline><prefisso><green><bold>COMODITÀ</bold><newline><reset>  <gray>Zaino portatile: <click:suggest_command:'/zaino '><#ff9a3c>/zaino</click><newline>  <gray>Taglia alberi, vene e ripianta: <click:suggest_command:'/comodita '><#ff9a3c>/comodita</click><newline>"
     - "<newline><prefisso><yellow><bold>REGOLE</bold><newline><reset>  <gray>Rispetta tutti: leggi le <click:suggest_command:'/regole '><#ff9a3c>/regole</click><gray>.<newline>  <gray>Lo staff non chiede mai la tua password.<newline>"
+    - "<newline><prefisso><gold><bold>COSA FARE</bold><newline><reset>  <gray>Duelli, corse, miniere e molto altro: <click:suggest_command:'/attivita '><#ff9a3c>/attivita</click><newline>"
+    - "<newline><prefisso><red><bold>IL BANDITO</bold><newline><reset>  <gray>Ogni sabato sera arriva il boss. Info: <click:suggest_command:'/boss '><#ff9a3c>/boss</click><newline>"
+    - "<newline><prefisso><yellow><bold>PASS DEL WEST</bold><newline><reset>  <gray>Gioca e ritira i premi della stagione: <click:suggest_command:'/pass '><#ff9a3c>/pass</click><newline>  <gray>Sblocca i titoli con <click:suggest_command:'/titoli '><#ff9a3c>/titoli</click><gray>.<newline>"
+    - "<newline><prefisso><green><bold>MONDO RISORSE</bold><newline><reset>  <gray>Scava lontano da casa con <click:suggest_command:'/risorse '><#ff9a3c>/risorse</click><gray>.<newline>  <gray>Viene rinnovato ogni settimana.<newline>"
+    - "<newline><prefisso><aqua><bold>VOTA IL SERVER</bold><newline><reset>  <gray>Aiutaci a crescere e ricevi premi: <click:suggest_command:'/vota '><#ff9a3c>/vota</click><newline>"
+    - "<newline><prefisso><light_purple><bold>COMPAGNI</bold><newline><reset>  <gray>Prendi un animale con <click:suggest_command:'/pet '><#ff9a3c>/pet</click> <gray>o un <click:suggest_command:'/cavallo '><#ff9a3c>/cavallo</click><gray>.<newline>"
 
 messaggi:
   troppo-veloce: "<prefisso><red>Vai piano! <gray>Aspetta <white><secondi>s<gray>."

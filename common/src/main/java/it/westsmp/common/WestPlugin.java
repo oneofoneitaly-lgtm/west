@@ -191,6 +191,15 @@ public abstract class WestPlugin extends JavaPlugin {
         }
     }
 
+    /** Dà il premio scritto nel config in "percorso": soldi e comandi. */
+    public void premia(String percorso, Player p) {
+        double soldi = getConfig().getDouble(percorso + ".soldi");
+        if (soldi > 0) {
+            Soldi.aggiungi(p, soldi);
+        }
+        esegui(getConfig().getStringList(percorso + ".comandi"), p.getName());
+    }
+
     protected void comando(String nome, TabExecutor esecutore) {
         PluginCommand comando = getCommand(nome);
         if (comando == null) {

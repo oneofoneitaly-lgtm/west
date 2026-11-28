@@ -1,0 +1,30 @@
+name: WestFrontiera
+version: '${version}'
+main: it.westsmp.frontiera.WestFrontiera
+api-version: '1.21'
+description: Mercante, boss, tesori e gare di pesca
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestCasse]
+commands:
+  mercante:
+    description: Il mercante itinerante
+    permission: westfrontiera.usa
+  boss:
+    description: Il boss della settimana
+    aliases: [bandito]
+    permission: westfrontiera.usa
+  tesoro:
+    description: Caccia al tesoro
+    aliases: [tesori]
+    permission: westfrontiera.usa
+  pesca:
+    description: Gara di pesca
+    permission: westfrontiera.usa
+  westfrontiera:
+    description: Ricarica il plugin
+    permission: westfrontiera.admin
+permissions:
+  westfrontiera.usa:
+    default: true
+  westfrontiera.admin:
+    default: op

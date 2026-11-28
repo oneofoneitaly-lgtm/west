@@ -1,0 +1,20 @@
+name: WestRisorse
+version: '${version}'
+main: it.westsmp.risorse.WestRisorse
+api-version: '1.21'
+description: Mondo risorse che si rinnova
+authors: [Adryh01]
+softdepend: [Essentials]
+commands:
+  risorse:
+    description: Vai nel mondo risorse
+    aliases: [risorsa]
+    permission: westrisorse.usa
+  westrisorse:
+    description: Ricarica il plugin
+    permission: westrisorse.admin
+permissions:
+  westrisorse.usa:
+    default: true
+  westrisorse.admin:
+    default: op

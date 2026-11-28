@@ -1,5 +1,5 @@
 # WestNPC - dopo le modifiche: /westnpc reload
-versione: 1
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -43,6 +43,54 @@ npc:
     nome: "<white><bold>Guida"
     comando: "menu"
     professione: SHEPHERD
+  attivita:
+    nome: "<gold><bold>Capo spedizioni"
+    comando: "attivita"
+    professione: CARTOGRAPHER
+  duelli:
+    nome: "<red><bold>Pistolero"
+    comando: "duello classifica"
+    professione: WEAPONSMITH
+  corse:
+    nome: "<yellow><bold>Fantino"
+    comando: "corsa"
+    professione: LEATHERWORKER
+  miniere:
+    nome: "<gray><bold>Vecchio minatore"
+    comando: "miniere"
+    professione: MASON
+  pass:
+    nome: "<gold><bold>Cronista del West"
+    comando: "pass"
+    professione: LIBRARIAN
+  titoli:
+    nome: "<yellow><bold>Sindaco"
+    comando: "titoli"
+    professione: LIBRARIAN
+  abilita:
+    nome: "<aqua><bold>Maestro"
+    comando: "abilita"
+    professione: TOOLSMITH
+  pet:
+    nome: "<light_purple><bold>Allevatore"
+    comando: "pet"
+    professione: SHEPHERD
+  stalla:
+    nome: "<#c8864a><bold>Stalliere"
+    comando: "cavallo menu"
+    professione: LEATHERWORKER
+  tesoro:
+    nome: "<gold><bold>Cartografo"
+    comando: "tesoro"
+    professione: CARTOGRAPHER
+  risorse:
+    nome: "<green><bold>Esploratore"
+    comando: "risorse"
+    professione: FLETCHER
+  voto:
+    nome: "<aqua><bold>Messaggero"
+    comando: "vota"
+    professione: FARMER
 
 messaggi:
   uso: "<prefisso><gray>Usa: <white>/npc crea TIPO<gray>, <white>/npc rimuovi <gray>o <white>/npc lista"

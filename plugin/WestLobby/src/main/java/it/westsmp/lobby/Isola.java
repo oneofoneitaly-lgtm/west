@@ -530,6 +530,7 @@ final class Isola {
         npc.put("premi", new double[]{-19.5, 1, 13.5, 180});
         // vicino all'arrivo
         npc.put("guida", new double[]{-2.5, 1, 15.5, -27});
+        npc.put("attivita", new double[]{3.5, 1, 15.5, 27});
     }
 
     // ---------------- collegamenti di staccionate e vetri ----------------

@@ -1,5 +1,5 @@
 # WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
-versione: 3
+versione: 4
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -53,6 +53,7 @@ ranghi:
       - "westcosmetici.vip"
       - "westkit.vip"
       - "westlobby.volo"
+      - "westpass.premium"
       - "essentials.sethome.multiple.vip"
       - "essentials.back"
       - "essentials.back.ondeath"
@@ -196,6 +197,11 @@ ranghi:
       - "westcombat.admin"
       - "westchat.admin"
       - "westac.admin"
+      - "westarene.admin"
+      - "westfrontiera.admin"
+      - "westcarriera.admin"
+      - "westpet.admin"
+      - "westrisorse.admin"
   manager:
     peso: 80
     simbolo: "\uE00E"

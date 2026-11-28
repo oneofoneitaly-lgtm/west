@@ -166,7 +166,9 @@ final class Viaggi implements Listener {
     public void teletrasporto(PlayerTeleportEvent event) {
         World lobby = plugin.lobby();
         Location da = event.getFrom();
-        if (lobby == null || da.getWorld().equals(lobby) || !event.getTo().getWorld().equals(lobby)) {
+        // dalle arene non si "torna": il portale riporta al punto di prima
+        if (lobby == null || da.getWorld().equals(lobby) || !event.getTo().getWorld().equals(lobby)
+                || da.getWorld().getName().equals("westsmp_arene")) {
             return;
         }
         event.getPlayer().getPersistentDataContainer().set(ritorno, PersistentDataType.STRING,

@@ -49,6 +49,11 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestNPC | personaggi cliccabili: negozio, aste, vendita, lavori, kit, premi, casse, regole, guida | staff: `/npc` |
 | WestAC | anticheat: fly, speed, reach, autoclick, killaura, nuker, piazzamento troppo rapido, avvisi x-ray | staff: `/ac` |
 | WestStaff | staff mode, controlli, segnalazioni, punizioni | `/staff` `/sc` `/blocca` `/controlla` `/segnala` `/segnalazioni` `/punisci` `/avvisa` `/storico` `/smuta` `/perdona` |
+| WestArene | duelli con arene, corse di cavalli, miniere abbandonate, parkour in lobby | `/duello` `/corsa` `/miniere` `/parkour` `/attivita` |
+| WestFrontiera | mercante itinerante, boss del sabato, cacce al tesoro, gare di pesca | `/mercante` `/boss` `/tesoro` `/pesca` |
+| WestCarriera | pass stagionale, titoli in chat, abilità, voti e vote party | `/pass` `/titoli` `/abilita` `/vota` |
+| WestPet | pet che ti seguono e cavallo personale | `/pet` `/cavallo` |
+| WestRisorse | mondo risorse che si rinnova ogni 7 giorni | `/risorse` |
 
 Ogni plugin si ricarica con `/west<nome> reload` (es. `/westchat reload`).
 I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene applicato da solo
@@ -85,6 +90,37 @@ Nomi e comandi in `plugins/WestNPC/config.yml`.
 VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` in tutta la lobby e
 entro 60 blocchi dallo spawn dell'SMP. Uscendo dalla zona (o in PvP) si spegne, senza danni da
 caduta. Admin e superiori volano ovunque. Per spostare la zona: `/westlobby spawnvolo 60`.
+
+## Attività
+Arene, pista, miniere e parkour si costruiscono da sole al primo avvio: non c'è niente da
+preparare. Se la lobby era già costruita, `/westlobby ricostruisci si` aggiunge il nuovo
+personaggio **Capo spedizioni** (menu delle attività).
+
+| Attività | Come funziona | Staff |
+|---|---|---|
+| Duelli | `/duello NOME`; chi perde non muore, pozioni, cibo e frecce si consumano | `/westarene ricostruisci` |
+| Corse | `/corsa`, cavalli prestati, premio con almeno 2 fantini | |
+| Miniere | `/miniere`, fino a 4 giocatori, ondate e boss finale, una volta l'ora | |
+| Parkour | `/parkour` in lobby, checkpoint, classifica, premio giornaliero | |
+| Mercante | ogni 90 minuti per 10 minuti, offerte rare in quantità limitata | `/mercante arriva`, `via`, `posizione` |
+| Bandito | sabato alle 21:00 (ora italiana) | `/boss evoca`, `via`, `posizione` |
+| Tesori | `/tesoro` costa 250$, segui la freccia con la mappa in mano | |
+| Gara di pesca | ogni 2 ore per 5 minuti, vince il pesce più lungo | `/pesca avvia`, `ferma` |
+| Mondo risorse | `/risorse`, si rinnova ogni 7 giorni | `/risorse reset si` |
+
+Il mercante compare vicino allo spawn del mondo di gioco (`/setworldspawn`); il Bandito in un punto
+a caso fra 150 e 250 blocchi, a meno di non fissarlo con `/boss posizione`.
+
+**Pass:** 60 giorni, 30 livelli. Il premium si compra con i soldi di gioco (`/pass premium`), è
+incluso dal rango VIP in su (permesso `westpass.premium`) e lo staff può darlo con `/pass dai NOME`.
+
+**Voti:** serve il plugin **NuVotifier** (o una sua versione aggiornata come azuvotifier), da
+scaricare a parte e collegare ai siti di classifiche. Metti i tuoi link in
+`plugins/WestCarriera/config.yml` (`voti.siti`). Senza NuVotifier si può usare da console
+`votoricevuto NOME`.
+
+**Mondo risorse:** quando si rinnova viene cancellato per sempre, comprese casse e tombe. Dentro
+non si possono salvare case o warp.
 
 ## Annunci
 Uno ogni 5 minuti (`plugins/WestChat/config.yml`). Quelli con Discord e sito partono solo dopo

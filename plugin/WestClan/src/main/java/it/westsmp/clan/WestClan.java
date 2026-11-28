@@ -408,7 +408,9 @@ public final class WestClan extends WestPlugin implements Listener {
                 && proiettile.getShooter() instanceof Player tiratore) {
             aggressore = tiratore;
         }
-        if (aggressore == null || aggressore.equals(vittima)) {
+        // in duello si combatte anche fra compagni di clan
+        if (aggressore == null || aggressore.equals(vittima)
+                || vittima.hasMetadata("westsmp_duello") && aggressore.hasMetadata("westsmp_duello")) {
             return;
         }
         Clan c = di(vittima.getUniqueId());

@@ -1,0 +1,37 @@
+name: WestCarriera
+version: '${version}'
+main: it.westsmp.carriera.WestCarriera
+api-version: '1.21'
+description: Pass stagionale, titoli, abilità e voti
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestCasse, WestKit, Votifier, NuVotifier, azuvotifier]
+commands:
+  pass:
+    description: Il pass stagionale
+    aliases: [stagione]
+    permission: westcarriera.usa
+  titoli:
+    description: Obiettivi e titoli
+    aliases: [obiettivi, titolo]
+    permission: westcarriera.usa
+  abilita:
+    description: Le tue abilità
+    aliases: [skill]
+    permission: westcarriera.usa
+  vota:
+    description: Vota il server
+    aliases: [voto]
+    permission: westcarriera.usa
+  votoricevuto:
+    description: Registra un voto
+    permission: westcarriera.admin
+  westcarriera:
+    description: Ricarica il plugin
+    permission: westcarriera.admin
+permissions:
+  westcarriera.usa:
+    default: true
+  westcarriera.admin:
+    default: op
+  westpass.premium:
+    default: false

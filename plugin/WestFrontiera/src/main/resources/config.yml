@@ -1,0 +1,215 @@
+# WestFrontiera - dopo le modifiche: /westfrontiera reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# mondo in cui compaiono mercante, boss e tesori
+mondo: world
+
+mercante:
+  ogni-minuti: 90
+  resta-minuti: 10
+  offerte-per-visita: 5
+  nome: "<gold><bold>Mercante itinerante"
+  titolo: "<gold><bold>Offerte rare"
+  # senza /mercante posizione compare vicino allo spawn
+  offerte:
+    mending:
+      materiale: ENCHANTED_BOOK
+      quantita: 1
+      prezzo: 25000
+      scorta: 3
+      nome: "<light_purple>Libro: Riparazione"
+      incantesimi: ["mending:1"]
+    efficienza:
+      materiale: ENCHANTED_BOOK
+      quantita: 1
+      prezzo: 18000
+      scorta: 3
+      nome: "<light_purple>Libro: Efficienza V"
+      incantesimi: ["efficiency:5"]
+    fortuna:
+      materiale: ENCHANTED_BOOK
+      quantita: 1
+      prezzo: 22000
+      scorta: 2
+      nome: "<light_purple>Libro: Fortuna III"
+      incantesimi: ["fortune:3"]
+    totem:
+      materiale: TOTEM_OF_UNDYING
+      quantita: 1
+      prezzo: 30000
+      scorta: 2
+      nome: "<gold>Totem dell'immortalità"
+    tridente:
+      materiale: TRIDENT
+      quantita: 1
+      prezzo: 45000
+      scorta: 1
+      nome: "<aqua>Tridente"
+    elytra:
+      materiale: ELYTRA
+      quantita: 1
+      prezzo: 120000
+      scorta: 1
+      nome: "<light_purple><bold>Elytra"
+    mela:
+      materiale: ENCHANTED_GOLDEN_APPLE
+      quantita: 1
+      prezzo: 60000
+      scorta: 1
+      nome: "<gold>Mela d'oro incantata"
+    netherite:
+      materiale: NETHERITE_INGOT
+      quantita: 1
+      prezzo: 35000
+      scorta: 2
+      nome: "<dark_gray>Lingotto di netherite"
+    cuore:
+      materiale: HEART_OF_THE_SEA
+      quantita: 1
+      prezzo: 15000
+      scorta: 2
+      nome: "<blue>Cuore del mare"
+    conchiglie:
+      materiale: SHULKER_SHELL
+      quantita: 2
+      prezzo: 20000
+      scorta: 3
+      nome: "<light_purple>Gusci di shulker"
+    sella:
+      materiale: SADDLE
+      quantita: 1
+      prezzo: 3000
+      scorta: 4
+      nome: "<gold>Sella"
+    spugna:
+      materiale: SPONGE
+      quantita: 16
+      prezzo: 8000
+      scorta: 3
+      nome: "<yellow>Spugne"
+    chiave:
+      materiale: TRIPWIRE_HOOK
+      quantita: 1
+      prezzo: 15000
+      scorta: 3
+      nome: "<gold>Chiave epica"
+      comandi: ["westcasse:chiave dai {player} epico 1"]
+
+boss:
+  giorno: sabato
+  ora: "21:00"
+  fuso-orario: Europe/Rome
+  durata-minuti: 20
+  nome: "<dark_red><bold>Il Bandito"
+  vita: 600
+  danno: 12
+  danno-dinamite: 8
+  # a chi ha fatto almeno il 5% del danno
+  premio:
+    soldi: 3000
+    comandi: 
+      - "westcasse:chiave dai {player} epico 1"
+  # in più al migliore
+  premio-migliore:
+    soldi: 5000
+    comandi: 
+      - "westcasse:chiave dai {player} leggendario 1"
+
+tesori:
+  costo: 250
+  pausa-minuti: 60
+  distanza-minima: 300
+  distanza-massima: 1500
+  # premi estratti a sorte (più peso = più probabile)
+  premi:
+    sacchetto:
+      peso: 50
+      nome: "un sacchetto di monete"
+      soldi: 1000
+      comandi: []
+    scrigno:
+      peso: 30
+      nome: "uno scrigno di monete"
+      soldi: 2500
+      comandi: []
+    chiave:
+      peso: 15
+      nome: "una chiave rara"
+      soldi: 500
+      comandi: 
+        - "westcasse:chiave dai {player} raro 1"
+    leggenda:
+      peso: 5
+      nome: "il tesoro del bandito"
+      soldi: 8000
+      comandi: 
+        - "westcasse:chiave dai {player} epico 1"
+
+pesca:
+  ogni-minuti: 120
+  durata-minuti: 5
+  minimo-giocatori: 2
+  premi:
+    "1":
+      soldi: 3000
+      comandi: 
+        - "westcasse:chiave dai {player} raro 1"
+    "2":
+      soldi: 1500
+      comandi: []
+    "3":
+      soldi: 800
+      comandi: []
+    partecipazione:
+      soldi: 150
+      comandi: []
+
+messaggi:
+  posizione-salvata: "<prefisso><green>Posizione salvata."
+  inventario-pieno: "<prefisso><red>Libera uno spazio nell'inventario."
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  mercante-arrivato: "<prefisso><gold><bold>È arrivato il mercante itinerante! <gray>x <white><x> <gray>z <white><z> <gray>per <minuti> minuti."
+  mercante-partito: "<prefisso><gray>Il mercante itinerante è ripartito."
+  mercante-qui: "<prefisso><gray>Il mercante è a x <white><x> <gray>z <white><z> <gray>ancora per <white><tempo><gray>."
+  mercante-assente: "<prefisso><gray>Il mercante tornerà fra circa <white><tempo><gray>."
+  mercante-esaurito: "<prefisso><red>Offerta esaurita."
+  mercante-gia-comprato: "<prefisso><red>Questa l'hai già comprata."
+  mercante-comprato: "<prefisso><green>Affare fatto per <gold><prezzo><green>!"
+  uso-mercante: "<prefisso><gray>Usa: <white>/mercante arriva<gray>, <white>via <gray>o <white>posizione"
+  boss-preavviso: "<prefisso><red>Il Bandito arriva fra 10 minuti! <gray>Preparate le armi."
+  boss-comparso: "<prefisso><dark_red><bold>IL BANDITO È ARRIVATO! <gray>x <white><x> <gray>z <white><z>"
+  boss-fuggito: "<prefisso><gray>Il Bandito è fuggito col bottino."
+  boss-sconfitto: "<prefisso><green><bold>Il Bandito è stato catturato!"
+  boss-classifica: "<gray><posto>. <white><giocatore> <red><danno> danni"
+  boss-scagnozzi: "<red>Il Bandito chiama i suoi scagnozzi!"
+  boss-dinamite: "<red>Dinamite!"
+  boss-carica: "<red>Il Bandito ti ha puntato!"
+  boss-evocato: "<prefisso><green>Il Bandito sta arrivando."
+  boss-qui: "<prefisso><red>Il Bandito è a x <white><x> <red>z <white><z><red>!"
+  boss-quando: "<prefisso><gray>Il Bandito arriverà <white><data><gray>."
+  uso-boss: "<prefisso><gray>Usa: <white>/boss evoca<gray>, <white>via <gray>o <white>posizione"
+  tesoro-cercando: "<prefisso><gray>Sto cercando una vecchia mappa..."
+  tesoro-fallito: "<prefisso><red>Nessuna mappa trovata, riprova. <gray>Non hai pagato nulla."
+  tesoro-iniziato: "<prefisso><gold>Il tesoro è a x <white><x> <gold>z <white><z><gold>. Segui la mappa!"
+  tesoro-in-corso: "<prefisso><gray>Hai già una caccia: x <white><x> <gray>z <white><z> <dark_gray>(/tesoro abbandona)"
+  tesoro-pausa: "<prefisso><red>Prossima mappa fra <white><tempo><red>."
+  tesoro-abbandonato: "<prefisso><gray>Caccia abbandonata."
+  tesoro-nessuno: "<prefisso><red>Non hai una caccia in corso."
+  tesoro-non-qui: "<prefisso><gray>Qui non c'è niente. Segui la freccia."
+  tesoro-freccia: "<gold><freccia> <white><distanza> blocchi"
+  tesoro-sopra: "<green><bold>Sei sul tesoro! Clic destro"
+  tesoro-altro-mondo: "<gray>Il tesoro è nel mondo principale"
+  tesoro-trovato: "<prefisso><white><giocatore> <gold>ha trovato <premio><gold>!"
+  pesca-inizio: "<prefisso><blue><bold>Gara di pesca! <gray>Hai <minuti> minuti: vince il pesce più lungo."
+  pesca-barra: "<blue>Gara di pesca <white><tempo> <dark_gray>| <gold><giocatore> <taglia> cm"
+  pesca-barra-vuota: "<blue>Gara di pesca <white><tempo> <dark_gray>| <gray>nessun pesce"
+  pesca-preso: "<prefisso><gray>Il tuo pesce misura <white><taglia> cm<gray>."
+  pesca-nuovo-primo: "<prefisso><white><giocatore> <blue>è in testa con un pesce di <white><taglia> cm<blue>!"
+  pesca-fine: "<prefisso><blue><bold>La gara di pesca è finita!"
+  pesca-posto: "<gray><posto>. <white><giocatore> <blue><taglia> cm"
+  pesca-nessuno: "<prefisso><gray>Gara finita: nessuno ha pescato."
+  pesca-annullata: "<prefisso><gray>Gara di pesca annullata."
+  pesca-prossima: "<prefisso><gray>Prossima gara di pesca fra circa <white><tempo><gray>."
+  uso-pesca: "<prefisso><gray>Usa: <white>/pesca avvia <gray>o <white>ferma"

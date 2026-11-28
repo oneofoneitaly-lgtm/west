@@ -1,0 +1,35 @@
+name: WestArene
+version: '${version}'
+main: it.westsmp.arene.WestArene
+api-version: '1.21'
+description: Duelli, corse, miniere e parkour
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestLobby, WestCasse]
+commands:
+  duello:
+    description: Sfida un giocatore
+    aliases: [duel]
+    permission: westarene.usa
+  corsa:
+    description: Corse di cavalli
+    aliases: [corse, race]
+    permission: westarene.usa
+  miniere:
+    description: Miniere abbandonate
+    aliases: [dungeon, miniera]
+    permission: westarene.usa
+  parkour:
+    description: Il parkour della lobby
+    permission: westarene.usa
+  attivita:
+    description: Menu delle attivita
+    aliases: [eventi-west, giochi]
+    permission: westarene.usa
+  westarene:
+    description: Amministra le arene
+    permission: westarene.admin
+permissions:
+  westarene.usa:
+    default: true
+  westarene.admin:
+    default: op

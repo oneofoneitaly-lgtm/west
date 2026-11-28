@@ -1,0 +1,192 @@
+# WestArene - dopo le modifiche: /westarene reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# comandi utilizzabili durante un duello, una corsa o in miniera
+comandi-permessi: [msg, tell, w, r, reply, rispondi, sc, cc, duello, corsa, miniere, attivita]
+
+duelli:
+  durata-massima-secondi: 300
+  # contano una volta ogni 30 minuti per la stessa coppia
+  premio:
+    soldi: 250
+    comandi: []
+corse:
+  attesa-secondi: 20
+  velocita-cavalli: 0.28
+  # solo al primo posto e con almeno 2 cavalieri
+  premio:
+    soldi: 750
+    comandi: []
+miniere:
+  attesa-secondi: 20
+  durata-massima-minuti: 10
+  pausa-minuti: 60
+  nome-capo: "<dark_red><bold>Capo Minatore"
+  premio:
+    soldi: 1500
+    comandi:
+      - "westcasse:chiave dai {player} raro 1"
+parkour:
+  mondo: lobby
+  # al massimo una volta al giorno
+  premio:
+    soldi: 500
+    comandi: []
+
+# menu /attivita
+attivita:
+  titolo: "<gold><bold>Attività del West"
+  righe: 4
+  voci:
+    duelli:
+      slot: 10
+      materiale: IRON_SWORD
+      nome: "<red><bold>Duelli"
+      descrizione: ["<gray>Sfida: /duello NOME", " ", "<yellow>▸ Clicca"]
+      comando: "duello"
+    corse:
+      slot: 11
+      materiale: SADDLE
+      nome: "<gold><bold>Corse di cavalli"
+      descrizione: ["<gray>Due giri di pista", " ", "<yellow>▸ Clicca"]
+      comando: "corsa"
+    miniere:
+      slot: 12
+      materiale: IRON_PICKAXE
+      nome: "<gray><bold>Miniere abbandonate"
+      descrizione: ["<gray>Mostri, un capo e un premio", " ", "<yellow>▸ Clicca"]
+      comando: "miniere"
+    parkour:
+      slot: 13
+      materiale: FEATHER
+      nome: "<aqua><bold>Parkour"
+      descrizione: ["<gray>Salta contro il tempo", " ", "<yellow>▸ Clicca"]
+      comando: "parkour"
+    boss:
+      slot: 14
+      materiale: CROSSBOW
+      nome: "<dark_red><bold>Boss Bandito"
+      descrizione: ["<gray>Quando arriva il prossimo", " ", "<yellow>▸ Clicca"]
+      comando: "boss"
+    tesoro:
+      slot: 15
+      materiale: FILLED_MAP
+      nome: "<yellow><bold>Caccia al tesoro"
+      descrizione: ["<gray>Una mappa e una X da trovare", " ", "<yellow>▸ Clicca"]
+      comando: "tesoro"
+    pesca:
+      slot: 16
+      materiale: FISHING_ROD
+      nome: "<blue><bold>Gara di pesca"
+      descrizione: ["<gray>Chi prende il pesce più grande", " ", "<yellow>▸ Clicca"]
+      comando: "pesca"
+    mercante:
+      slot: 19
+      materiale: EMERALD
+      nome: "<green><bold>Mercante itinerante"
+      descrizione: ["<gray>Offerte rare, a tempo", " ", "<yellow>▸ Clicca"]
+      comando: "mercante"
+    pass:
+      slot: 20
+      materiale: NETHER_STAR
+      nome: "<light_purple><bold>Pass del West"
+      descrizione: ["<gray>30 livelli di premi", " ", "<yellow>▸ Clicca"]
+      comando: "pass"
+    titoli:
+      slot: 21
+      materiale: NAME_TAG
+      nome: "<#ffd56b><bold>Obiettivi e titoli"
+      descrizione: ["<gray>Il tuo titolo in chat", " ", "<yellow>▸ Clicca"]
+      comando: "titoli"
+    abilita:
+      slot: 22
+      materiale: EXPERIENCE_BOTTLE
+      nome: "<green><bold>Abilità"
+      descrizione: ["<gray>Miniera, combattimento, pesca", " ", "<yellow>▸ Clicca"]
+      comando: "abilita"
+    pet:
+      slot: 23
+      materiale: BONE
+      nome: "<#c8864a><bold>Pet"
+      descrizione: ["<gray>Un amico che ti segue", " ", "<yellow>▸ Clicca"]
+      comando: "pet"
+    cavallo:
+      slot: 24
+      materiale: GOLDEN_HORSE_ARMOR
+      nome: "<gold><bold>Il tuo cavallo"
+      descrizione: ["<gray>Chiamalo dove vuoi", " ", "<yellow>▸ Clicca"]
+      comando: "cavallo"
+    risorse:
+      slot: 25
+      materiale: GRASS_BLOCK
+      nome: "<dark_green><bold>Mondo risorse"
+      descrizione: ["<gray>Scava senza rovinare l'SMP", " ", "<yellow>▸ Clicca"]
+      comando: "risorse"
+    vota:
+      slot: 31
+      materiale: PAPER
+      nome: "<white><bold>Vota il server"
+      descrizione: ["<gray>Premi e vote party", " ", "<yellow>▸ Clicca"]
+      comando: "vota"
+
+messaggi:
+  non-pronto: "<prefisso><red>Non è ancora pronto, riprova fra poco."
+  non-disponibile: "<prefisso><red>Ora non è possibile <gray>(combattimento, già in un'attività o modalità sbagliata)."
+  non-in-gioco: "<prefisso><gray>Non stai partecipando."
+  comando-bloccato: "<prefisso><red>Durante l'attività questo comando è bloccato."
+  vietato: "<prefisso><red>Non puoi andare lì."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non online."
+  classifica-vuota: "<gray>Ancora nessuno."
+  ricostruito: "<prefisso><green>Fatto."
+  uso-admin: "<prefisso><gray>Usa: <white>/westarene reload<gray>, <white>ricostruisci <gray>o <white>parkour"
+  titolo-conto: "<gold><bold><secondi>"
+  titolo-via: "<green><bold>VIA!"
+  duello-uso: "<prefisso><gray>Usa: <white>/duello NOME<gray>, <white>accetta<gray>, <white>rifiuta<gray>, <white>esci <gray>o <white>classifica"
+  sfida-inviata: "<prefisso><gray>Sfida inviata a <white><giocatore><gray>."
+  sfida-ricevuta: "<prefisso><white><giocatore> <gold>ti sfida a duello! <gray>Hai 30 secondi: <green>/duello accetta"
+  gia-sfidato: "<prefisso><gray>Lo hai già sfidato, aspetta."
+  nessuna-sfida: "<prefisso><red>Non hai sfide da accettare."
+  duello-rifiutato: "<prefisso><gray>Sfide rifiutate."
+  arene-piene: "<prefisso><red>Le arene sono tutte occupate."
+  duello-vinto: "<prefisso><green>Hai vinto il duello contro <white><giocatore><green>!"
+  duello-perso: "<prefisso><red>Hai perso il duello contro <white><giocatore><red>."
+  duello-pari: "<prefisso><gray>Tempo scaduto: pareggio."
+  classifica-duelli: "<prefisso><gold><bold>Migliori duellanti"
+  classifica-duelli-riga: "<gray><posto>. <white><giocatore> <green><vinti> vinti <dark_gray>/ <red><persi> persi"
+  corsa-annuncio: "<prefisso><white><giocatore> <gold>apre una corsa di cavalli! <gray>Si parte fra <secondi>s: <green>/corsa"
+  corsa-iscritto: "<prefisso><green>Sei iscritto! <gray>Partenza fra <secondi>s."
+  gia-in-attesa: "<prefisso><gray>Sei già in attesa (<secondi>s)."
+  corsa-piena: "<prefisso><red>La corsa è al completo."
+  corsa-in-corso: "<prefisso><red>C'è già una corsa in pista."
+  corsa-uscito: "<prefisso><gray>Iscrizione annullata."
+  corsa-barra: "<gold>Giro <white><giro>/<giri> <dark_gray>| <white><tempo>"
+  corsa-arrivo: "<prefisso><white><giocatore> <gray>arriva <gold><posto>° <gray>in <white><tempo>"
+  corsa-record: "<prefisso><green>Nuovo record personale: <white><tempo>"
+  corsa-tempo-scaduto: "<prefisso><red>Tempo scaduto."
+  classifica-corse: "<prefisso><gold><bold>Tempi migliori in pista"
+  classifica-tempo-riga: "<gray><posto>. <white><giocatore> <gold><tempo>"
+  miniere-annuncio: "<prefisso><white><giocatore> <gold>scende nelle miniere abbandonate! <gray>Unisciti entro <secondi>s: <green>/miniere"
+  miniere-unito: "<prefisso><white><giocatore> <gray>è nella squadra. Si scende fra <secondi>s."
+  miniere-piene: "<prefisso><red>Tutte le miniere sono occupate."
+  miniere-pausa: "<prefisso><red>Sei ancora stanco: torna fra <white><tempo><red>."
+  miniere-inizio: "<prefisso><gray>Attraversa il passaggio... <dark_gray>(/miniere esci per tornare)"
+  miniere-ondata: "<prefisso><red>Stanza <stanza>: arrivano!"
+  miniere-capo: "<prefisso><dark_red><bold>Il Capo Minatore si è svegliato!"
+  miniere-cancello: "<prefisso><green>Le sbarre si aprono."
+  miniere-barra: "<gray>Stanza <white><stanza>/<stanze> <dark_gray>| <gray>mostri <red><mostri>"
+  miniere-caduto: "<prefisso><red>Sei stato sconfitto. <gray>Non hai perso niente."
+  miniere-uscito: "<prefisso><gray>Sei uscito dalle miniere."
+  miniere-tempo-scaduto: "<prefisso><red>La miniera crolla: tempo scaduto!"
+  miniere-vittoria: "<prefisso><gold><giocatori> <green>hanno liberato le miniere in <white><tempo><green>!"
+  parkour-arrivato: "<prefisso><gray>Il tempo parte quando lasci il blocco di smeraldo."
+  parkour-pronto: "<prefisso><green>Parkour pronto: salta!"
+  parkour-checkpoint: "<prefisso><gold>Checkpoint <numero>!"
+  parkour-barra: "<aqua>Parkour <white><tempo>"
+  parkour-finito: "<prefisso><green>Parkour finito in <white><tempo><green>!"
+  parkour-record: "<prefisso><white><giocatore> <aqua>ha un nuovo tempo nel parkour: <white><tempo>"
+  parkour-fermato: "<prefisso><gray>Prova di parkour annullata."
+  parkour-irregolare: "<prefisso><red>Per il parkour niente fly, elytra o pozioni di movimento."
+  classifica-parkour: "<prefisso><aqua><bold>Tempi migliori nel parkour"
+  parkour-cartello: "<aqua><bold>Parkour"

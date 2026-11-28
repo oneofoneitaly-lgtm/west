@@ -60,7 +60,8 @@ public final class WestCombat extends WestPlugin implements Listener {
     }
 
     private void segna(Player p) {
-        if (p.hasPermission("westcombat.bypass")
+        // nelle arene (duelli, corse, miniere) non si perde niente: non serve punire chi esce
+        if (p.hasMetadata("westsmp_arena") || p.hasPermission("westcombat.bypass")
                 || p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) {
             return;
         }

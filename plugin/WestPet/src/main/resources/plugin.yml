@@ -1,0 +1,24 @@
+name: WestPet
+version: '${version}'
+main: it.westsmp.pet.WestPet
+api-version: '1.21'
+description: Pet che ti seguono e cavallo personale
+authors: [Adryh01]
+softdepend: [Vault, Essentials]
+commands:
+  pet:
+    description: I tuoi pet
+    aliases: [famiglio]
+    permission: westpet.usa
+  cavallo:
+    description: Il tuo cavallo
+    aliases: [stalla]
+    permission: westpet.usa
+  westpet:
+    description: Ricarica il plugin
+    permission: westpet.admin
+permissions:
+  westpet.usa:
+    default: true
+  westpet.admin:
+    default: op

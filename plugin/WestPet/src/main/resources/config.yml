@@ -1,0 +1,66 @@
+# WestPet - dopo le modifiche: /westpet reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+pet:
+  tipi:
+    CHICKEN:
+      nome: "Pulcino"
+      icona: EGG
+      prezzo: 3000
+    RABBIT:
+      nome: "Coniglio"
+      icona: CARROT
+      prezzo: 5000
+    PIG:
+      nome: "Maialino"
+      icona: PORKCHOP
+      prezzo: 6000
+    CAT:
+      nome: "Gattino"
+      icona: STRING
+      prezzo: 8000
+    WOLF:
+      nome: "Cucciolo di lupo"
+      icona: BONE
+      prezzo: 10000
+    PARROT:
+      nome: "Pappagallo"
+      icona: FEATHER
+      prezzo: 15000
+    FOX:
+      nome: "Volpe"
+      icona: SWEET_BERRIES
+      prezzo: 20000
+    PANDA:
+      nome: "Piccolo panda"
+      icona: BAMBOO
+      prezzo: 40000
+
+cavallo:
+  prezzo: 8000
+  prezzi-velocita: [5000, 12000, 25000]
+  velocita-base: 0.225
+  velocita-per-livello: 0.035
+  pausa-se-muore-minuti: 5
+  mondi-vietati: [lobby, westsmp_arene]
+
+messaggi:
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  pet-chiamato: "<prefisso><green><nome> ora è con te."
+  pet-via: "<prefisso><gray>Il tuo pet è tornato a casa."
+  pet-nessuno: "<prefisso><red>Prima chiama un pet con /pet."
+  pet-nome-non-valido: "<prefisso><red>Nome non valido: massimo 16 lettere o numeri."
+  pet-rinominato: "<prefisso><green>Nuovo nome: <white><nome>"
+  uso-pet: "<prefisso><gray>Usa: <white>/pet<gray>, <white>/pet nome NOME <gray>o <white>/pet via"
+  cavallo-arrivato: "<prefisso><green>Il tuo cavallo è qui! <gray>Clic destro a mani vuote per salire."
+  cavallo-via: "<prefisso><gray>Il cavallo è tornato nella stalla."
+  cavallo-non-fuori: "<prefisso><gray>Il cavallo è già nella stalla."
+  cavallo-qui-no: "<prefisso><red>Qui non puoi chiamare il cavallo."
+  cavallo-pausa: "<prefisso><red>Il cavallo sarà pronto fra <white><tempo><red>."
+  cavallo-a-terra: "<prefisso><red>Devi avere i piedi per terra."
+  cavallo-caduto: "<prefisso><red>Il cavallo è ferito: torna fra <minuti> minuti."
+  cavallo-comprato: "<prefisso><green>Affare fatto! <gray>Chiama il cavallo con <white>/cavallo"
+  cavallo-non-tuo: "<prefisso><red>Questo cavallo non è tuo."
+  cavallo-mani-vuote: "<prefisso><gray>Per salire libera la mano principale."

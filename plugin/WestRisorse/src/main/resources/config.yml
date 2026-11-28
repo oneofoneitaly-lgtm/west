@@ -1,0 +1,38 @@
+# WestRisorse - dopo le modifiche: /westrisorse reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# ogni quanti giorni il mondo risorse viene rifatto da zero
+ogni-giorni: 7
+# lato in blocchi del bordo (centro 0 0)
+bordo: 3000
+attesa-secondi: 3
+pausa-secondi: 60
+# dove tornano i giocatori quando il mondo viene rifatto
+mondo-principale: world
+# comandi bloccati mentre si è nel mondo risorse
+comandi-vietati:
+  - sethome
+  - esethome
+  - createhome
+  - ecreatehome
+  - setwarp
+  - esetwarp
+  - createwarp
+  - ecreatewarp
+
+messaggi:
+  risorse-preavviso: "<prefisso><red>Il mondo risorse si rinnova fra <white><minuti> minuti<red>! <gray>Torna con <white>/spawn <gray>e porta via le tue cose."
+  risorse-rinnovato: "<prefisso><green><bold>Il mondo risorse è stato rinnovato! <gray>Vai con <white>/risorse"
+  risorse-evacuato: "<prefisso><gray>Il mondo risorse è cambiato: sei tornato allo spawn. <dark_gray>Tomba rimasta lì? Chiedi allo staff."
+  risorse-conferma: "<prefisso><red>Cancella il mondo risorse attuale. <gray>Conferma con <white>/risorse reset si"
+  risorse-info: "<prefisso><gray>Prossimo rinnovo fra <white><tempo><gray>. Grandezza: <white><lato> blocchi<gray>."
+  risorse-non-pronte: "<prefisso><red>Il mondo risorse non è disponibile ora."
+  risorse-pausa: "<prefisso><red>Riprova fra <white><tempo><red>."
+  risorse-attesa: "<prefisso><gray>Parti fra <#ff9a3c><secondi>s<gray>, non muoverti!"
+  risorse-annullato: "<prefisso><red>Teletrasporto annullato!"
+  risorse-nessun-posto: "<prefisso><red>Non ho trovato un posto sicuro, riprova."
+  risorse-arrivato: "<prefisso><green>Sei nel mondo risorse! <gray>Si rinnova fra <white><tempo><gray>, non costruirci casa. Torna con <white>/spawn"
+  risorse-comando-vietato: "<prefisso><red>Nel mondo risorse non si possono salvare case o warp."
+  risorse-niente-portali: "<prefisso><red>Qui i portali sono spenti."
