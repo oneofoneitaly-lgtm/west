@@ -1,0 +1,46 @@
+name: Crea server WestSMP
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Compila i plugin WestSMP
+        run: gradle build --no-daemon --stacktrace
+
+      - name: Copia i plugin nel server
+        run: |
+          mkdir -p server/plugins
+          cp plugin/*/build/libs/*.jar server/plugins/
+
+      - name: Carica i plugin custom
+        uses: actions/upload-artifact@v4
+        with:
+          name: WestSMP-plugin
+          path: plugin/*/build/libs/*.jar
+
+      - name: Scarica Paper e plugin base
+        run: java strumenti/Scarica.java server
+
+      - name: Carica il server completo
+        uses: actions/upload-artifact@v4
+        with:
+          name: WestSMP-server
+          path: server/
