@@ -1,0 +1,39 @@
+# WestChat - il formato (rango, nome, colori) si imposta in plugins/LPC/config.yml
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# true = anche i messaggi scritti dai giocatori diventano ᴘɪᴄᴄᴏʟᴇ ᴍᴀɪᴜꜱᴄᴏʟᴇ
+converti-chat-giocatori: true
+
+antispam:
+  secondi-tra-messaggi: 2
+  blocca-messaggi-uguali: true
+  blocca-pubblicita: true
+  # domini permessi in chat
+  domini-permessi:
+    - "youtube.com"
+    - "youtu.be"
+    - "tiktok.com"
+
+menzioni:
+  attive: true
+
+annunci:
+  attivi: true
+  ogni-minuti: 8
+  lista:
+    - "<prefisso><gray>Apri il <click:run_command:'/menu'><#ff9a3c>/menu</click> <gray>per tutte le funzioni!"
+    - "<prefisso><gray>Entra nel nostro <click:run_command:'/discord'><#7289da>/discord</click><gray>!"
+    - "<prefisso><gray>Salva la tua base con <#ff9a3c>/sethome<gray>."
+    - "<prefisso><gray>Sei morto? Recupera tutto dalla tua <white>tomba<gray>! <#ff9a3c>/tombe"
+    - "<prefisso><gray>Attento: non uscire dal server durante un <red>combattimento<gray>!"
+
+messaggi:
+  troppo-veloce: "<prefisso><red>Vai piano! <gray>Aspetta <white><secondi>s<gray>."
+  ripetuto: "<prefisso><red>Non ripetere lo stesso messaggio."
+  pubblicita: "<prefisso><red>La pubblicità non è permessa!"
+  chat-bloccata: "<prefisso><red>La chat è bloccata dallo staff."
+  blocco-attivato: "<prefisso><red>La chat è stata bloccata da <white><staff><red>."
+  blocco-disattivato: "<prefisso><green>La chat è stata sbloccata da <white><staff><green>."
+  chat-pulita: "<prefisso><gray>Chat pulita da <white><staff><gray>."
+  menzione: "<#ff9a3c><giocatore> <gray>ti ha menzionato in chat!"

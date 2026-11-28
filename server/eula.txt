@@ -1,0 +1,3 @@
+# Leggi la EULA di Minecraft: https://aka.ms/MinecraftEULA
+# Se la accetti, cambia false in true.
+eula=false

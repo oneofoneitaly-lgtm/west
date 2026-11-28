@@ -1,0 +1,23 @@
+name: WestBenvenuto
+version: '${version}'
+main: it.westsmp.benvenuto.WestBenvenuto
+api-version: '1.21'
+description: Benvenuto, entrata/uscita, MOTD, regole e setup di WestSMP
+authors: [Adryh01]
+softdepend: [LuckPerms, Essentials]
+commands:
+  regole:
+    description: Mostra le regole
+  discord:
+    description: Link del Discord
+  sito:
+    description: Link del sito
+  westsetup:
+    description: Crea ranghi e permessi iniziali
+    permission: westbenvenuto.admin
+  westbenvenuto:
+    description: Ricarica il plugin
+    permission: westbenvenuto.admin
+permissions:
+  westbenvenuto.admin:
+    default: op

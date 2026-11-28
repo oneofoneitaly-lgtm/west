@@ -1,0 +1,17 @@
+name: WestCombat
+version: '${version}'
+main: it.westsmp.combat.WestCombat
+api-version: '1.21'
+description: Impedisce di scappare o uscire durante un combattimento PvP
+authors: [Adryh01]
+softdepend: [WorldGuard, Essentials]
+commands:
+  westcombat:
+    description: Ricarica il plugin
+    permission: westcombat.admin
+permissions:
+  westcombat.admin:
+    default: op
+  westcombat.bypass:
+    description: Non entra mai in combattimento
+    default: false

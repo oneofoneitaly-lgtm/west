@@ -1,0 +1,16 @@
+name: WestBoard
+version: '${version}'
+main: it.westsmp.board.WestBoard
+api-version: '1.21'
+description: Scoreboard e tablist di WestSMP
+authors: [Adryh01]
+softdepend: [LuckPerms, Vault, Essentials]
+commands:
+  sb:
+    description: Mostra o nasconde la scoreboard
+  westboard:
+    description: Ricarica il plugin
+    permission: westboard.admin
+permissions:
+  westboard.admin:
+    default: op

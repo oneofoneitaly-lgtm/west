@@ -1,0 +1,43 @@
+# WestCombat
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+durata-secondi: 15
+# chi esce durante il combattimento muore e lascia gli oggetti a terra
+punisci-disconnessione: true
+# true = punisce anche chi perde la connessione (timeout)
+punisci-timeout: false
+# blocca ogni teletrasporto da comando o plugin (home, tpa, warp, rtp...)
+blocca-teletrasporti: true
+comandi-bloccati:
+  - home
+  - homes
+  - ehome
+  - spawn
+  - espawn
+  - tpa
+  - etpa
+  - tpahere
+  - tpaccept
+  - tpyes
+  - warp
+  - warps
+  - ewarp
+  - rtp
+  - wild
+  - casuale
+  - back
+  - eback
+  - return
+  - enderchest
+  - ec
+  - echest
+  - endersee
+
+messaggi:
+  inizio: "<prefisso><red>Sei in combattimento! <gray>Non uscire dal server."
+  conto: "<red>⚔ In combattimento: <white><secondi>s"
+  fine: "<prefisso><green>Non sei più in combattimento."
+  comando-bloccato: "<prefisso><red>Non puoi usare questo comando in combattimento! <gray>(<secondi>s)"
+  teletrasporto-bloccato: "<prefisso><red>Non puoi teletrasportarti in combattimento!"
+  fuggito: "<prefisso><white><giocatore> <red>è uscito durante un combattimento ed è morto!"

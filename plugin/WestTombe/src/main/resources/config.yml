@@ -1,0 +1,28 @@
+# WestTombe
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+mondi-disattivati: []
+# false = chi viene ucciso da un giocatore lascia gli oggetti a terra (bottino PvP)
+tomba-anche-se-ucciso-da-giocatore: false
+# percentuale di esperienza conservata nella tomba
+esperienza-salvata-percento: 70
+# 0 = solo il proprietario (e lo staff). Es: 30 = dopo 30 minuti può aprirla chiunque
+sblocco-per-tutti-dopo-minuti: 0
+
+nome-tomba: "<#ff9a3c><bold>Tomba di <white><giocatore>"
+
+messaggi:
+  creata: "<prefisso><gray>I tuoi oggetti sono al sicuro nella tomba a <white><x> <y> <z> <gray>(<mondo>). Clicca la tomba col destro."
+  recuperata: "<prefisso><green>Hai recuperato i tuoi oggetti!"
+  inventario-pieno: "<prefisso><yellow>Inventario pieno: il resto è caduto a terra."
+  non-tua: "<prefisso><red>Questa è la tomba di <white><giocatore><red>."
+  errore: "<prefisso><red>Errore nel salvataggio, avvisa lo staff."
+  nessuna: "<prefisso><gray>Non hai nessuna tomba."
+  titolo-elenco: "<prefisso><gray>Le tue tombe:"
+  voce: "  <#ff9a3c>▸ <white><x> <y> <z> <gray>(<mondo>) <dark_gray>- <minuti> min fa"
+  uso-recupera: "<prefisso><gray>Usa: <white>/tombe recupera NOME"
+  giocatore-offline: "<prefisso><red>Quel giocatore non è online."
+  senza-tombe: "<prefisso><red><giocatore> non ha tombe."
+  recupero-staff: "<prefisso><green>Ultima tomba di <white><giocatore> <green>restituita."
+  solo-giocatori: "<prefisso><red>Solo i giocatori possono usare questo comando."

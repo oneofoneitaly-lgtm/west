@@ -1,0 +1,18 @@
+name: WestTombe
+version: '${version}'
+main: it.westsmp.tombe.WestTombe
+api-version: '1.21'
+description: Alla morte gli oggetti restano al sicuro in una tomba
+authors: [Adryh01]
+softdepend: [Essentials, WorldGuard]
+commands:
+  tombe:
+    description: Elenco delle tue tombe
+    aliases: [tomba, graves]
+  westtombe:
+    description: Ricarica il plugin
+    permission: westtombe.admin
+permissions:
+  westtombe.admin:
+    description: Apre tutte le tombe e usa /tombe recupera
+    default: op

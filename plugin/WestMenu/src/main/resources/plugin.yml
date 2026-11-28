@@ -1,0 +1,17 @@
+name: WestMenu
+version: '${version}'
+main: it.westsmp.menu.WestMenu
+api-version: '1.21'
+description: Menu principale di WestSMP
+authors: [Adryh01]
+softdepend: [Essentials, WestCombat]
+commands:
+  menu:
+    description: Apre il menu
+    aliases: [west]
+  westmenu:
+    description: Ricarica il plugin
+    permission: westmenu.admin
+permissions:
+  westmenu.admin:
+    default: op

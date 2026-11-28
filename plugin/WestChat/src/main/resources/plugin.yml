@@ -1,0 +1,28 @@
+name: WestChat
+version: '${version}'
+main: it.westsmp.chat.WestChat
+api-version: '1.21'
+description: Chat in piccole maiuscole, menzioni, antispam e annunci
+authors: [Adryh01]
+softdepend: [LPC, Essentials]
+commands:
+  pulisci:
+    description: Pulisce la chat
+    aliases: [clearchat]
+    permission: westchat.staff
+  mutochat:
+    description: Blocca o sblocca la chat
+    aliases: [bloccachat]
+    permission: westchat.staff
+  westchat:
+    description: Ricarica il plugin
+    permission: westchat.admin
+permissions:
+  westchat.staff:
+    description: Gestione chat e nessun limite
+    default: op
+  westchat.admin:
+    default: op
+  westchat.fontnormale:
+    description: Scrive in chat col font normale
+    default: false

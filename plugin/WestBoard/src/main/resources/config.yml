@@ -1,0 +1,45 @@
+# WestBoard
+# Segnaposto: <giocatore> <rango> <online> <max> <ping> <uccisioni> <morti> <tempo> <soldi> <x> <y> <z>
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+aggiorna-ogni-tick: 20
+
+scoreboard:
+  attiva: true
+  titolo: "<gradient:#ff7a18:#ffd56b><bold>✦ WestSMP ✦</bold></gradient>"
+  # massimo 15 righe
+  righe:
+    - "<dark_gray><strikethrough>                    "
+    - "<#ff9a3c>▸ <gray>Nome: <white><giocatore>"
+    - "<#ff9a3c>▸ <gray>Rango: <rango>"
+    - "<#ff9a3c>▸ <gray>Soldi: <green><soldi>"
+    - " "
+    - "<#ff9a3c>▸ <gray>Uccisioni: <white><uccisioni>"
+    - "<#ff9a3c>▸ <gray>Morti: <white><morti>"
+    - "<#ff9a3c>▸ <gray>Tempo: <white><tempo>"
+    - " "
+    - "<#ff9a3c>▸ <gray>Online: <white><online><gray>/<white><max>"
+    - "<#ff9a3c>▸ <gray>Ping: <white><ping>ms"
+    - "<dark_gray><strikethrough>                    "
+
+tablist:
+  attiva: true
+  intestazione:
+    - " "
+    - "<gradient:#ff7a18:#ffd56b><bold>✦ WestSMP ✦</bold></gradient>"
+    - "<gray>Survival Multiplayer 1.21.11"
+    - " "
+  piede:
+    - " "
+    - "<gray>Online: <white><online> <dark_gray>| <gray>Ping: <white><ping>ms"
+    - "<#ff9a3c>/menu <gray>· <#ff9a3c>/discord <gray>· <#ff9a3c>/regole"
+    - " "
+  # nome nella tab con il rango di LuckPerms
+  formato-nome: "<rango><white><giocatore>"
+
+messaggi:
+  attivata: "<prefisso><green>Scoreboard attivata."
+  disattivata: "<prefisso><gray>Scoreboard nascosta."
+  solo-giocatori: "<prefisso><red>Solo i giocatori possono usare questo comando."
+  nessun-rango: "<gray>Giocatore"
+  nessun-soldo: "-"

@@ -1,0 +1,10 @@
+# Formato della chat di WestSMP (plugin LPC). Dopo le modifiche: /lpc reload
+# Il testo in piccole maiuscole lo gestisce WestChat.
+chat-format: "{prefix}{name}&8 » &f{message}"
+
+# Formati diversi per rango, esempio:
+# group-formats:
+#   admin: "{prefix}{name}&8 » &c{message}"
+group-formats: {}
+
+use-item-placeholder: false

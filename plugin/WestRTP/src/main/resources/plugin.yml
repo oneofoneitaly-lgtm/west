@@ -1,0 +1,22 @@
+name: WestRTP
+version: '${version}'
+main: it.westsmp.rtp.WestRTP
+api-version: '1.21'
+description: Teletrasporto casuale sicuro
+authors: [Adryh01]
+commands:
+  rtp:
+    description: Teletrasporto in un punto a caso
+    aliases: [wild, casuale]
+    permission: westrtp.usa
+  westrtp:
+    description: Ricarica il plugin
+    permission: westrtp.admin
+permissions:
+  westrtp.usa:
+    default: true
+  westrtp.bypass:
+    description: Nessuna attesa
+    default: op
+  westrtp.admin:
+    default: op

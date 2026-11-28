@@ -1,0 +1,88 @@
+package it.westsmp.common;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.command.TabExecutor;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Base comune dei plugin WestSMP: config, messaggi e comandi. */
+public abstract class WestPlugin extends JavaPlugin {
+
+    private static final MiniMessage MINI = MiniMessage.miniMessage();
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        avvia();
+    }
+
+    /** Registrazione di eventi e comandi del plugin. */
+    protected abstract void avvia();
+
+    /** Chiamato dopo /<plugin> reload. */
+    protected void ricarica() {
+    }
+
+    public final void ricaricaTutto() {
+        reloadConfig();
+        ricarica();
+    }
+
+    /** Trasforma un testo del config in componente, applicando il font. */
+    public Component testo(String grezzo, TagResolver... segnaposto) {
+        String s = grezzo == null ? "" : grezzo;
+        String prefisso = getConfig().getString("prefisso", "");
+        if (getConfig().getBoolean("piccole-maiuscole", true)) {
+            s = Font.piccolo(s);
+            prefisso = Font.piccolo(prefisso);
+        }
+        TagResolver tutti = TagResolver.resolver(
+                TagResolver.resolver(segnaposto),
+                Placeholder.component("prefisso", MINI.deserialize(prefisso)));
+        return MINI.deserialize(s, tutti);
+    }
+
+    /** Messaggio preso da "messaggi.chiave" nel config. */
+    public Component messaggio(String chiave, TagResolver... segnaposto) {
+        return testo(getConfig().getString("messaggi." + chiave, "<red>Messaggio mancante: " + chiave), segnaposto);
+    }
+
+    /** Invia un messaggio; se nel config è vuoto non invia nulla. */
+    public void invia(CommandSender destinatario, String chiave, TagResolver... segnaposto) {
+        String grezzo = getConfig().getString("messaggi." + chiave);
+        if (grezzo != null && grezzo.isEmpty()) {
+            return;
+        }
+        destinatario.sendMessage(messaggio(chiave, segnaposto));
+    }
+
+    public List<Component> righe(String percorso, TagResolver... segnaposto) {
+        List<Component> lista = new ArrayList<>();
+        for (String riga : getConfig().getStringList(percorso)) {
+            lista.add(testo(riga, segnaposto));
+        }
+        return lista;
+    }
+
+    /** Segnaposto di testo semplice: il valore non viene convertito né interpretato. */
+    public static TagResolver val(String nome, Object valore) {
+        return Placeholder.unparsed(nome, String.valueOf(valore));
+    }
+
+    protected void comando(String nome, TabExecutor esecutore) {
+        PluginCommand comando = getCommand(nome);
+        if (comando == null) {
+            getLogger().warning("Comando non dichiarato in plugin.yml: " + nome);
+            return;
+        }
+        comando.setExecutor(esecutore);
+        comando.setTabCompleter(esecutore);
+    }
+}
