@@ -1,0 +1,532 @@
+package it.westsmp.casse;
+
+import it.westsmp.common.Cifre;
+import it.westsmp.common.ComandoReload;
+import it.westsmp.common.Dati;
+import it.westsmp.common.Gui;
+import it.westsmp.common.Oggetti;
+import it.westsmp.common.Soldi;
+import it.westsmp.common.WestPlugin;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+/** Casse premio: si aprono con le chiavi, con animazione e anteprima. */
+public final class WestCasse extends WestPlugin implements Listener {
+
+    private final Map<UUID, Apertura> aperture = new HashMap<>();
+    /** "mondo;x;y;z" -> tipo di cassa */
+    private final Map<String, String> casse = new HashMap<>();
+    private final Map<String, TextDisplay> scritte = new HashMap<>();
+    private NamespacedKey chiave;
+    private Dati dati;
+
+    @Override
+    protected void avvia() {
+        chiave = new NamespacedKey(this, "chiave");
+        dati = Dati.apri(new File(getDataFolder(), "casse.yml"));
+        ConfigurationSection posizioni = dati.yml().getConfigurationSection("posizioni");
+        if (posizioni != null) {
+            for (String k : posizioni.getKeys(false)) {
+                casse.put(k, posizioni.getString(k));
+            }
+        }
+        getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new Gui.Gestore(this), this);
+        comandoGiocatore("casse", (p, a) -> elenco(p), (s, a) -> List.of());
+        comando("cassa", this::cassa, (s, a) -> {
+            if (a.length == 1) {
+                return List.of("crea", "rimuovi");
+            }
+            return a.length == 2 && a[0].equalsIgnoreCase("crea") ? tipi() : List.of();
+        });
+        comando("chiave", this::chiavi, (s, a) -> switch (a.length) {
+            case 1 -> List.of("dai", "tutti");
+            case 2 -> a[0].equalsIgnoreCase("dai") ? null : tipi();
+            case 3 -> a[0].equalsIgnoreCase("dai") ? tipi() : List.of("1");
+            case 4 -> List.of("1", "5");
+            default -> List.of();
+        });
+        comando("westcasse", new ComandoReload(this));
+        getServer().getScheduler().runTaskTimer(this, this::scritte, 40L, 100L);
+    }
+
+    @Override
+    public void onDisable() {
+        // nessun premio va perso se il server si ferma durante un'animazione
+        new ArrayList<>(aperture.values()).forEach(Apertura::consegna);
+        scritte.values().forEach(TextDisplay::remove);
+        scritte.clear();
+        Gui.chiudiTutti();
+    }
+
+    @Override
+    protected void ricarica() {
+        scritte.values().forEach(TextDisplay::remove);
+        scritte.clear();
+    }
+
+    private List<String> tipi() {
+        ConfigurationSection s = getConfig().getConfigurationSection("casse");
+        return s == null ? List.of() : new ArrayList<>(s.getKeys(false));
+    }
+
+    private String nome(String tipo) {
+        return getConfig().getString("casse." + tipo + ".nome", tipo);
+    }
+
+    private List<Premio> premi(String tipo) {
+        List<Premio> lista = new ArrayList<>();
+        for (Map<?, ?> voce : getConfig().getMapList("casse." + tipo + ".premi")) {
+            Premio p = Premio.leggi(voce);
+            if (p != null) {
+                lista.add(p);
+            } else {
+                getLogger().warning("Premio non valido nella cassa " + tipo + ": " + voce);
+            }
+        }
+        return lista;
+    }
+
+    private String descrizione(Premio premio) {
+        if (premio.nome() != null) {
+            return premio.nome();
+        }
+        if (premio.oggetto()) {
+            return "<white>" + premio.quantita() + "x " + Cifre.nome(premio.icona().name());
+        }
+        return premio.soldi() > 0 ? "<gold>" + Cifre.soldi(premio.soldi()) : "<white>Premio";
+    }
+
+    private ItemStack mostra(Premio premio, int totale) {
+        List<String> righe = new ArrayList<>();
+        if (totale > 0) {
+            righe.add("<gray>Probabilità: <yellow>"
+                    + String.format(java.util.Locale.ITALY, "%.1f%%", premio.peso() * 100.0 / totale));
+        }
+        if (premio.kit() != null && totale > 0) {
+            righe.add("<yellow>▸ Clicca per vedere cosa contiene");
+        }
+        ItemStack base = new ItemStack(premio.icona(),
+                Math.max(1, Math.min(premio.quantita(), premio.icona().getMaxStackSize())));
+        return Oggetti.crea(this, base, descrizione(premio), righe);
+    }
+
+    private ItemStack creaChiave(String tipo, int quante) {
+        ItemStack item = Oggetti.crea(this, new ItemStack(Material.TRIPWIRE_HOOK, quante),
+                "<yellow><bold>Chiave " + nome(tipo),
+                List.of("<gray>Usala sulla cassa <white>" + tipo, "<gray>allo spawn"));
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(chiave, PersistentDataType.STRING, tipo);
+        meta.setEnchantmentGlintOverride(true);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private String tipoChiave(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) {
+            return null;
+        }
+        return item.getItemMeta().getPersistentDataContainer().get(chiave, PersistentDataType.STRING);
+    }
+
+    private static String posizione(Block b) {
+        return b.getWorld().getName() + ";" + b.getX() + ";" + b.getY() + ";" + b.getZ();
+    }
+
+    /** Tiene le scritte sopra le casse nei chunk caricati. */
+    private void scritte() {
+        casse.forEach((pos, tipo) -> {
+            TextDisplay vecchia = scritte.get(pos);
+            if (vecchia != null && vecchia.isValid()) {
+                return;
+            }
+            String[] v = pos.split(";");
+            World mondo = getServer().getWorld(v[0]);
+            if (mondo == null) {
+                return;
+            }
+            int x = Integer.parseInt(v[1]);
+            int z = Integer.parseInt(v[3]);
+            if (!mondo.isChunkLoaded(x >> 4, z >> 4)) {
+                return;
+            }
+            Location l = new Location(mondo, x + 0.5, Integer.parseInt(v[2]) + 1.3, z + 0.5);
+            scritte.put(pos, mondo.spawn(l, TextDisplay.class, t -> {
+                t.setPersistent(false);
+                t.setBillboard(Display.Billboard.CENTER);
+                t.text(testo("<bold>" + nome(tipo) + "<reset><newline><gray>Serve una chiave"));
+            }));
+        });
+        scritte.entrySet().removeIf(e -> {
+            if (casse.containsKey(e.getKey())) {
+                return false;
+            }
+            e.getValue().remove();
+            return true;
+        });
+    }
+
+    private void cassa(CommandSender sender, String[] args) {
+        // /cassa crea TIPO MONDO X Y Z: usata anche da WestLobby
+        if (args.length == 6 && args[0].equalsIgnoreCase("crea")) {
+            World mondo = getServer().getWorld(args[2]);
+            if (!tipi().contains(args[1]) || mondo == null) {
+                invia(sender, "tipo-sconosciuto", val("tipi", String.join(", ", tipi())));
+                return;
+            }
+            Block scelto = mondo.getBlockAt(Cifre.intero(args[3], 0), Cifre.intero(args[4], 0),
+                    Cifre.intero(args[5], 0));
+            registra(scelto, args[1]);
+            invia(sender, "cassa-creata", val("tipo", args[1]));
+            return;
+        }
+        if (!(sender instanceof Player p)) {
+            invia(sender, "solo-giocatori");
+            return;
+        }
+        Block b = p.getTargetBlockExact(5);
+        if (args.length == 2 && args[0].equalsIgnoreCase("crea")) {
+            if (!tipi().contains(args[1])) {
+                invia(p, "tipo-sconosciuto", val("tipi", String.join(", ", tipi())));
+            } else if (b == null) {
+                invia(p, "guarda-blocco");
+            } else {
+                registra(b, args[1]);
+                invia(p, "cassa-creata", val("tipo", args[1]));
+            }
+        } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
+            if (b == null || casse.remove(posizione(b)) == null) {
+                invia(p, "guarda-blocco");
+            } else {
+                dati.yml().set("posizioni." + posizione(b), null);
+                dati.salva();
+                scritte();
+                invia(p, "cassa-rimossa");
+            }
+        } else {
+            invia(p, "uso-cassa");
+        }
+    }
+
+    private void registra(Block b, String tipo) {
+        casse.put(posizione(b), tipo);
+        dati.yml().set("posizioni." + posizione(b), tipo);
+        dati.salva();
+        TextDisplay vecchia = scritte.remove(posizione(b));
+        if (vecchia != null) {
+            vecchia.remove();
+        }
+    }
+
+    private void chiavi(CommandSender sender, String[] args) {
+        if (args.length >= 3 && args[0].equalsIgnoreCase("dai")) {
+            String tipo = args[2];
+            int quante = args.length > 3 ? Cifre.intero(args[3], 0) : 1;
+            if (!tipi().contains(tipo) || quante < 1 || quante > 640) {
+                invia(sender, "uso-chiave");
+                return;
+            }
+            Player p = getServer().getPlayerExact(args[1]);
+            if (p != null) {
+                consegnaChiavi(p, tipo, quante);
+            } else {
+                org.bukkit.OfflinePlayer offline = getServer().getOfflinePlayerIfCached(args[1]);
+                if (offline == null) {
+                    invia(sender, "giocatore-non-trovato");
+                    return;
+                }
+                String k = "attesa." + offline.getUniqueId() + "." + tipo;
+                dati.yml().set(k, dati.yml().getInt(k) + quante);
+                dati.salva();
+            }
+            invia(sender, "chiavi-date", val("giocatore", args[1]), val("quantita", quante), val("tipo", tipo));
+        } else if (args.length >= 2 && args[0].equalsIgnoreCase("tutti")) {
+            String tipo = args[1];
+            int quante = args.length > 2 ? Cifre.intero(args[2], 0) : 1;
+            if (!tipi().contains(tipo) || quante < 1 || quante > 64) {
+                invia(sender, "uso-chiave");
+                return;
+            }
+            getServer().getOnlinePlayers().forEach(p -> consegnaChiavi(p, tipo, quante));
+        } else {
+            invia(sender, "uso-chiave");
+        }
+    }
+
+    private void consegnaChiavi(Player p, String tipo, int quante) {
+        int rimaste = quante;
+        while (rimaste > 0) {
+            int blocco = Math.min(64, rimaste);
+            Oggetti.dai(p, creaChiave(tipo, blocco));
+            rimaste -= blocco;
+        }
+        invia(p, "chiavi-ricevute", val("quantita", quante), val("tipo", tipo));
+        p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.5f);
+    }
+
+    private void elenco(Player p) {
+        Gui gui = new Gui(3, testo("<gold><bold>Casse WestSMP"));
+        for (int i = 0; i < 27; i++) {
+            gui.metti(i, Gui.vuoto(this));
+        }
+        int slot = 10;
+        for (String tipo : tipi()) {
+            if (slot > 16) {
+                break;
+            }
+            Material icona = Material.matchMaterial(getConfig().getString("casse." + tipo + ".icona", "CHEST"));
+            gui.metti(slot, Oggetti.crea(this, icona == null ? Material.CHEST : icona, "<bold>" + nome(tipo),
+                    "<yellow>▸ Clicca per vedere i premi"), clic -> anteprima(clic.giocatore(), tipo));
+            slot += 2;
+        }
+        gui.apri(p);
+    }
+
+    private void anteprima(Player p, String tipo) {
+        List<Premio> lista = premi(tipo);
+        Gui gui = new Gui(6, testo("<bold>" + nome(tipo)));
+        int totale = Premio.totale(lista);
+        for (int i = 0; i < Math.min(45, lista.size()); i++) {
+            Premio premio = lista.get(i);
+            String kit = premio.kit();
+            if (kit == null) {
+                gui.metti(i, mostra(premio, totale));
+            } else {
+                gui.metti(i, mostra(premio, totale), clic -> clic.giocatore().performCommand("westkit:kit vedi " + kit));
+            }
+        }
+        gui.metti(49, Oggetti.crea(this, Material.ARROW, "<yellow>◂ Tutte le casse"),
+                clic -> elenco(clic.giocatore()));
+        gui.apri(p);
+    }
+
+    /** Il premio è deciso subito; l'animazione serve solo a mostrarlo. */
+    private final class Apertura {
+        private static final int PASSI = 28;
+        private final Player giocatore;
+        private final String tipo;
+        private final Premio vinto;
+        private final List<Premio> nastro = new ArrayList<>();
+        private final Gui gui;
+        private int passo;
+        private boolean consegnato;
+
+        Apertura(Player giocatore, String tipo, List<Premio> lista) {
+            this.giocatore = giocatore;
+            this.tipo = tipo;
+            ThreadLocalRandom caso = ThreadLocalRandom.current();
+            int totale = Premio.totale(lista);
+            this.vinto = Premio.estrai(lista, caso.nextInt(totale));
+            for (int i = 0; i < PASSI + 9; i++) {
+                nastro.add(lista.get(caso.nextInt(lista.size())));
+            }
+            nastro.set(PASSI + 4, vinto); // al centro quando il nastro si ferma
+            this.gui = new Gui(3, testo("<bold>" + nome(tipo)));
+        }
+
+        void avvia() {
+            for (int i = 0; i < 27; i++) {
+                gui.metti(i, Gui.vuoto(WestCasse.this));
+            }
+            ItemStack freccia = Oggetti.crea(WestCasse.this, Material.HOPPER, "<yellow><bold>▼");
+            gui.metti(4, freccia);
+            gui.metti(22, Oggetti.crea(WestCasse.this, Material.LIME_STAINED_GLASS_PANE, "<yellow><bold>▲"));
+            gira();
+            gui.apri(giocatore);
+        }
+
+        private void gira() {
+            if (consegnato) {
+                return;
+            }
+            for (int i = 0; i < 9; i++) {
+                gui.getInventory().setItem(9 + i, mostra(nastro.get(passo + i), 0));
+            }
+            giocatore.playSound(giocatore.getLocation(), Sound.BLOCK_NOTE_BLOCK_HAT, 0.7f, 1.4f);
+            if (passo >= PASSI) {
+                consegna();
+                return;
+            }
+            passo++;
+            long attesa = passo < 16 ? 2 : passo < 23 ? 4 : 7;
+            getServer().getScheduler().runTaskLater(WestCasse.this, this::gira, attesa);
+        }
+
+        void consegna() {
+            if (consegnato) {
+                return;
+            }
+            consegnato = true;
+            aperture.remove(giocatore.getUniqueId());
+            if (vinto.oggetto()) {
+                int rimasti = vinto.quantita();
+                while (rimasti > 0) {
+                    int blocco = Math.min(rimasti, vinto.icona().getMaxStackSize());
+                    Oggetti.dai(giocatore, new ItemStack(vinto.icona(), blocco));
+                    rimasti -= blocco;
+                }
+            }
+            if (vinto.soldi() > 0) {
+                Soldi.aggiungi(giocatore, vinto.soldi());
+            }
+            esegui(vinto.comandi(), giocatore.getName());
+            giocatore.saveData();
+            var premio = net.kyori.adventure.text.minimessage.tag.resolver.Placeholder
+                    .component("premio", testo(descrizione(vinto)));
+            invia(giocatore, "vinto", premio);
+            if (vinto.annuncia()) {
+                annuncia("annuncio", val("giocatore", giocatore.getName()), val("tipo", tipo), premio);
+            }
+            giocatore.playSound(giocatore.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+        }
+    }
+
+    private void apri(Player p, String tipo) {
+        if (aperture.containsKey(p.getUniqueId())) {
+            return;
+        }
+        List<Premio> lista = premi(tipo);
+        ItemStack mano = p.getInventory().getItemInMainHand();
+        if (lista.isEmpty() || !tipo.equals(tipoChiave(mano))) {
+            return;
+        }
+        if (!Oggetti.haPosto(p)) {
+            invia(p, "inventario-pieno");
+            return;
+        }
+        mano.setAmount(mano.getAmount() - 1);
+        Apertura apertura = new Apertura(p, tipo, lista);
+        aperture.put(p.getUniqueId(), apertura);
+        apertura.avvia();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void usa(PlayerInteractEvent event) {
+        Block b = event.getClickedBlock();
+        String tipo = b == null ? null : casse.get(posizione(b));
+        if (tipo == null || event.getAction() == Action.PHYSICAL) {
+            return;
+        }
+        event.setCancelled(true);
+        if (event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        Player p = event.getPlayer();
+        if (event.getAction() == Action.RIGHT_CLICK_BLOCK && tipo.equals(tipoChiave(event.getItem()))) {
+            apri(p, tipo);
+        } else {
+            if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
+                invia(p, "serve-chiave", val("tipo", tipo));
+            }
+            anteprima(p, tipo);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void piazza(BlockPlaceEvent event) {
+        if (tipoChiave(event.getItemInHand()) != null) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void crea(PrepareItemCraftEvent event) {
+        for (ItemStack item : event.getInventory().getMatrix()) {
+            if (tipoChiave(item) != null) {
+                event.getInventory().setResult(null);
+                return;
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void rompe(BlockBreakEvent event) {
+        if (casse.containsKey(posizione(event.getBlock()))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void esplode(EntityExplodeEvent event) {
+        event.blockList().removeIf(b -> casse.containsKey(posizione(b)));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void esplodeBlocco(BlockExplodeEvent event) {
+        event.blockList().removeIf(b -> casse.containsKey(posizione(b)));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void spinge(BlockPistonExtendEvent event) {
+        if (event.getBlocks().stream().anyMatch(b -> casse.containsKey(posizione(b)))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void tira(BlockPistonRetractEvent event) {
+        if (event.getBlocks().stream().anyMatch(b -> casse.containsKey(posizione(b)))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void entra(PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        getServer().getScheduler().runTaskLater(this, () -> {
+            ConfigurationSection s = dati.yml().getConfigurationSection("attesa." + p.getUniqueId());
+            if (!p.isOnline() || s == null) {
+                return;
+            }
+            Map<String, Integer> attesa = new HashMap<>();
+            s.getKeys(false).forEach(tipo -> attesa.put(tipo, s.getInt(tipo)));
+            dati.yml().set("attesa." + p.getUniqueId(), null);
+            if (dati.salva()) {
+                attesa.forEach((tipo, quante) -> consegnaChiavi(p, tipo, quante));
+            }
+        }, 40L);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void esce(PlayerQuitEvent event) {
+        Apertura a = aperture.get(event.getPlayer().getUniqueId());
+        if (a != null) {
+            a.consegna();
+        }
+    }
+}

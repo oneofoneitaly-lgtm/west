@@ -18,7 +18,8 @@ strumenti/     scarica Paper e i plugin base
 4. Estrailo, accetta la EULA in `eula.txt` (`eula=true`) e avvia `start.bat` (Linux: `sh start.sh`).
 5. In console scrivi `westsetup`: crea tutti i ranghi e i permessi.
 6. Dai il rango a te stesso: `rango IL_TUO_NICK founder`
-7. In gioco: `/setspawn`, poi `/setwarp nome` per i warp.
+7. Entri in **lobby**: attraversa il portale e nell'SMP scrivi `/setspawn` e `/setworldspawn`
+   nello stesso punto, poi `/setwarp nome` per i warp.
 
 Se la build è rossa, copia l'errore dal log di Actions.
 
@@ -43,19 +44,71 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestComfort | zaino, taglio alberi, vene di minerali, ripianta raccolti | `/zaino` `/comodita` |
 | WestClassifiche | classifiche e ologrammi | `/classifica`, staff: `/ologramma` |
 | WestCosmetici | scie, colore del nome, messaggi di entrata | `/cosmetici` |
+| WestLobby | lobby sull'isola nel cielo, portale, mondo West, `/fly` allo spawn | `/lobby` `/fly`, staff: `/westlobby` |
+| WestKit | kit VIP a tempo e kit delle casse | `/kit`, staff: `/kit dai NOME KIT` |
+| WestNPC | personaggi cliccabili: negozio, aste, vendita, lavori, kit, premi, casse, regole, guida | staff: `/npc` |
+| WestAC | anticheat: fly, speed, reach, autoclick, killaura, nuker, piazzamento troppo rapido, avvisi x-ray | staff: `/ac` |
 | WestStaff | staff mode, controlli, segnalazioni, punizioni | `/staff` `/sc` `/blocca` `/controlla` `/segnala` `/segnalazioni` `/punisci` `/avvisa` `/storico` `/smuta` `/perdona` |
 
 Ogni plugin si ricarica con `/west<nome> reload` (es. `/westchat reload`).
 I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene applicato da solo
 (`piccole-maiuscole: false` lo disattiva). Le lettere accentate restano normali.
 
+## Lobby e mondo West
+La lobby (mondo `lobby`) si costruisce da sola al primo avvio, con le 4 casse, due classifiche e
+la zona AFK. Chi entra arriva in lobby; il portale lo riporta dov'era nell'SMP.
+Se modifichi l'isola con la creativa e vuoi rifarla: `/westlobby ricostruisci si`.
+
+Il mondo di gioco (`world`) ha deserti, mesa e savane, fiumi, mari e qualche foresta. Lo attiva
+`server/bukkit.yml`. **Vale solo per i pezzi di mondo nuovi:** se il server ha già un `world`,
+spegnilo, fai una copia di tutto e cancella la cartella `world`, così viene rigenerato.
+**Attenzione:** cancellando `world` si perdono costruzioni, inventari ed ender chest di tutti
+(e vanno azzerati claim, case, warp e casse piazzate lì). Fallo solo se il server non è ancora aperto.
+Nether ed End restano normali. Se avevi già un `bukkit.yml` tuo, non sostituirlo: aggiungi solo
+le righe `worlds:` di quello nuovo.
+
+Il bordo del mondo è di 10.000 blocchi (`bordo-mondo` in `plugins/WestLobby/config.yml`).
+
+## Personaggi (NPC)
+In lobby ci sono già tutti. Per metterne uno altrove (es. allo spawn SMP) mettiti nel punto e
+guarda dove deve guardare lui e scrivi `/npc crea negozio` (`/npc lista` per i tipi, `/npc rimuovi` toglie il più vicino).
+Nomi e comandi in `plugins/WestNPC/config.yml`.
+
+## Kit
+- **A tempo** (`/kit`): VIP ogni 12 ore, Westside ogni 24, Infernal ogni 48. Chi ha un rango più
+  alto può prendere anche quelli sotto.
+- **Delle casse**, dal più scarso al più forte: Vagabondo, Cowboy, Minatore, Sceriffo,
+  Fuorilegge, Pistolero, Re del West, Leggenda. Se l'inventario è pieno restano in `/kit`.
+- Contenuto e tempi in `plugins/WestKit/config.yml`; probabilità in `plugins/WestCasse/config.yml`.
+
+## Fly allo spawn
+VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` in tutta la lobby e
+entro 60 blocchi dallo spawn dell'SMP. Uscendo dalla zona (o in PvP) si spegne, senza danni da
+caduta. Admin e superiori volano ovunque. Per spostare la zona: `/westlobby spawnvolo 60`.
+
+## Annunci
+Uno ogni 5 minuti (`plugins/WestChat/config.yml`). Quelli con Discord e sito partono solo dopo
+aver scritto i link in `plugins/WestBenvenuto/config.yml`.
+
+## Anticheat
+WestAC avvisa lo staff (da helper) e annulla l'azione sospetta; con `/ac info NOME` si vede lo
+storico, `/ac avvisi` zittisce gli avvisi. `/ac reset NOME` e `/westac reload` sono da sradmin.
+Di base **non espelle e non banna** nessuno.
+È una protezione di base: contro cheat evoluti affianca **GrimAC** (gratuito, su Modrinth) e in
+quel caso spegni in `plugins/WestAC/config.yml` volo, velocita, distanza e killaura, per non
+avere due controlli sulle stesse cose.
+
+**Anti X-ray di Paper (consigliato):** dopo il primo avvio apri `config/paper-world-defaults.yml`
+e nella sezione `anticheat` → `anti-xray` metti `enabled: true` e `engine-mode: 2`
+(liste complete su docs.papermc.io/paper/anti-xray). Poi riavvia.
+
 ## Da preparare in gioco
 | Cosa | Come |
 |---|---|
-| Casse | guarda un blocco e scrivi `/cassa crea comune` (o raro, epico, leggendario) |
+| Casse | già pronte in lobby; altre: guarda un blocco e scrivi `/cassa crea comune` (o raro, epico, leggendario) |
 | Chiavi | `chiave dai NOME TIPO` oppure `chiave tutti TIPO` |
-| Zona AFK | mettiti al centro: `/afkzona imposta 5` |
-| Classifica fluttuante | `/ologramma crea soldi` (o uccisioni, morti, tempo) |
+| Zona AFK | già pronta in lobby; per spostarla: `/afkzona imposta 5` |
+| Classifica fluttuante | soldi e tempo già in lobby; altre: `/ologramma crea uccisioni` (o morti) |
 | Re della collina | mettiti al centro: `/evento kothqui 6` |
 
 Gli eventi partono da soli ogni 30 minuti con almeno 2 giocatori (`plugins/WestEventi/config.yml`).
@@ -68,14 +121,14 @@ A 50 ore di gioco WestPremi regala il rango VIP: per toglierlo modifica
 - Ognuno può spegnerle con `/comodita`.
 
 ## Vantaggi dei ranghi
-| Rango | Zaino | Claim / blocchi | Lavori | Aste |
-|---|---|---|---|---|
-| membro | 1 riga | 3 / 10.000 | 2 | 5 |
-| vip | 2 righe | 5 / 20.000 | 3 | 10 |
-| westside | 3 righe | 10 / 40.000 | 3 | 15 |
-| infernal | 4 righe | 15 / 80.000 | 4 | 20 |
-| staff (da mod ad admin) | 5 righe | come infernal | 4 | 20 |
-| manager, owner, founder | 6 righe | 25 / 150.000 | 5 | 30 |
+| Rango | Zaino | Claim / blocchi | Lavori | Aste | Kit | Fly spawn |
+|---|---|---|---|---|---|---|
+| membro | 1 riga | 3 / 10.000 | 2 | 5 | — | no |
+| vip, media | 2 righe | 5 / 20.000 | 3 | 10 | VIP | sì |
+| westside, youtuber, partner | 3 righe | 10 / 40.000 | 3 | 15 | + Westside | sì |
+| infernal, helper | 4 righe | 15 / 80.000 | 4 | 20 | + Infernal | sì |
+| staff (da mod ad admin) | 5 righe | come infernal | 4 | 20 | tutti | sì (admin ovunque) |
+| manager, owner, founder | 6 righe | 25 / 150.000 | 5 | 30 | tutti | ovunque |
 
 ## Ranghi
 default (membro), vip, westside, infernal, media, youtuber, partner, helper, srhelper, mod,
@@ -92,7 +145,7 @@ LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, EssentialsXSpawn, LP
 PlaceholderAPI, WorldEdit, WorldGuard, CoreProtect, Chunky, ViaVersion.
 
 ## Prima di aprire il server
-- Metti il link vero del Discord e del sito in `plugins/WestBenvenuto/config.yml`.
+- Metti il link vero del Discord e del sito in `plugins/WestBenvenuto/config.yml` (sezione `link`).
 - Essentials in italiano: in `plugins/Essentials/config.yml` imposta `locale: it` e riavvia.
   I messaggi di Essentials, LuckPerms ecc. restano col loro font.
 - Non installare EssentialsXChat né TAB: la chat la fa LPC, la tablist WestBoard.

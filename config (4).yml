@@ -1,0 +1,52 @@
+# WestChat - il formato (rango, nome, colori) si imposta in plugins/LPC/config.yml
+versione: 2
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# true = anche i messaggi scritti dai giocatori diventano ᴘɪᴄᴄᴏʟᴇ ᴍᴀɪᴜꜱᴄᴏʟᴇ
+converti-chat-giocatori: true
+
+antispam:
+  secondi-tra-messaggi: 2
+  blocca-messaggi-uguali: true
+  blocca-pubblicita: true
+  # domini permessi in chat
+  domini-permessi:
+    - "youtube.com"
+    - "youtu.be"
+    - "tiktok.com"
+
+menzioni:
+  attive: true
+
+annunci:
+  attivi: true
+  # uno alla volta, in ordine
+  ogni-minuti: 5
+  # {discord} e {sito} si impostano in plugins/WestBenvenuto/config.yml
+  lista:
+    - "<newline><prefisso><#7289da><bold>DISCORD</bold><newline><reset>  <gray>Entra nella community: eventi, notizie e supporto.<newline>  <click:open_url:'{discord}'><#7289da><underlined>{discord}</underlined></click><newline>"
+    - "<newline><prefisso><#ffd56b><bold>PRIMI PASSI</bold><newline><reset>  <gray>Apri il <click:suggest_command:'/menu '><#ff9a3c>/menu</click> <gray>per tutte le funzioni.<newline>  <gray>Con <click:suggest_command:'/rtp '><#ff9a3c>/rtp</click> <gray>trovi un posto dove costruire.<newline>"
+    - "<newline><prefisso><red><bold>CHEATER?</bold><newline><reset>  <gray>Hai visto qualcuno barare o rovinare le basi?<newline>  <gray>Avvisa lo staff: <click:suggest_command:'/segnala '><#ff9a3c>/segnala NOME MOTIVO</click><newline>"
+    - "<newline><prefisso><green><bold>PROTEGGI LA BASE</bold><newline><reset>  <gray>Con <click:suggest_command:'/claim '><#ff9a3c>/claim</click> <gray>nessuno può rompere o rubare le tue cose.<newline>  <gray>Salva il posto con <click:suggest_command:'/sethome '><#ff9a3c>/sethome</click><gray>.<newline>"
+    - "<newline><prefisso><aqua><bold>SITO</bold><newline><reset>  <gray>Notizie, ranghi e regolamento sul nostro sito:<newline>  <click:open_url:'{sito}'><aqua><underlined>{sito}</underlined></click><newline>"
+    - "<newline><prefisso><gold><bold>GUADAGNA</bold><newline><reset>  <gray>Scegli un mestiere con <click:suggest_command:'/lavori '><#ff9a3c>/lavori</click><gray>.<newline>  <gray>Vendi con <click:suggest_command:'/vendi '><#ff9a3c>/vendi</click> <gray>o metti all'asta con <click:suggest_command:'/ah '><#ff9a3c>/ah</click><gray>.<newline>"
+    - "<newline><prefisso><light_purple><bold>BUG?</bold><newline><reset>  <gray>Hai trovato un bug? Segnalalo allo staff sul Discord:<newline>  <click:open_url:'{discord}'><#7289da><underlined>{discord}</underlined></click><newline>  <gray>Sfruttare i bug è vietato.<newline>"
+    - "<newline><prefisso><yellow><bold>PREMI GIORNALIERI</bold><newline><reset>  <gray>Ritira il premio con <click:suggest_command:'/daily '><#ff9a3c>/daily</click> <gray>ogni giorno.<newline>  <gray>Completa le <click:suggest_command:'/missioni '><#ff9a3c>/missioni</click> <gray>per averne altri.<newline>"
+    - "<newline><prefisso><light_purple><bold>CASSE E KIT</bold><newline><reset>  <gray>Usa le chiavi sulle casse in lobby per vincere i kit.<newline>  <gray>I VIP hanno kit a tempo con <click:suggest_command:'/kit '><#ff9a3c>/kit</click><gray>.<newline>"
+    - "<newline><prefisso><white><bold>SEI MORTO?</bold><newline><reset>  <gray>I tuoi oggetti restano in una tomba: <click:suggest_command:'/tombe '><#ff9a3c>/tombe</click><newline>"
+    - "<newline><prefisso><#ff9a3c><bold>GIOCA IN SQUADRA</bold><newline><reset>  <gray>Crea il tuo clan con <click:suggest_command:'/clan '><#ff9a3c>/clan</click><gray>.<newline>  <gray>Scambia in sicurezza con <click:suggest_command:'/scambia '><#ff9a3c>/scambia NOME</click><gray>.<newline>"
+    - "<newline><prefisso><#ffd56b><bold>SUPPORTA IL SERVER</bold><newline><reset>  <gray>Segui le notizie e invita i tuoi amici!<newline>  <click:open_url:'{discord}'><#7289da><underlined>{discord}</underlined></click><newline>"
+    - "<newline><prefisso><red><bold>ATTENZIONE</bold><newline><reset>  <gray>Non uscire dal server durante un combattimento:<newline>  <gray>moriresti e perderesti gli oggetti.<newline>"
+    - "<newline><prefisso><green><bold>COMODITÀ</bold><newline><reset>  <gray>Zaino portatile: <click:suggest_command:'/zaino '><#ff9a3c>/zaino</click><newline>  <gray>Taglia alberi, vene e ripianta: <click:suggest_command:'/comodita '><#ff9a3c>/comodita</click><newline>"
+    - "<newline><prefisso><yellow><bold>REGOLE</bold><newline><reset>  <gray>Rispetta tutti: leggi le <click:suggest_command:'/regole '><#ff9a3c>/regole</click><gray>.<newline>  <gray>Lo staff non chiede mai la tua password.<newline>"
+
+messaggi:
+  troppo-veloce: "<prefisso><red>Vai piano! <gray>Aspetta <white><secondi>s<gray>."
+  ripetuto: "<prefisso><red>Non ripetere lo stesso messaggio."
+  pubblicita: "<prefisso><red>La pubblicità non è permessa!"
+  chat-bloccata: "<prefisso><red>La chat è bloccata dallo staff."
+  blocco-attivato: "<prefisso><red>La chat è stata bloccata da <white><staff><red>."
+  blocco-disattivato: "<prefisso><green>La chat è stata sbloccata da <white><staff><green>."
+  chat-pulita: "<prefisso><gray>Chat pulita da <white><staff><gray>."
+  menzione: "<#ff9a3c><giocatore> <gray>ti ha menzionato in chat!"

@@ -1,0 +1,63 @@
+# WestCasse - dopo le modifiche: /westcasse reload
+versione: 2
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# kit = un kit di WestKit; soldi = denaro; comandi = eseguiti dalla console ({player} = nome)
+# materiale + quantita = un oggetto singolo. peso = più è alto più il premio è probabile
+casse:
+  comune:
+    nome: "<white>Cassa Comune"
+    icona: CHEST
+    premi:
+      - {kit: vagabondo, nome: "<gray>Kit Vagabondo", icona: LEATHER_CHESTPLATE, peso: 40}
+      - {kit: cowboy, nome: "<white>Kit Cowboy", icona: CHAINMAIL_CHESTPLATE, peso: 28}
+      - {kit: minatore, nome: "<green>Kit Minatore", icona: IRON_PICKAXE, peso: 14}
+      - {soldi: 250, icona: GOLD_INGOT, peso: 8}
+      - {soldi: 750, icona: GOLD_INGOT, peso: 6}
+      - {nome: "<aqua>Chiave Rara", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} raro 1"], peso: 4}
+  raro:
+    nome: "<aqua>Cassa Rara"
+    icona: ENDER_CHEST
+    premi:
+      - {kit: minatore, nome: "<green>Kit Minatore", icona: IRON_PICKAXE, peso: 34}
+      - {kit: sceriffo, nome: "<aqua>Kit Sceriffo", icona: IRON_CHESTPLATE, peso: 30}
+      - {kit: fuorilegge, nome: "<blue>Kit Fuorilegge", icona: DIAMOND_CHESTPLATE, peso: 14}
+      - {soldi: 2000, icona: GOLD_INGOT, peso: 12}
+      - {soldi: 5000, icona: GOLD_INGOT, peso: 6}
+      - {nome: "<light_purple>Chiave Epica", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} epico 1"], peso: 4, annuncia: true}
+  epico:
+    nome: "<light_purple>Cassa Epica"
+    icona: PURPLE_SHULKER_BOX
+    premi:
+      - {kit: sceriffo, nome: "<aqua>Kit Sceriffo", icona: IRON_CHESTPLATE, peso: 24}
+      - {kit: fuorilegge, nome: "<blue>Kit Fuorilegge", icona: DIAMOND_CHESTPLATE, peso: 34}
+      - {kit: pistolero, nome: "<light_purple>Kit Pistolero", icona: DIAMOND_SWORD, peso: 22, annuncia: true}
+      - {soldi: 10000, icona: GOLD_INGOT, peso: 12}
+      - {soldi: 25000, icona: GOLD_INGOT, peso: 5, annuncia: true}
+      - {nome: "<gold>Chiave Leggendaria", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} leggendario 1"], peso: 3, annuncia: true}
+  leggendario:
+    nome: "<gold>Cassa Leggendaria"
+    icona: BEACON
+    premi:
+      - {kit: pistolero, nome: "<light_purple>Kit Pistolero", icona: DIAMOND_SWORD, peso: 38}
+      - {kit: re-del-west, nome: "<gold>Kit Re del West", icona: NETHERITE_CHESTPLATE, peso: 30, annuncia: true}
+      - {kit: leggenda, nome: "<red><bold>Kit Leggenda", icona: ENCHANTED_GOLDEN_APPLE, peso: 14, annuncia: true}
+      - {soldi: 50000, icona: GOLD_INGOT, peso: 16, annuncia: true}
+      - {nome: "<gold><bold>Rango VIP", icona: NETHER_STAR, comandi: ["lp user {player} parent add vip"], peso: 2, annuncia: true}
+
+messaggi:
+  solo-giocatori: "<prefisso><red>Solo in gioco."
+  tipo-sconosciuto: "<prefisso><red>Tipi disponibili: <white><tipi>"
+  guarda-blocco: "<prefisso><red>Guarda il blocco della cassa."
+  cassa-creata: "<prefisso><green>Cassa <white><tipo> <green>creata."
+  cassa-rimossa: "<prefisso><gray>Cassa rimossa."
+  uso-cassa: "<prefisso><gray>Usa: <white>/cassa crea TIPO <gray>o <white>/cassa rimuovi"
+  uso-chiave: "<prefisso><gray>Usa: <white>/chiave dai NOME TIPO [N] <gray>o <white>/chiave tutti TIPO [N]"
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  chiavi-date: "<prefisso><green>Date <quantita> chiavi <tipo> a <white><giocatore><green>."
+  chiavi-ricevute: "<prefisso><green>Hai ricevuto <white><quantita>x <green>chiave <white><tipo><green>! Vedi <yellow>/casse"
+  serve-chiave: "<prefisso><red>Serve una chiave <white><tipo><red>."
+  inventario-pieno: "<prefisso><red>Libera un posto nell'inventario."
+  vinto: "<prefisso><green>Hai vinto <premio><green>!"
+  annuncio: "<prefisso><white><giocatore> <gray>ha trovato <premio> <gray>nella cassa <yellow><tipo><gray>!"

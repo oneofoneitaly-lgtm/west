@@ -1,0 +1,17 @@
+name: WestNPC
+version: '${version}'
+main: it.westsmp.npc.WestNPC
+api-version: '1.21'
+description: Personaggi cliccabili di WestSMP
+authors: [Adryh01]
+softdepend: []
+commands:
+  npc:
+    description: Crea o rimuove i personaggi
+    permission: westnpc.admin
+  westnpc:
+    description: Ricarica il plugin
+    permission: westnpc.admin
+permissions:
+  westnpc.admin:
+    default: op

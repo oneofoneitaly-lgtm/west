@@ -1,0 +1,53 @@
+# WestNPC - dopo le modifiche: /westnpc reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# comando = quello che il giocatore esegue cliccando (senza /)
+# professione = vestito: TOOLSMITH, LIBRARIAN, BUTCHER, MASON, CLERIC, FARMER...
+# Puoi aggiungerne altri. Posizionali con: /npc crea TIPO (nel tuo punto, guarda dove guardi tu)
+npc:
+  negozio:
+    nome: "<gold><bold>Mercante"
+    comando: "shop"
+    professione: TOOLSMITH
+  aste:
+    nome: "<yellow><bold>Banditore"
+    comando: "ah"
+    professione: LIBRARIAN
+  vendi:
+    nome: "<green><bold>Compratore"
+    comando: "vendi"
+    professione: BUTCHER
+  lavori:
+    nome: "<#c8864a><bold>Capomastro"
+    comando: "lavori"
+    professione: MASON
+  kit:
+    nome: "<aqua><bold>Armaiolo"
+    comando: "kit"
+    professione: WEAPONSMITH
+  premi:
+    nome: "<light_purple><bold>Postino"
+    comando: "daily"
+    professione: CARTOGRAPHER
+  casse:
+    nome: "<light_purple><bold>Custode delle casse"
+    comando: "casse"
+    professione: CLERIC
+  regole:
+    nome: "<red><bold>Sceriffo"
+    comando: "regole"
+    professione: ARMORER
+  guida:
+    nome: "<white><bold>Guida"
+    comando: "menu"
+    professione: SHEPHERD
+
+messaggi:
+  uso: "<prefisso><gray>Usa: <white>/npc crea TIPO<gray>, <white>/npc rimuovi <gray>o <white>/npc lista"
+  lista: "<prefisso><gray>Personaggi: <white><tipi>"
+  tipo-sconosciuto: "<prefisso><red>Tipi disponibili: <white><tipi>"
+  creato: "<prefisso><green>Personaggio <white><tipo> <green>creato."
+  rimosso: "<prefisso><gray>Personaggio rimosso."
+  nessuno-vicino: "<prefisso><red>Nessun personaggio entro 4 blocchi."

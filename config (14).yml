@@ -1,0 +1,260 @@
+# WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
+versione: 3
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+resource-pack:
+  attiva: true
+  # link diretto allo zip (il file WestSMP-Pack.zip caricato nel repository GitHub)
+  url: "https://github.com/oneofoneitaly-lgtm/west/raw/main/WestSMP-Pack.zip"
+  # true = chi rifiuta la pack non può giocare (senza pack le taghette sono quadratini)
+  obbligatoria: true
+  richiesta: "§6WestSMP §7usa una texture pack per ranghi e inventari. Accettala per giocare!"
+
+# simbolo = taghetta nel resource pack. peso = importanza (ordine in tab)
+# un "-" davanti a un permesso lo nega
+ranghi:
+  default:
+    peso: 1
+    simbolo: "\uE001"
+    eredita: []
+    permessi:
+      - "essentials.spawn"
+      - "essentials.home"
+      - "essentials.sethome"
+      - "essentials.sethome.multiple"
+      - "essentials.delhome"
+      - "essentials.tpa"
+      - "essentials.tpahere"
+      - "essentials.tpaccept"
+      - "essentials.tpdeny"
+      - "essentials.tpacancel"
+      - "essentials.warp"
+      - "essentials.warp.list"
+      - "essentials.msg"
+      - "essentials.r"
+      - "essentials.balance"
+      - "essentials.balancetop"
+      - "essentials.pay"
+      - "essentials.list"
+      - "essentials.help"
+      - "essentials.afk"
+      - "essentials.seen"
+  vip:
+    peso: 10
+    simbolo: "\uE002"
+    eredita: [default]
+    permessi:
+      - "westzaino.righe.2"
+      - "westclaim.limite.5"
+      - "westclaim.blocchi.20000"
+      - "westlavori.limite.3"
+      - "westaste.limite.10"
+      - "westcosmetici.vip"
+      - "westkit.vip"
+      - "westlobby.volo"
+      - "essentials.sethome.multiple.vip"
+      - "essentials.back"
+      - "essentials.back.ondeath"
+      - "essentials.enderchest"
+      - "essentials.hat"
+      - "lpc.colorcodes"
+  westside:
+    peso: 20
+    simbolo: "\uE003"
+    eredita: [vip]
+    permessi:
+      - "westzaino.righe.3"
+      - "westclaim.limite.10"
+      - "westclaim.blocchi.40000"
+      - "westlavori.limite.3"
+      - "westaste.limite.15"
+      - "westcosmetici.westside"
+      - "westkit.westside"
+      - "essentials.workbench"
+      - "essentials.recipe"
+  infernal:
+    peso: 30
+    simbolo: "\uE004"
+    eredita: [westside]
+    permessi:
+      - "westzaino.righe.4"
+      - "westclaim.limite.15"
+      - "westclaim.blocchi.80000"
+      - "westlavori.limite.4"
+      - "westaste.limite.20"
+      - "westcosmetici.infernal"
+      - "westkit.infernal"
+      - "essentials.sethome.multiple.staff"
+      - "essentials.anvil"
+      - "essentials.feed"
+  media:
+    peso: 35
+    simbolo: "\uE005"
+    eredita: [vip]
+    permessi: []
+  youtuber:
+    peso: 40
+    simbolo: "\uE006"
+    eredita: [westside]
+    permessi: []
+  partner:
+    peso: 45
+    simbolo: "\uE007"
+    eredita: [westside]
+    permessi: []
+  helper:
+    peso: 50
+    simbolo: "\uE008"
+    eredita: [infernal]
+    permessi:
+      - "weststaff.livello.1"
+      - "weststaff.usa"
+      - "weststaff.chat"
+      - "weststaff.vedi"
+      - "weststaff.segnalazioni"
+      - "weststaff.teletrasporto"
+      - "weststaff.controlla"
+      - "weststaff.blocca"
+      - "weststaff.storico"
+      - "weststaff.punisci"
+      - "weststaff.punisci.avviso"
+      - "weststaff.punisci.espulsione"
+      - "weststaff.punisci.muto"
+      - "westac.avvisi"
+      - "essentials.kick"
+      - "essentials.mute"
+      - "essentials.unmute"
+      - "coreprotect.inspect"
+  srhelper:
+    peso: 55
+    simbolo: "\uE009"
+    eredita: [helper]
+    permessi:
+      - "weststaff.livello.2"
+      - "coreprotect.lookup"
+      - "westchat.staff"
+  mod:
+    peso: 60
+    simbolo: "\uE00A"
+    eredita: [srhelper]
+    permessi:
+      - "weststaff.livello.3"
+      - "weststaff.punisci.ban"
+      - "westzaino.righe.5"
+      - "essentials.tempban"
+      - "essentials.unban"
+      - "essentials.invsee"
+      - "essentials.vanish"
+  srmod:
+    peso: 65
+    simbolo: "\uE00B"
+    eredita: [mod]
+    permessi:
+      - "weststaff.livello.4"
+      - "weststaff.punisci.banperm"
+      - "weststaff.controlla.modifica"
+      - "westclaim.admin"
+      - "essentials.ban"
+      - "essentials.tp"
+      - "essentials.tphere"
+      - "coreprotect.rollback"
+      - "westtombe.admin"
+  admin:
+    peso: 70
+    simbolo: "\uE00C"
+    eredita: [srmod]
+    permessi:
+      - "weststaff.livello.5"
+      - "westzaino.altri"
+      - "westeventi.admin"
+      - "essentials.gamemode"
+      - "essentials.gamemode.*"
+      - "essentials.fly"
+      - "westlobby.volo.ovunque"
+      - "essentials.heal"
+      - "essentials.give"
+      - "essentials.setwarp"
+      - "essentials.delwarp"
+      - "coreprotect.restore"
+  sradmin:
+    peso: 75
+    simbolo: "\uE00D"
+    eredita: [admin]
+    permessi:
+      - "weststaff.livello.6"
+      - "westcasse.admin"
+      - "westnpc.admin"
+      - "westpremi.admin"
+      - "westclassifiche.admin"
+      - "westclan.admin"
+      - "weststaff.admin"
+      - "essentials.setspawn"
+      - "essentials.banip"
+      - "essentials.unbanip"
+      - "essentials.broadcast"
+      - "westcombat.admin"
+      - "westchat.admin"
+      - "westac.admin"
+  manager:
+    peso: 80
+    simbolo: "\uE00E"
+    eredita: [sradmin]
+    permessi:
+      - "weststaff.livello.7"
+      - "weststaff.immune"
+      - "westeconomia.admin"
+      - "westlavori.admin"
+      - "westcosmetici.admin"
+      - "westcomfort.admin"
+      - "westzaino.righe.6"
+      - "westclaim.limite.25"
+      - "westclaim.blocchi.150000"
+      - "westlavori.limite.5"
+      - "westaste.limite.30"
+      - "essentials.eco"
+      - "essentials.sudo"
+      - "westbenvenuto.admin"
+      - "westboard.admin"
+      - "westmenu.admin"
+      - "westrtp.admin"
+  owner:
+    peso: 90
+    simbolo: "\uE00F"
+    eredita: [manager]
+    permessi:
+      - "*"
+      - "-westchat.fontnormale"
+      - "-weststaff.livello.9"
+      - "weststaff.livello.8"
+      - "-westcombat.bypass"
+      - "-westac.esente"
+      - "-essentials.keepinv"
+      - "-essentials.keepxp"
+      - "-essentials.silentjoin"
+      - "-essentials.silentjoin.vanish"
+      - "-essentials.silentquit"
+  founder:
+    peso: 100
+    simbolo: "\uE010"
+    eredita: [owner]
+    permessi:
+      - "*"
+      - "weststaff.livello.9"
+
+# comandi in più eseguiti alla fine del setup
+comandi-extra:
+  - "lp group admin permission unset *"
+  - "gamerule players_sleeping_percentage 30"
+
+messaggi:
+  setup-inizio: "<prefisso><yellow>Creo i ranghi, attendi circa un minuto..."
+  setup-fine: "<prefisso><green>Ranghi pronti! <gray>Usa <white>/rango NOME RANGO"
+  setup-senza-luckperms: "<prefisso><red>LuckPerms non è installato."
+  setup-in-corso: "<prefisso><red>Il setup è già in corso."
+  uso-rango: "<prefisso><gray>Usa: <white>/rango NOME RANGO"
+  rango-inesistente: "<prefisso><red>Rango sconosciuto. <gray>Disponibili: <white><elenco>"
+  nome-non-valido: "<prefisso><red>Nome giocatore non valido."
+  rango-assegnato: "<prefisso><green>Assegno a <white><giocatore> <green>il rango <white><rango><green>."
+  pack-pronta: "<prefisso><green>Resource pack caricata correttamente."
+  pack-errore: "<prefisso><red>Non riesco a scaricare la resource pack, controlla il link in config.yml."

@@ -1,0 +1,22 @@
+name: WestAC
+version: '${version}'
+main: it.westsmp.ac.WestAC
+api-version: '1.21'
+description: Anticheat di WestSMP
+authors: [Adryh01]
+softdepend: []
+commands:
+  anticheat:
+    description: Controlla i sospetti
+    aliases: [ac]
+    permission: westac.avvisi
+  westac:
+    description: Ricarica il plugin
+    permission: westac.admin
+permissions:
+  westac.admin:
+    default: op
+  westac.avvisi:
+    default: op
+  westac.esente:
+    default: false

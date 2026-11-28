@@ -1,0 +1,46 @@
+# WestLobby - dopo le modifiche: /westlobby reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+mondo-lobby: lobby
+mondo-gioco: world
+# chi entra nel server arriva in lobby; il portale lo riporta dov'era
+entra-in-lobby: true
+# secondi da stare fermi dopo /lobby
+attesa-secondi: 3
+# lato in blocchi del bordo del mondo di gioco, centrato in 0 0 (0 = non toccarlo)
+bordo-mondo: 10000
+# /fly (permesso westlobby.volo): tutta la lobby + questo raggio intorno allo spawn
+# dell'SMP (0 = solo lobby). Il centro è lo spawn del mondo, oppure il punto scelto
+# con /westlobby spawnvolo RAGGIO
+volo:
+  raggio-spawn: 60
+# scritte fluttuanti ("" per toglierne una)
+scritte:
+  benvenuto: "<gold><bold>WestSMP<reset><newline><white>Benvenuto, cowboy!<newline><gray>Segui la strada fino al portale"
+  portale: "<yellow><bold>ENTRA NELL'SMP"
+  saloon: "<#c8864a><bold>SALOON<reset><newline><gray>Lavori e kit al bancone"
+  banca: "<gold><bold>BANCA<reset><newline><gray>Parla con mercante e banditore"
+  sceriffo: "<red><bold>SCERIFFO<reset><newline><gray>Regole  •  /segnala"
+  casse: "<light_purple><bold>CASSE<reset><newline><gray>Apri con la chiave"
+  afk: "<aqua><bold>ZONA AFK<reset><newline><gray>Riposa e guadagna"
+
+messaggi:
+  uso: "<prefisso><gray>Usa: <white>/westlobby reload<gray>, <white>ricostruisci si <gray>o <white>spawnvolo RAGGIO"
+  lobby-non-pronta: "<prefisso><red>La lobby non è ancora pronta."
+  mondo-mancante: "<prefisso><red>Il mondo di gioco non è disponibile."
+  attesa: "<prefisso><gray>Vai in lobby tra <#ff9a3c><secondi>s<gray>, non muoverti!"
+  annullato: "<prefisso><red>Teletrasporto annullato!"
+  nel-gioco: "<prefisso><green>Bentornato nell'SMP! <gray>Per la lobby: <white>/lobby"
+  ricostruisci-conferma: "<prefisso><red>Cancella e rifà tutta l'isola. <gray>Conferma con <white>/westlobby ricostruisci si"
+  ricostruita: "<prefisso><green>Lobby ricostruita <gray>(<blocchi> blocchi)."
+  volo-acceso: "<prefisso><green>Volo attivato! <gray>Premi due volte spazio."
+  volo-spento: "<prefisso><gray>Volo disattivato."
+  volo-serve-rango: "<prefisso><red>Il volo è riservato a VIP e creator."
+  volo-solo-spawn: "<prefisso><red>Puoi volare solo in lobby e allo spawn."
+  volo-fuori-zona: "<prefisso><yellow>Sei uscito dallo spawn: volo disattivato."
+  volo-combattimento: "<prefisso><red>In combattimento non si vola!"
+  volo-gia-libero: "<prefisso><gray>In questa modalità il volo si gestisce da solo."
+  uso-spawnvolo: "<prefisso><gray>Usa nel mondo di gioco: <white>/westlobby spawnvolo RAGGIO <gray>(1-1000)"
+  spawnvolo-impostato: "<prefisso><green>Zona di volo impostata qui, raggio <white><raggio><green>."
