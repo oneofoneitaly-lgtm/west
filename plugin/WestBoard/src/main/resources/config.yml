@@ -1,37 +1,42 @@
-# WestBoard
+# WestBoard - \uE1.. sono logo e icone del resource pack
+versione: 2
 # Segnaposto: <giocatore> <rango> <online> <max> <ping> <uccisioni> <morti> <tempo> <soldi> <x> <y> <z>
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 aggiorna-ogni-tick: 20
+# rango sopra la testa e tab ordinata per importanza
+taghette-sopra-la-testa: true
 
 scoreboard:
   attiva: true
-  titolo: "<gradient:#ff7a18:#ffd56b><bold>✦ WestSMP ✦</bold></gradient>"
+  titolo: "<white>\uE101"
   # massimo 15 righe
   righe:
-    - "<dark_gray><strikethrough>                    "
-    - "<#ff9a3c>▸ <gray>Nome: <white><giocatore>"
-    - "<#ff9a3c>▸ <gray>Rango: <rango>"
-    - "<#ff9a3c>▸ <gray>Soldi: <green><soldi>"
+    - "<dark_gray><strikethrough>                         "
+    - "<white>\uE110</white> <gray>Nome: <white><giocatore>"
+    - "<white>\uE111</white> <gray>Rango: <rango>"
+    - "<white>\uE112</white> <gray>Soldi: <green><soldi>"
     - " "
-    - "<#ff9a3c>▸ <gray>Uccisioni: <white><uccisioni>"
-    - "<#ff9a3c>▸ <gray>Morti: <white><morti>"
-    - "<#ff9a3c>▸ <gray>Tempo: <white><tempo>"
+    - "<white>\uE113</white> <gray>Uccisioni: <white><uccisioni>"
+    - "<white>\uE114</white> <gray>Morti: <white><morti>"
+    - "<white>\uE115</white> <gray>Tempo: <white><tempo>"
     - " "
-    - "<#ff9a3c>▸ <gray>Online: <white><online><gray>/<white><max>"
-    - "<#ff9a3c>▸ <gray>Ping: <white><ping>ms"
-    - "<dark_gray><strikethrough>                    "
+    - "<white>\uE116</white> <gray>Online: <white><online><gray>/<white><max>"
+    - "<white>\uE117</white> <gray>Ping: <white><ping>ms"
+    - "<dark_gray><strikethrough>                         "
 
 tablist:
   attiva: true
   intestazione:
+    # le due righe vuote dopo il logo gli lasciano spazio
+    - "<white>\uE100"
     - " "
-    - "<gradient:#ff7a18:#ffd56b><bold>✦ WestSMP ✦</bold></gradient>"
+    - " "
     - "<gray>Survival Multiplayer 1.21.11"
     - " "
   piede:
     - " "
-    - "<gray>Online: <white><online> <dark_gray>| <gray>Ping: <white><ping>ms"
+    - "<white>\uE116</white> <gray>Online: <white><online> <dark_gray>| <white>\uE117</white> <gray>Ping: <white><ping>ms"
     - "<#ff9a3c>/menu <gray>· <#ff9a3c>/discord <gray>· <#ff9a3c>/regole"
     - " "
   # nome nella tab con il rango di LuckPerms
@@ -41,5 +46,5 @@ messaggi:
   attivata: "<prefisso><green>Scoreboard attivata."
   disattivata: "<prefisso><gray>Scoreboard nascosta."
   solo-giocatori: "<prefisso><red>Solo i giocatori possono usare questo comando."
-  nessun-rango: "<gray>Giocatore"
+  nessun-rango: "<white>\uE001"
   nessun-soldo: "-"

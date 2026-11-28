@@ -1,0 +1,189 @@
+# WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+resource-pack:
+  attiva: true
+  # link diretto allo zip (il file WestSMP-Pack.zip caricato nel repository GitHub)
+  url: "https://github.com/oneofoneitaly-lgtm/west/raw/main/WestSMP-Pack.zip"
+  # true = chi rifiuta la pack non può giocare (senza pack le taghette sono quadratini)
+  obbligatoria: true
+  richiesta: "§6WestSMP §7usa una texture pack per ranghi e inventari. Accettala per giocare!"
+
+# simbolo = taghetta nel resource pack. peso = importanza (ordine in tab)
+# un "-" davanti a un permesso lo nega
+ranghi:
+  default:
+    peso: 1
+    simbolo: "\uE001"
+    eredita: []
+    permessi:
+      - "essentials.spawn"
+      - "essentials.home"
+      - "essentials.sethome"
+      - "essentials.sethome.multiple"
+      - "essentials.delhome"
+      - "essentials.tpa"
+      - "essentials.tpahere"
+      - "essentials.tpaccept"
+      - "essentials.tpdeny"
+      - "essentials.tpacancel"
+      - "essentials.warp"
+      - "essentials.warp.list"
+      - "essentials.msg"
+      - "essentials.r"
+      - "essentials.balance"
+      - "essentials.balancetop"
+      - "essentials.pay"
+      - "essentials.list"
+      - "essentials.help"
+      - "essentials.afk"
+      - "essentials.seen"
+  vip:
+    peso: 10
+    simbolo: "\uE002"
+    eredita: [default]
+    permessi:
+      - "essentials.sethome.multiple.vip"
+      - "essentials.back"
+      - "essentials.back.ondeath"
+      - "essentials.enderchest"
+      - "essentials.hat"
+      - "lpc.colorcodes"
+  westside:
+    peso: 20
+    simbolo: "\uE003"
+    eredita: [vip]
+    permessi:
+      - "essentials.workbench"
+      - "essentials.recipe"
+  infernal:
+    peso: 30
+    simbolo: "\uE004"
+    eredita: [westside]
+    permessi:
+      - "essentials.sethome.multiple.staff"
+      - "essentials.anvil"
+      - "essentials.feed"
+  media:
+    peso: 35
+    simbolo: "\uE005"
+    eredita: [vip]
+    permessi: []
+  youtuber:
+    peso: 40
+    simbolo: "\uE006"
+    eredita: [westside]
+    permessi: []
+  partner:
+    peso: 45
+    simbolo: "\uE007"
+    eredita: [westside]
+    permessi: []
+  helper:
+    peso: 50
+    simbolo: "\uE008"
+    eredita: [infernal]
+    permessi:
+      - "essentials.kick"
+      - "essentials.mute"
+      - "essentials.unmute"
+      - "coreprotect.inspect"
+  srhelper:
+    peso: 55
+    simbolo: "\uE009"
+    eredita: [helper]
+    permessi:
+      - "coreprotect.lookup"
+      - "westchat.staff"
+  mod:
+    peso: 60
+    simbolo: "\uE00A"
+    eredita: [srhelper]
+    permessi:
+      - "essentials.tempban"
+      - "essentials.unban"
+      - "essentials.invsee"
+      - "essentials.vanish"
+  srmod:
+    peso: 65
+    simbolo: "\uE00B"
+    eredita: [mod]
+    permessi:
+      - "essentials.ban"
+      - "essentials.tp"
+      - "essentials.tphere"
+      - "coreprotect.rollback"
+      - "westtombe.admin"
+  admin:
+    peso: 70
+    simbolo: "\uE00C"
+    eredita: [srmod]
+    permessi:
+      - "essentials.gamemode"
+      - "essentials.gamemode.*"
+      - "essentials.fly"
+      - "essentials.heal"
+      - "essentials.give"
+      - "essentials.setwarp"
+      - "essentials.delwarp"
+      - "coreprotect.restore"
+  sradmin:
+    peso: 75
+    simbolo: "\uE00D"
+    eredita: [admin]
+    permessi:
+      - "essentials.setspawn"
+      - "essentials.banip"
+      - "essentials.unbanip"
+      - "essentials.broadcast"
+      - "westcombat.admin"
+      - "westchat.admin"
+  manager:
+    peso: 80
+    simbolo: "\uE00E"
+    eredita: [sradmin]
+    permessi:
+      - "essentials.eco"
+      - "essentials.sudo"
+      - "westbenvenuto.admin"
+      - "westboard.admin"
+      - "westmenu.admin"
+      - "westrtp.admin"
+  owner:
+    peso: 90
+    simbolo: "\uE00F"
+    eredita: [manager]
+    permessi:
+      - "*"
+      - "-westchat.fontnormale"
+      - "-westcombat.bypass"
+      - "-essentials.keepinv"
+      - "-essentials.keepxp"
+      - "-essentials.silentjoin"
+      - "-essentials.silentjoin.vanish"
+      - "-essentials.silentquit"
+  founder:
+    peso: 100
+    simbolo: "\uE010"
+    eredita: [owner]
+    permessi:
+      - "*"
+
+# comandi in più eseguiti alla fine del setup
+comandi-extra:
+  - "lp group admin permission unset *"
+  - "gamerule players_sleeping_percentage 30"
+
+messaggi:
+  setup-inizio: "<prefisso><yellow>Creo i ranghi, attendi circa un minuto..."
+  setup-fine: "<prefisso><green>Ranghi pronti! <gray>Usa <white>/rango NOME RANGO"
+  setup-senza-luckperms: "<prefisso><red>LuckPerms non è installato."
+  setup-in-corso: "<prefisso><red>Il setup è già in corso."
+  uso-rango: "<prefisso><gray>Usa: <white>/rango NOME RANGO"
+  rango-inesistente: "<prefisso><red>Rango sconosciuto. <gray>Disponibili: <white><elenco>"
+  nome-non-valido: "<prefisso><red>Nome giocatore non valido."
+  rango-assegnato: "<prefisso><green>Assegno a <white><giocatore> <green>il rango <white><rango><green>."
+  pack-pronta: "<prefisso><green>Resource pack caricata correttamente."
+  pack-errore: "<prefisso><red>Non riesco a scaricare la resource pack, controlla il link in config.yml."

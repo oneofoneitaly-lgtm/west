@@ -1,10 +1,14 @@
 # WestMenu - slot da 0 a (righe*9 - 1)
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
-titolo: "<gradient:#c2500c:#7a3b00><bold>✦ Menu WestSMP ✦</bold></gradient>"
+# Sfondo disegnato dal resource pack (5 righe). Se sposti gli slot, lo sfondo non li segue.
+# Senza pack usa: "<gold><bold>Menu WestSMP"
+titolo: "<white><font:westsmp:gui>\uF808\uE200"
 righe: 5
-riempitivo: "ORANGE_STAINED_GLASS_PANE"
+# materiale per riempire gli slot vuoti ("" = niente, così si vede lo sfondo)
+riempitivo: ""
 # Shift + tasto scambia mano (F) apre il menu
 apri-con-shift-f: true
 

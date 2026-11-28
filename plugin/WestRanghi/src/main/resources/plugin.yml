@@ -1,0 +1,21 @@
+name: WestRanghi
+version: '${version}'
+main: it.westsmp.ranghi.WestRanghi
+api-version: '1.21'
+description: Ranghi di WestSMP con taghette e resource pack
+authors: [Adryh01]
+softdepend: [LuckPerms]
+commands:
+  westsetup:
+    description: Crea tutti i ranghi e i permessi
+    permission: westranghi.admin
+  rango:
+    description: Assegna un rango
+    usage: /rango NOME RANGO
+    permission: westranghi.admin
+  westranghi:
+    description: Ricarica ranghi e resource pack
+    permission: westranghi.admin
+permissions:
+  westranghi.admin:
+    default: op

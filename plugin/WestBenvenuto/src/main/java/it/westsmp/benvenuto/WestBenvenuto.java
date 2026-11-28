@@ -16,16 +16,11 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.server.ServerListPingEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public final class WestBenvenuto extends WestPlugin implements Listener {
-
-    private boolean setupInCorso;
 
     @Override
     protected void avvia() {
@@ -33,7 +28,6 @@ public final class WestBenvenuto extends WestPlugin implements Listener {
         comando("regole", semplice(sender -> righe("regole").forEach(sender::sendMessage)));
         comando("discord", semplice(sender -> invia(sender, "link-discord")));
         comando("sito", semplice(sender -> invia(sender, "link-sito")));
-        comando("westsetup", semplice(this::setup));
         comando("westbenvenuto", new ComandoReload(this));
     }
 
@@ -99,32 +93,6 @@ public final class WestBenvenuto extends WestPlugin implements Listener {
                 p.getWorld().dropItemNaturally(p.getLocation(), avanzo);
             }
         }
-    }
-
-    private void setup(CommandSender sender) {
-        if (getServer().getPluginManager().getPlugin("LuckPerms") == null) {
-            invia(sender, "setup-senza-luckperms");
-            return;
-        }
-        if (setupInCorso) {
-            invia(sender, "setup-in-corso");
-            return;
-        }
-        setupInCorso = true;
-        invia(sender, "setup-inizio");
-        Iterator<String> comandi = new ArrayList<>(getConfig().getStringList("setup-comandi")).iterator();
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (!comandi.hasNext()) {
-                    setupInCorso = false;
-                    invia(sender, "setup-fine");
-                    cancel();
-                    return;
-                }
-                getServer().dispatchCommand(getServer().getConsoleSender(), comandi.next());
-            }
-        }.runTaskTimer(this, 1L, 10L);
     }
 
     private interface Azione {

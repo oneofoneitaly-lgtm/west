@@ -26,6 +26,7 @@ import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Score;
 import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.Team;
 
 import java.util.HashMap;
 import java.util.List;
@@ -80,6 +81,12 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
     @EventHandler
     public void esce(PlayerQuitEvent event) {
         schede.remove(event.getPlayer().getUniqueId());
+        for (Scoreboard scheda : schede.values()) {
+            Team squadra = scheda.getEntryTeam(event.getPlayer().getName());
+            if (squadra != null) {
+                squadra.unregister();
+            }
+        }
     }
 
     private boolean nascosta(Player p) {
@@ -139,35 +146,64 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
             p.playerListName(testo(getConfig().getString("tablist.formato-nome", "<rango><giocatore>"), valori));
         }
 
-        if (!getConfig().getBoolean("scoreboard.attiva", true) || nascosta(p)) {
-            if (schede.remove(p.getUniqueId()) != null) {
-                p.setScoreboard(getServer().getScoreboardManager().getMainScoreboard());
-            }
-            return;
-        }
-
-        List<Component> righe = righe("scoreboard.righe", valori);
-        int totale = Math.min(15, righe.size());
+        // Ogni giocatore ha la sua scheda: serve anche per le taghette sopra la testa
         Scoreboard scheda = schede.get(p.getUniqueId());
         if (scheda == null) {
             scheda = getServer().getScoreboardManager().getNewScoreboard();
-            Objective nuovo = scheda.registerNewObjective("west", Criteria.DUMMY,
-                    testo(getConfig().getString("scoreboard.titolo", "WestSMP")));
-            nuovo.setDisplaySlot(DisplaySlot.SIDEBAR);
-            nuovo.numberFormat(NumberFormat.blank());
             schede.put(p.getUniqueId(), scheda);
         }
+        if (p.getScoreboard() != scheda) {
+            p.setScoreboard(scheda);
+        }
+        aggiornaTaghette(scheda);
+
         Objective obiettivo = scheda.getObjective("west");
-        if (obiettivo == null) {
+        if (!getConfig().getBoolean("scoreboard.attiva", true) || nascosta(p)) {
+            if (obiettivo != null) {
+                obiettivo.unregister();
+            }
             return;
         }
+        if (obiettivo == null) {
+            obiettivo = scheda.registerNewObjective("west", Criteria.DUMMY,
+                    testo(getConfig().getString("scoreboard.titolo", "WestSMP")));
+            obiettivo.setDisplaySlot(DisplaySlot.SIDEBAR);
+            obiettivo.numberFormat(NumberFormat.blank());
+        }
+        List<Component> righe = righe("scoreboard.righe", valori);
+        int totale = Math.min(15, righe.size());
         for (int i = 0; i < totale; i++) {
             Score punteggio = obiettivo.getScore("riga" + i);
             punteggio.setScore(totale - i);
             punteggio.customName(righe.get(i));
         }
-        if (p.getScoreboard() != scheda) {
-            p.setScoreboard(scheda);
+    }
+
+    /** Una squadra per giocatore: il nome della squadra decide l'ordine nella tab. */
+    private void aggiornaTaghette(Scoreboard scheda) {
+        if (!getConfig().getBoolean("taghette-sopra-la-testa", true)) {
+            return;
+        }
+        boolean luckPerms = getServer().getPluginManager().isPluginEnabled("LuckPerms");
+        for (Player altro : getServer().getOnlinePlayers()) {
+            int peso = luckPerms ? Ranghi.peso(altro.getUniqueId()) : 0;
+            String nomeSquadra = Formato.squadra(peso, altro.getName());
+            Team squadra = scheda.getEntryTeam(altro.getName());
+            if (squadra != null && !squadra.getName().equals(nomeSquadra)) {
+                squadra.unregister();
+                squadra = null;
+            }
+            if (squadra == null) {
+                squadra = scheda.getTeam(nomeSquadra);
+                if (squadra == null) {
+                    squadra = scheda.registerNewTeam(nomeSquadra);
+                }
+                squadra.addEntry(altro.getName());
+            }
+            Component taghetta = rango(altro);
+            if (!taghetta.equals(squadra.prefix())) {
+                squadra.prefix(taghetta);
+            }
         }
     }
 

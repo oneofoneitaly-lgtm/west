@@ -21,6 +21,11 @@ final class Formato {
         return String.format(Locale.ITALY, "%.0f$", Math.floor(valore));
     }
 
+    /** Nome squadra: peso alto = viene prima in ordine alfabetico. */
+    static String squadra(int peso, String giocatore) {
+        return String.format(Locale.ROOT, "%04d_%s", 9999 - Math.max(0, Math.min(9999, peso)), giocatore);
+    }
+
     /** I tick giocati diventano "3g 4h", "4h 12m" oppure "12m". */
     static String tempo(long tick) {
         long minuti = tick / 20 / 60;

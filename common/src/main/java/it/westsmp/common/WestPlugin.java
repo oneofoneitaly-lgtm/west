@@ -7,8 +7,17 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +29,40 @@ public abstract class WestPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        aggiornaConfig();
         avvia();
+    }
+
+    /**
+     * Se il config sul server è di una versione vecchia lo mette da parte
+     * (config-vecchio.yml) e crea quello nuovo.
+     */
+    private void aggiornaConfig() {
+        InputStream interno = getResource("config.yml");
+        if (interno == null) {
+            return;
+        }
+        int nuova;
+        try (Reader lettore = new InputStreamReader(interno, StandardCharsets.UTF_8)) {
+            nuova = YamlConfiguration.loadConfiguration(lettore).getInt("versione", 1);
+        } catch (IOException e) {
+            getLogger().warning("Impossibile leggere il config interno: " + e.getMessage());
+            return;
+        }
+        File file = new File(getDataFolder(), "config.yml");
+        if (YamlConfiguration.loadConfiguration(file).getInt("versione", 1) >= nuova) {
+            return;
+        }
+        try {
+            Files.move(file.toPath(), new File(getDataFolder(), "config-vecchio.yml").toPath(),
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            getLogger().warning("Impossibile aggiornare il config: " + e.getMessage());
+            return;
+        }
+        saveDefaultConfig();
+        reloadConfig();
+        getLogger().info("Config aggiornato: quello precedente è in config-vecchio.yml");
     }
 
     /** Registrazione di eventi e comandi del plugin. */

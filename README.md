@@ -16,8 +16,8 @@ strumenti/     scarica Paper e i plugin base
 3. Quando è verde, in fondo alla pagina scarica **WestSMP-server**: dentro ci sono Paper,
    plugin base e plugin WestSMP.
 4. Estrailo, accetta la EULA in `eula.txt` (`eula=true`) e avvia `start.bat` (Linux: `sh start.sh`).
-5. In console scrivi `westsetup`: crea i ranghi default, vip, mod, admin e i permessi.
-6. Dai il rango a te stesso: `lp user IL_TUO_NICK parent set admin`
+5. In console scrivi `westsetup`: crea tutti i ranghi e i permessi.
+6. Dai il rango a te stesso: `rango IL_TUO_NICK founder`
 7. In gioco: `/setspawn`, poi `/setwarp nome` per i warp.
 
 Se la build è rossa, copia l'errore dal log di Actions.
@@ -25,9 +25,10 @@ Se la build è rossa, copia l'errore dal log di Actions.
 ## Plugin WestSMP
 | Plugin | Cosa fa | Comandi |
 |---|---|---|
-| WestBenvenuto | entrata/uscita, titolo, kit al primo ingresso, MOTD, regole | `/regole` `/discord` `/sito` `/westsetup` |
+| WestBenvenuto | entrata/uscita, titolo, kit al primo ingresso, MOTD, regole | `/regole` `/discord` `/sito` |
 | WestChat | chat in piccole maiuscole, menzioni, antispam, antipubblicità, annunci | `/pulisci` `/mutochat` |
-| WestBoard | scoreboard e tablist con rango | `/sb` |
+| WestBoard | scoreboard, tablist e taghette sopra la testa | `/sb` |
+| WestRanghi | 16 ranghi e invio del resource pack | `/westsetup` `/rango NOME RANGO` |
 | WestMenu | menu grafico (anche Shift + F) | `/menu` |
 | WestRTP | teletrasporto casuale sicuro | `/rtp` |
 | WestTombe | gli oggetti restano in una tomba | `/tombe`, staff: `/tombe recupera NOME` |
@@ -36,6 +37,16 @@ Se la build è rossa, copia l'errore dal log di Actions.
 Ogni plugin si ricarica con `/west<nome> reload` (es. `/westchat reload`).
 I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene applicato da solo
 (`piccole-maiuscole: false` lo disattiva). Le lettere accentate restano normali.
+
+## Ranghi
+default (membro), vip, westside, infernal, media, youtuber, partner, helper, srhelper, mod,
+srmod, admin, sradmin, manager, owner, founder. Permessi in `plugins/WestRanghi/config.yml`.
+Solo owner e founder hanno tutti i permessi.
+
+## Resource pack
+`WestSMP-Pack.zip` deve stare nella cartella principale del repository (pubblico):
+WestRanghi la scarica da lì e la invia a chi entra. Contiene taghette, logo, icone e inventari.
+Per rigenerarla dopo modifiche: `python strumenti/genera_pack.py`.
 
 ## Plugin base scaricati
 LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, EssentialsXSpawn, LPC,
