@@ -1,5 +1,5 @@
 # WestBoard - \uE1.. sono logo e icone del resource pack
-versione: 2
+versione: 3
 # Segnaposto: <giocatore> <rango> <online> <max> <ping> <uccisioni> <morti> <tempo> <soldi> <x> <y> <z>
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
@@ -28,8 +28,10 @@ scoreboard:
 tablist:
   attiva: true
   intestazione:
-    # le due righe vuote dopo il logo gli lasciano spazio
+    # le quattro righe vuote dopo il logo gli lasciano spazio
     - "<white>\uE100"
+    - " "
+    - " "
     - " "
     - " "
     - "<gray>Survival Multiplayer 1.21.11"

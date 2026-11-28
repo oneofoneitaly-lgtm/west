@@ -5,15 +5,6 @@ from PIL import Image, ImageDraw
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PACK = os.path.join(RADICE, 'pack')
 
-LETTERE = {
- 'A':".#./#.#/###/#.#/#.#",'B':"##./#.#/##./#.#/##.",'C':".##/#../#../#../.##",'D':"##./#.#/#.#/#.#/##.",
- 'E':"###/#../##./#../###",'F':"###/#../##./#../#..",'G':".##/#../#.#/#.#/.##",'H':"#.#/#.#/###/#.#/#.#",
- 'I':"###/.#./.#./.#./###",'L':"#../#../#../#../###",'M':"#...#/##.##/#.#.#/#...#/#...#",
- 'N':"#..#/##.#/#.##/#..#/#..#",'O':".#./#.#/#.#/#.#/.#.",'P':"##./#.#/##./#../#..",'R':"##./#.#/##./#.#/#.#",
- 'S':".##/#../.#./..#/##.",'T':"###/.#./.#./.#./.#.",'U':"#.#/#.#/#.#/#.#/###",'V':"#.#/#.#/#.#/#.#/.#.",
- 'W':"#...#/#...#/#.#.#/##.##/#...#",'Y':"#.#/#.#/.#./.#./.#.",'.':"./././.#".replace('./././.#','././././#'),
-}
-
 # ---------------- taghette ----------------
 # gruppo, scritta, colore, codice carattere
 RANGHI = [
@@ -109,16 +100,6 @@ def disegna(img, righe, x, y, colore, scala=1):
             if ch == '#':
                 col = colore(r) if callable(colore) else colore
                 d.rectangle([x+c*scala, y+r*scala, x+c*scala+scala-1, y+r*scala+scala-1], fill=col)
-
-def larghezza(parola):
-    return sum(len(matrice(LETTERE[l])[0]) + 1 for l in parola) - 1
-
-def scrivi(img, parola, x, y, colore, scala=1):
-    for l in parola:
-        m = matrice(LETTERE[l])
-        disegna(img, m, x, y, colore, scala)
-        x += (len(m[0]) + 1) * scala
-    return x
 
 def tinta(colore, fattore):
     return tuple(max(0, min(255, round(v * fattore))) for v in colore) + (255,)
@@ -223,28 +204,14 @@ def contorno(img, colore):
                 img.putpixel((x, y), colore)
     return img
 
-SCURO = (48, 22, 12, 255)
-
-def logo_grande():
-    s = 3
-    ow, os_ = larghezza('WEST') * s, larghezza('SMP') * s
-    w = ow + 7 + os_ + 6
-    img = Image.new('RGBA', (w, 24), (0, 0, 0, 0))
-    scrivi(img, 'WEST', 2, 7, lambda r: mix((255, 222, 110), (232, 92, 16), r/4) + (255,), s)
-    scrivi(img, 'SMP', 2 + ow + 7, 7, lambda r: mix((255, 255, 255), (196, 180, 160), r/4) + (255,), s)
-    # cappello sopra la W
-    d = ImageDraw.Draw(img)
-    d.rectangle([5, 1, 13, 4], fill=(150, 84, 38, 255))
-    d.rectangle([5, 4, 13, 4], fill=(70, 34, 16, 255))
-    d.rectangle([1, 5, 17, 6], fill=(176, 104, 50, 255))
-    return contorno(img, SCURO)
-
-def logo_piccolo():
-    w = larghezza('WEST') + 3 + larghezza('SMP') + 4
-    img = Image.new('RGBA', (w, 9), (0, 0, 0, 0))
-    scrivi(img, 'WEST', 2, 2, lambda r: mix((255, 222, 110), (240, 100, 20), r/4) + (255,))
-    scrivi(img, 'SMP', 2 + larghezza('WEST') + 3, 2, (255, 255, 255, 255))
-    return contorno(img, SCURO)
+def logo(altezza):
+    """Il logo del server (strumenti/logo.png) ridotto all'altezza richiesta."""
+    originale = Image.open(os.path.join(RADICE, 'strumenti', 'logo.png')).convert('RGBA')
+    larga = round(originale.width * altezza / originale.height)
+    piccolo = originale.convert('RGBa').resize((larga, altezza), Image.LANCZOS).convert('RGBA')
+    # bordi netti, senza aloni attorno al contorno
+    piccolo.putalpha(piccolo.getchannel('A').point(lambda v: 255 if v >= 110 else 0))
+    return piccolo
 
 ICONE = [
  # nome, codice, tavolozza, disegno 8x8
@@ -400,8 +367,8 @@ def sfondo_menu():
     for x in (27, 147):
         for y in (6, 27):
             d.rectangle([x, y, x+1, y+1], fill=(225, 205, 165, 255))
-    logo = logo_grande()
-    img.alpha_composite(logo, ((176 - logo.width)//2, 5))
+    insegna = logo(27)
+    img.alpha_composite(insegna, ((176 - insegna.width)//2, 4))
     for slot in SLOT_MENU:
         x, y = 7 + (slot % 9)*18, 17 + (slot//9)*18
         d.rectangle([x-1, y-1, x+18, y+18], outline=(196, 134, 36, 255))
@@ -674,8 +641,9 @@ def principale():
                           "height": altezza, "ascent": ascesa, "chars": [chr(codice)]})
     for gruppo, scritta, colore, codice in RANGHI:
         carattere('rango_' + gruppo, taghetta(gruppo, scritta, colore), codice, 9, 8)
-    carattere('logo', logo_grande(), 0xE100, 24, 8)
-    carattere('logo_piccolo', logo_piccolo(), 0xE101, 9, 8)
+    # tab: alto 45, scende sotto la sua riga; scoreboard: alto 32, sale sopra il titolo
+    carattere('logo', logo(135), 0xE100, 45, 8)
+    carattere('logo_piccolo', logo(96), 0xE101, 32, 31)
     for nome, codice, tavolozza, disegno in ICONE:
         carattere('icona_' + nome, icona(tavolozza, disegno), codice, 8, 7)
     scrivi_json(os.path.join(PACK, 'assets', 'minecraft', 'font', 'default.json'), {"providers": providers})
