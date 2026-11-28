@@ -1,0 +1,127 @@
+# WestLavori - dopo le modifiche: /westlavori reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+lavori-contemporanei: 2
+livello-massimo: 50
+# esperienza per salire dal livello 1 al 2 (poi cresce a ogni livello)
+esperienza-base: 100
+# paga in più per ogni livello, in percentuale
+bonus-per-livello: 2
+# quanto si può guadagnare al giorno con i lavori (0 = senza limite)
+massimo-giornaliero: 5000
+
+# azione: rompi, raccogli, uccidi, pesca
+lavori:
+  minatore:
+    nome: "<aqua><bold>Minatore"
+    icona: IRON_PICKAXE
+    descrizione: "Scava pietra e minerali"
+    azione: rompi
+    premi:
+      STONE: {soldi: 0.15, esperienza: 1}
+      DEEPSLATE: {soldi: 0.2, esperienza: 1}
+      COAL_ORE: {soldi: 1.5, esperienza: 4}
+      DEEPSLATE_COAL_ORE: {soldi: 1.5, esperienza: 4}
+      COPPER_ORE: {soldi: 1.5, esperienza: 4}
+      DEEPSLATE_COPPER_ORE: {soldi: 1.5, esperienza: 4}
+      IRON_ORE: {soldi: 3, esperienza: 7}
+      DEEPSLATE_IRON_ORE: {soldi: 3, esperienza: 7}
+      GOLD_ORE: {soldi: 5, esperienza: 10}
+      DEEPSLATE_GOLD_ORE: {soldi: 5, esperienza: 10}
+      NETHER_GOLD_ORE: {soldi: 2, esperienza: 4}
+      REDSTONE_ORE: {soldi: 3, esperienza: 6}
+      DEEPSLATE_REDSTONE_ORE: {soldi: 3, esperienza: 6}
+      LAPIS_ORE: {soldi: 4, esperienza: 8}
+      DEEPSLATE_LAPIS_ORE: {soldi: 4, esperienza: 8}
+      EMERALD_ORE: {soldi: 15, esperienza: 25}
+      DEEPSLATE_EMERALD_ORE: {soldi: 15, esperienza: 25}
+      DIAMOND_ORE: {soldi: 20, esperienza: 30}
+      DEEPSLATE_DIAMOND_ORE: {soldi: 20, esperienza: 30}
+      NETHER_QUARTZ_ORE: {soldi: 1.5, esperienza: 3}
+      ANCIENT_DEBRIS: {soldi: 35, esperienza: 50}
+  boscaiolo:
+    nome: "<#c8864a><bold>Boscaiolo"
+    icona: IRON_AXE
+    descrizione: "Taglia gli alberi"
+    azione: rompi
+    premi:
+      OAK_LOG: {soldi: 0.8, esperienza: 3}
+      SPRUCE_LOG: {soldi: 0.8, esperienza: 3}
+      BIRCH_LOG: {soldi: 0.8, esperienza: 3}
+      JUNGLE_LOG: {soldi: 0.8, esperienza: 3}
+      ACACIA_LOG: {soldi: 0.8, esperienza: 3}
+      DARK_OAK_LOG: {soldi: 0.8, esperienza: 3}
+      MANGROVE_LOG: {soldi: 0.8, esperienza: 3}
+      CHERRY_LOG: {soldi: 0.8, esperienza: 3}
+      PALE_OAK_LOG: {soldi: 0.8, esperienza: 3}
+      CRIMSON_STEM: {soldi: 0.8, esperienza: 3}
+      WARPED_STEM: {soldi: 0.8, esperienza: 3}
+  contadino:
+    nome: "<green><bold>Contadino"
+    icona: IRON_HOE
+    descrizione: "Raccogli le colture mature"
+    azione: raccogli
+    premi:
+      WHEAT: {soldi: 0.8, esperienza: 3}
+      CARROTS: {soldi: 0.8, esperienza: 3}
+      POTATOES: {soldi: 0.8, esperienza: 3}
+      BEETROOTS: {soldi: 0.9, esperienza: 3}
+      NETHER_WART: {soldi: 1, esperienza: 4}
+      COCOA: {soldi: 0.8, esperienza: 3}
+  cacciatore:
+    nome: "<red><bold>Cacciatore"
+    icona: IRON_SWORD
+    descrizione: "Uccidi i mostri (non da spawner)"
+    azione: uccidi
+    premi:
+      ZOMBIE: {soldi: 3, esperienza: 6}
+      SKELETON: {soldi: 3.5, esperienza: 7}
+      SPIDER: {soldi: 3, esperienza: 6}
+      CAVE_SPIDER: {soldi: 4, esperienza: 8}
+      CREEPER: {soldi: 5, esperienza: 10}
+      ENDERMAN: {soldi: 6, esperienza: 12}
+      WITCH: {soldi: 8, esperienza: 15}
+      HUSK: {soldi: 3, esperienza: 6}
+      STRAY: {soldi: 4, esperienza: 8}
+      BOGGED: {soldi: 4, esperienza: 8}
+      DROWNED: {soldi: 3, esperienza: 6}
+      PHANTOM: {soldi: 6, esperienza: 12}
+      BLAZE: {soldi: 7, esperienza: 14}
+      GHAST: {soldi: 10, esperienza: 20}
+      WITHER_SKELETON: {soldi: 9, esperienza: 18}
+      PIGLIN_BRUTE: {soldi: 12, esperienza: 22}
+      HOGLIN: {soldi: 6, esperienza: 12}
+      PILLAGER: {soldi: 6, esperienza: 12}
+      VINDICATOR: {soldi: 9, esperienza: 18}
+      EVOKER: {soldi: 20, esperienza: 35}
+      RAVAGER: {soldi: 25, esperienza: 45}
+      BREEZE: {soldi: 10, esperienza: 20}
+      GUARDIAN: {soldi: 6, esperienza: 12}
+      ELDER_GUARDIAN: {soldi: 60, esperienza: 100}
+      WARDEN: {soldi: 250, esperienza: 400}
+      WITHER: {soldi: 400, esperienza: 600}
+      ENDER_DRAGON: {soldi: 600, esperienza: 900}
+  pescatore:
+    nome: "<blue><bold>Pescatore"
+    icona: FISHING_ROD
+    descrizione: "Pesca pesci e tesori"
+    azione: pesca
+    premi:
+      COD: {soldi: 5, esperienza: 8}
+      SALMON: {soldi: 6, esperienza: 10}
+      TROPICAL_FISH: {soldi: 10, esperienza: 15}
+      PUFFERFISH: {soldi: 8, esperienza: 12}
+      ENCHANTED_BOOK: {soldi: 25, esperienza: 30}
+      NAUTILUS_SHELL: {soldi: 20, esperienza: 25}
+      NAME_TAG: {soldi: 15, esperienza: 20}
+      SADDLE: {soldi: 15, esperienza: 20}
+      BOW: {soldi: 8, esperienza: 10}
+
+messaggi:
+  iniziato: "<prefisso><green>Ora fai il lavoro <lavoro><green>!"
+  lasciato: "<prefisso><gray>Hai lasciato il lavoro <lavoro><gray>. L'esperienza resta salvata."
+  troppi-lavori: "<prefisso><red>Puoi avere al massimo <white><limite> <red>lavori."
+  livello-su: "<prefisso><lavoro> <green>è salito al livello <white><livello><green>!"
+  guadagno: "<gold>+<soldi> <gray>dal lavoro"

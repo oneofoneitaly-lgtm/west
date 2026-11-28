@@ -1,0 +1,53 @@
+# WestEventi - dopo le modifiche: /westeventi reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+taglie:
+  minima: 500
+
+eventi:
+  automatici: true
+  ogni-minuti: 30
+  minimo-giocatori: 2
+  # premio: comandi eseguiti dalla console ({player} = vincitore)
+  quiz:
+    secondi: 45
+    parole: [creeper, diamante, piccone, villaggio, fortezza, smeraldo, enderman, fornace, cactus, tramonto, saloon, cavallo]
+    premio: ["eco give {player} 750"]
+  cassa:
+    # distanza massima dallo spawn
+    raggio: 500
+    secondi: 600
+    premio: ["eco give {player} 2000", "chiave dai {player} raro 1", "give {player} golden_apple 4"]
+  koth:
+    secondi-per-vincere: 60
+    durata-secondi: 600
+    premio: ["eco give {player} 3000", "chiave dai {player} raro 1"]
+
+messaggi:
+  taglia-uso: "<prefisso><gray>Usa: <white>/taglia NOME CIFRA"
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  taglia-te-stesso: "<prefisso><red>Non puoi mettere una taglia su di te."
+  taglia-minima: "<prefisso><red>La taglia minima è <gold><minima><red>."
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio."
+  taglia-messa: "<prefisso><white><giocatore> <gray>ha messo <gold><cifra> <gray>sulla testa di <red><bersaglio><gray>! <dark_gray>(totale <totale>)"
+  taglia-incassata: "<prefisso><white><giocatore> <gray>ha incassato la taglia di <gold><cifra> <gray>su <red><bersaglio><gray>!"
+  quiz-inizio: "<newline><prefisso><yellow><bold>QUIZ!</bold> <white><domanda><newline><prefisso><gray>Rispondi in chat per primo!<newline>"
+  quiz-scaduto: "<prefisso><gray>Nessuno ha risposto al quiz."
+  quiz-vinto: "<prefisso><green><giocatore> ha vinto il quiz! <gray>Risposta: <white><risposta>"
+  cassa-caduta: "<newline><prefisso><gold><bold>CASSA DAL CIELO!</bold> <white>x <x> y <y> z <z><newline><prefisso><gray>Il primo che la apre si prende tutto.<newline>"
+  cassa-scaduta: "<prefisso><gray>La cassa dal cielo è sparita."
+  cassa-presa: "<prefisso><green><giocatore> ha aperto la cassa dal cielo!"
+  koth-inizio: "<newline><prefisso><gold><bold>RE DELLA COLLINA!</bold> <white>x <x> z <z><newline><prefisso><gray>Resta da solo nella zona per vincere.<newline>"
+  koth-scaduto: "<prefisso><gray>Nessun re della collina questa volta."
+  koth-vinto: "<prefisso><green><giocatore> è il re della collina!"
+  koth-barra: "<gold>Re della collina: <white><giocatore>"
+  koth-libera: "<gold>Re della collina: <gray>zona libera"
+  koth-contesa: "<red>Re della collina: zona contesa!"
+  evento-avviato: "<prefisso><green>Evento avviato."
+  evento-non-avviato: "<prefisso><red>Evento non avviato: ce n'è già uno, oppure manca la zona KOTH."
+  evento-fermato: "<prefisso><gray>Evento fermato."
+  koth-impostato: "<prefisso><green>Zona KOTH impostata qui."
+  evento-uso: "<prefisso><gray>Usa: <white>/evento avvia quiz|cassa|koth<gray>, <white>/evento ferma<gray>, <white>/evento kothqui [raggio]"

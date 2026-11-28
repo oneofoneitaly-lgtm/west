@@ -1,0 +1,22 @@
+name: WestClan
+version: '${version}'
+main: it.westsmp.clan.WestClan
+api-version: '1.21'
+description: Clan di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, LPC]
+commands:
+  clan:
+    description: Gestione dei clan
+    permission: westclan.usa
+  cc:
+    description: Chat del clan
+    permission: westclan.usa
+  westclan:
+    description: Ricarica il plugin
+    permission: westclan.admin
+permissions:
+  westclan.usa:
+    default: true
+  westclan.admin:
+    default: op

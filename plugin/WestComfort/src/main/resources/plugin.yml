@@ -1,0 +1,42 @@
+name: WestComfort
+version: '${version}'
+main: it.westsmp.comfort.WestComfort
+api-version: '1.21'
+description: Zaino e comodità di WestSMP
+authors: [Adryh01]
+softdepend: [Essentials, WestClaim]
+commands:
+  zaino:
+    description: Apre lo zaino
+    aliases: [zainetto, backpack]
+    permission: westcomfort.usa
+  comodita:
+    description: Attiva o spegne le comodità
+    aliases: [comfort]
+    permission: westcomfort.usa
+  westcomfort:
+    description: Ricarica il plugin
+    permission: westcomfort.admin
+permissions:
+  westcomfort.usa:
+    default: true
+  westcomfort.alberi:
+    default: true
+  westcomfort.vene:
+    default: true
+  westcomfort.ripianta:
+    default: true
+  westcomfort.admin:
+    default: op
+  westzaino.altri:
+    default: op
+  westzaino.righe.2:
+    default: false
+  westzaino.righe.3:
+    default: false
+  westzaino.righe.4:
+    default: false
+  westzaino.righe.5:
+    default: false
+  westzaino.righe.6:
+    default: false

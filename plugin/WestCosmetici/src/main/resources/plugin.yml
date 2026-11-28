@@ -1,0 +1,26 @@
+name: WestCosmetici
+version: '${version}'
+main: it.westsmp.cosmetici.WestCosmetici
+api-version: '1.21'
+description: Cosmetici di WestSMP
+authors: [Adryh01]
+softdepend: [LPC, LuckPerms, WestBenvenuto]
+commands:
+  cosmetici:
+    description: Apre i cosmetici
+    aliases: [cosmetico]
+    permission: westcosmetici.usa
+  westcosmetici:
+    description: Ricarica il plugin
+    permission: westcosmetici.admin
+permissions:
+  westcosmetici.usa:
+    default: true
+  westcosmetici.admin:
+    default: op
+  westcosmetici.vip:
+    default: op
+  westcosmetici.westside:
+    default: op
+  westcosmetici.infernal:
+    default: op

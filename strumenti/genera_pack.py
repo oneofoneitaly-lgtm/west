@@ -14,25 +14,87 @@ LETTERE = {
  'W':"#...#/#...#/#.#.#/##.##/#...#",'Y':"#.#/#.#/.#./.#./.#.",'.':"./././.#".replace('./././.#','././././#'),
 }
 
-# nome gruppo, scritta, icona, colore alto, colore basso, codice carattere
+# ---------------- taghette ----------------
+# gruppo, scritta, colore, codice carattere
 RANGHI = [
- ('default','MEMBRO',"..#../.###./..#../.###./.#.#.",(158,158,170),(96,96,110),0xE001),
- ('vip','VIP',"..#../.###./#####/.###./.#.#.",(255,200,50),(200,125,5),0xE002),
- ('westside','WESTSIDE',"...../.###./.###./#####/.....",(222,128,52),(132,60,22),0xE003),
- ('infernal','INFERNAL',"..#../.##../.###./#####/.###.",(215,45,15),(62,0,12),0xE004),
- ('media','MEDIA',"...../###.#/#####/###.#/.....",(238,82,182),(150,26,118),0xE005),
- ('youtuber','YOUTUBER',"#..../###../#####/###../#....",(255,52,52),(165,6,18),0xE006),
- ('partner','PARTNER',"..#../.###./#####/.###./..#..",(165,100,255),(88,36,180),0xE007),
- ('helper','HELPER',".###./...#./..#../...../..#..",(105,212,82),(46,138,46),0xE008),
- ('srhelper','SR.HELPER',"..#../..#../#####/..#../..#..",(52,168,66),(14,88,40),0xE009),
- ('mod','MOD',"#####/#####/#####/.###./..#..",(62,192,224),(20,112,155),0xE00A),
- ('srmod','SR.MOD',"....#/...#./#.#../.#.../#.#..",(70,118,236),(28,52,158),0xE00B),
- ('admin','ADMIN',"####./####./.##../.##../.##..",(240,70,58),(158,20,28),0xE00C),
- ('sradmin','SR.ADMIN',"...##/..##./.####/..##./.##..",(172,22,40),(86,2,22),0xE00D),
- ('manager','MANAGER',"#.#.#/.###./##.##/.###./#.#.#",(36,192,160),(6,102,96),0xE00E),
- ('owner','OWNER',"...../#.#.#/#####/#####/.....",(255,118,16),(160,28,8),0xE00F),
- ('founder','FOUNDER',"#.#.#/#.#.#/#####/##.##/#####",(255,184,24),(128,40,196),0xE010),
+ ('default','MEMBRO',(150,150,160),0xE001),
+ ('vip','VIP',(246,194,36),0xE002),
+ ('westside','WESTSIDE',(186,116,62),0xE003),
+ ('infernal','INFERNAL',(232,88,26),0xE004),
+ ('media','MEDIA',(226,80,178),0xE005),
+ ('youtuber','YOUTUBER',(214,34,56),0xE006),
+ ('partner','PARTNER',(124,88,226),0xE007),
+ ('helper','HELPER',(62,188,70),0xE008),
+ ('srhelper','SRHELPER',(30,150,106),0xE009),
+ ('mod','MOD',(60,150,238),0xE00A),
+ ('srmod','SRMOD',(40,90,208),0xE00B),
+ ('admin','ADMIN',(230,50,52),0xE00C),
+ ('sradmin','SRADMIN',(170,22,34),0xE00D),
+ ('manager','MANAGER',(38,196,208),0xE00E),
+ ('owner','OWNER',(246,150,20),0xE00F),
+ ('founder','FOUNDER',(166,38,220),0xE010),
 ]
+
+# lettere 5x7 delle taghette
+GRANDI = {
+ 'A':".###./#...#/#...#/#####/#...#/#...#/#...#",
+ 'B':"####./#...#/#...#/####./#...#/#...#/####.",
+ 'D':"####./#...#/#...#/#...#/#...#/#...#/####.",
+ 'E':"#####/#..../#..../####./#..../#..../#####",
+ 'F':"#####/#..../#..../####./#..../#..../#....",
+ 'G':".####/#..../#..../#.###/#...#/#...#/.###.",
+ 'H':"#...#/#...#/#...#/#####/#...#/#...#/#...#",
+ 'I':"###/.#./.#./.#./.#./.#./###",
+ 'L':"#..../#..../#..../#..../#..../#..../#####",
+ 'M':"#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#",
+ 'N':"#...#/##..#/##..#/#.#.#/#..##/#..##/#...#",
+ 'O':".###./#...#/#...#/#...#/#...#/#...#/.###.",
+ 'P':"####./#...#/#...#/####./#..../#..../#....",
+ 'R':"####./#...#/#...#/####./#.#../#..#./#...#",
+ 'S':".####/#..../#..../.###./....#/....#/####.",
+ 'T':"#####/..#../..#../..#../..#../..#../..#..",
+ 'U':"#...#/#...#/#...#/#...#/#...#/#...#/.###.",
+ 'V':"#...#/#...#/#...#/#...#/#...#/.#.#./..#..",
+ 'W':"#...#/#...#/#...#/#.#.#/#.#.#/##.##/#...#",
+ 'Y':"#...#/#...#/.#.#./..#../..#../..#../..#..",
+}
+
+BIANCO, NERO_TAG = (255, 255, 255), (22, 15, 19)
+
+# gruppo: (tavolozza, disegno 8x8)
+EMBLEMI = {
+ 'default': ({'a': BIANCO}, "..aaaa../..aaaa../..aaaa../...aa.../.aaaaaa./aaaaaaaa/aaaaaaaa/........"),
+ 'vip': ({'a': BIANCO, 'b': (255,240,140), 'c': (255,196,30)},
+         "...b..../...bb.../..bab.c./bbaaabbc/.bbabbc./..bbc.../...bc.c./...c...."),
+ 'westside': ({'a': (200,134,72), 'b': (120,70,34), 'c': (255,210,70)},
+         "......../..aaaa../..aaaa../..aaaa../..cccc../aaaaaaaa/.bbbbbb./........"),
+ 'infernal': ({'a': (255,120,20), 'b': (255,214,50), 'c': (255,246,180)},
+         "...a..../...aa.../..aaa.a./.aaaaaa./.aabbaa./aabbbbaa/.abccba./..bbbb.."),
+ 'media': ({'a': (235,238,248), 'b': (70,76,96), 'c': (90,200,255)},
+         "......../.bb...../aaaaaaaa/aaabbaaa/aabccbaa/aabccbaa/aaabbaaa/........"),
+ 'youtuber': ({'a': BIANCO, 'b': (205,207,221)},
+         ".aa...../.aaaa.../.aaaaaa./.aaaaaaa/.aaaaaab/.aaaab../.bb...../........"),
+ 'partner': ({'a': (255,240,120), 'b': (255,205,30)},
+         "....aaa./...aaa../..aaa.../.aaaaaa./...bbb../..bbb.../.bbb..../.b......"),
+ 'helper': ({'a': (240,56,66), 'b': (170,24,44), 'c': (255,190,196)},
+         "......../.aa..aa./acaaaaaa/acaaaaaa/aaaaaaab/.aaaaab./..aaab../...ab..."),
+ 'srhelper': ({'a': BIANCO, 'b': (236,52,62)},
+         "..aaaa../..abba../aaabbaaa/abbbbbba/abbbbbba/aaabbaaa/..abba../..aaaa.."),
+ 'mod': ({'a': (170,178,196), 'b': (110,118,140), 'c': (160,104,56)},
+         "..aaaaa./.aaaaaab/.aabbbbb/...cc.../...cc.../...cc.../...cc.../...cc..."),
+ 'srmod': ({'a': BIANCO, 'b': (196,150,70), 'c': (126,82,36)},
+         "aaaaaaaa/abbbbbba/abbaabca/abaaaaca/abbaacca/.abbcca./..acca../...aa..."),
+ 'admin': ({'a': (150,235,250), 'b': BIANCO, 'c': (150,100,50)},
+         "......bb/.....bba/....bba./c..bba../ccbba.../.cca..../.ccc..../c..cc..."),
+ 'sradmin': ({'a': (255,220,40), 'b': (232,160,10), 'c': (255,246,150)},
+         "...cc.../...aa.../..aaaa../aacaaaaa/.aaaaab./..aaab../.aab.bb./.bb...b."),
+ 'manager': ({'a': (235,238,248), 'b': (160,168,190)},
+         "...aa.../.a.aa.a./..aaaa../aaa..aaa/aaa..bbb/..bbbb../.b.bb.b./...bb..."),
+ 'owner': ({'a': (255,222,50), 'b': (222,150,10), 'c': (236,52,62)},
+         "......../a..aa..a/aa.aa.aa/aaaaaaaa/aacaacaa/aaaaaaaa/bbbbbbbb/........"),
+ 'founder': ({'a': (180,246,255), 'b': (80,214,245), 'c': (36,140,205)},
+         ".aaaabb./aabbbbbc/aabbbbbc/abbbbbcc/.bbbbcc./..bbcc../...cc.../........"),
+}
 
 def mix(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
@@ -58,26 +120,96 @@ def scrivi(img, parola, x, y, colore, scala=1):
         x += (len(m[0]) + 1) * scala
     return x
 
-def taghetta(scritta, icona, alto, basso, orizzontale=False):
-    w = 2 + 5 + 2 + larghezza(scritta) + 3
-    img = Image.new('RGBA', (w, 9), (0, 0, 0, 0))
-    for x in range(w):
-        for y in range(9):
-            if (x in (0, w-1)) and (y in (0, 8)):
-                continue
-            if orizzontale:
-                base = mix(alto, basso, x / (w-1))
-            else:
-                base = mix(alto, basso, y / 8)
-            if y == 0: base = mix(base, (255, 255, 255), .45)
-            elif y == 8: base = mix(base, (0, 0, 0), .45)
-            elif x in (0, w-1): base = mix(base, (0, 0, 0), .25)
-            img.putpixel((x, y), base + (255,))
-    ombra = mix(basso, (0, 0, 0), .6)
-    disegna(img, matrice(icona), 3, 3, ombra)
-    disegna(img, matrice(icona), 2, 2, (255, 240, 180))
-    scrivi(img, scritta, 10, 3, ombra)
-    scrivi(img, scritta, 9, 2, (255, 255, 255))
+def tinta(colore, fattore):
+    return tuple(max(0, min(255, round(v * fattore))) for v in colore) + (255,)
+
+def alone(img, punti, raggio, quadrato=True):
+    """Bordo scuro attorno a un insieme di pixel."""
+    for px, py in punti:
+        for dx in range(-raggio, raggio+1):
+            for dy in range(-raggio, raggio+1):
+                if not quadrato and abs(dx) + abs(dy) > raggio:
+                    continue
+                if 0 <= px+dx < img.width and 0 <= py+dy < img.height:
+                    img.putpixel((px+dx, py+dy), NERO_TAG + (255,))
+
+# rombo che unisce icona e targa: riga -> tratti (da, a, tono)
+ROMBO = {8: [(26,27,'l')], 9: [(25,25,'l'),(26,27,'w'),(28,28,'b')], 10: [(25,25,'l'),(26,27,'w'),(28,28,'b')],
+         11: [(23,24,'l'),(25,25,'w'),(26,27,'l'),(28,30,'b')],
+         12: [(22,22,'l'),(23,24,'w'),(25,27,'l'),(28,31,'b')], 13: [(22,22,'l'),(23,24,'w'),(25,27,'l'),(28,31,'b')],
+         14: [(23,30,'b')], 15: [(25,28,'b')], 16: [(25,28,'b')], 17: [(26,27,'b')]}
+
+TRATTI = [(6,1), (9,6), (17,2), (21,4)]   # trattini decorativi: (inizio, lunghezza)
+
+def taghetta(gruppo, scritta, colore):
+    """Riquadro con icona, rombo e targa col nome: 156x26 pixel (+1 riga vuota)."""
+    larg, alt = 156, 26
+    img = Image.new('RGBA', (larg, alt + 1), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    nero, bordo = NERO_TAG + (255,), tinta(colore, .68)
+
+    # riquadro dell'icona
+    d.rectangle([0, 0, 25, 25], fill=nero)
+    d.rectangle([1, 1, 24, 24], fill=bordo)
+    d.line([(1, 1), (24, 1)], fill=tinta(colore, 1.3))
+    for x in range(3, 23):
+        for y in range(3, 23):
+            riga = x == 3 or y == 3 or ((x + y) // 2) % 5 == 0
+            img.putpixel((x, y), tinta(colore, .57 if riga else .46))
+
+    # targa
+    sx, dx = 30, larg - 1
+    d.rectangle([sx, 0, dx, 25], fill=nero)
+    d.rectangle([sx+1, 1, dx-1, 24], fill=bordo)
+    for x, y in [(sx+1, 1), (sx+1, 24), (dx-1, 1), (dx-1, 24)]:
+        img.putpixel((x, y), nero)
+    a, b = sx + 3, dx - 3
+    d.rectangle([a, 3, b, 3], fill=tinta(colore, 1.3))
+    d.rectangle([a, 4, b, 7], fill=tinta(colore, 1.13))
+    d.rectangle([a, 8, b, 18], fill=tinta(colore, 1))
+    d.rectangle([a, 19, b, 22], fill=tinta(colore, .85))
+    for inizio, lungo in TRATTI:
+        for x0 in (a + inizio - 3, b - inizio + 4 - lungo):
+            d.rectangle([x0, 5, x0+lungo-1, 5], fill=tinta(colore, 1.34))
+            d.rectangle([x0, 20, x0+lungo-1, 20], fill=tinta(colore, .72))
+
+    # scritta grande con contorno
+    lettere = [matrice(GRANDI[l]) for l in scritta]
+    ampiezza = sum(len(m[0])*2 + 2 for m in lettere) - 2
+    x = sx + (larg - sx - ampiezza) // 2
+    punti = {}
+    for m in lettere:
+        for r, riga in enumerate(m):
+            for c, ch in enumerate(riga):
+                if ch == '#':
+                    for px in (0, 1):
+                        for py in (0, 1):
+                            y = 6 + r*2 + py
+                            punti[(x + c*2 + px, y)] = BIANCO if y < 13 else (235,238,248) if y < 17 else (205,207,221)
+        x += len(m[0])*2 + 2
+    alone(img, punti, 2)
+    for p, c in punti.items():
+        img.putpixel(p, c + (255,))
+
+    # icona
+    tavolozza, disegno = EMBLEMI[gruppo]
+    punti = {}
+    for r, riga in enumerate(matrice(disegno)):
+        for c, ch in enumerate(riga):
+            if ch != '.':
+                for px in (0, 1):
+                    for py in (0, 1):
+                        punti[(5 + c*2 + px, 5 + r*2 + py)] = tavolozza[ch]
+    alone(img, punti, 2)
+    for p, c in punti.items():
+        img.putpixel(p, c + (255,))
+
+    # rombo
+    toni = {'w': BIANCO + (255,), 'l': tinta(mix(colore, BIANCO, .45), 1), 'b': tinta(colore, 1)}
+    pixel = {(x, y): toni[t] for y, tratti in ROMBO.items() for da, a_, t in tratti for x in range(da, a_+1)}
+    alone(img, pixel, 1, quadrato=False)
+    for p, c in pixel.items():
+        img.putpixel(p, c)
     return img
 
 def contorno(img, colore):
@@ -253,7 +385,7 @@ def inventari():
     h = tela(133); griglia(h, 43, 19, 5, 1); inventario_giocatore(h, 50); out['hopper'] = h
     return out
 
-SLOT_MENU = [11, 13, 15, 20, 22, 24, 29, 31, 33, 39, 41]
+SLOT_MENU = [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 38, 39, 40, 41, 42]
 
 def sfondo_menu():
     """Parte alta del menu /menu (5 righe): 176x107, sopra la texture della cassa."""
@@ -275,11 +407,11 @@ def sfondo_menu():
         d.rectangle([x-1, y-1, x+18, y+18], outline=(196, 134, 36, 255))
         casella(img, x, y)
     verde, ombra = (74, 126, 62, 255), (46, 84, 42, 255)
-    for bx in (14, 150):
-        d.rectangle([bx+5, 48, bx+10, 98], fill=verde, outline=ombra)
-        d.rectangle([bx, 60, bx+3, 74], fill=verde, outline=ombra); d.rectangle([bx+3, 71, bx+5, 74], fill=verde)
-        d.rectangle([bx+12, 54, bx+15, 66], fill=verde, outline=ombra); d.rectangle([bx+10, 63, bx+12, 66], fill=verde)
-        d.rectangle([bx-3, 98, bx+18, 101], fill=(176, 126, 72, 255))
+    for bx in (8, 152):  # nelle due colonne laterali, libere da oggetti
+        d.rectangle([bx+5, 40, bx+10, 98], fill=verde, outline=ombra)
+        d.rectangle([bx, 54, bx+3, 70], fill=verde, outline=ombra); d.rectangle([bx+3, 67, bx+5, 70], fill=verde)
+        d.rectangle([bx+12, 46, bx+15, 60], fill=verde, outline=ombra); d.rectangle([bx+10, 57, bx+12, 60], fill=verde)
+        d.rectangle([bx, 98, bx+15, 101], fill=(176, 126, 72, 255))
     return img
 
 def salva(img, *parti):
@@ -300,8 +432,8 @@ def principale():
         salva(img, 'westsmp', 'textures', 'font', nome + '.png')
         providers.append({"type": "bitmap", "file": f"westsmp:font/{nome}.png",
                           "height": altezza, "ascent": ascesa, "chars": [chr(codice)]})
-    for gruppo, scritta, ico, alto, basso, codice in RANGHI:
-        carattere('rango_' + gruppo, taghetta(scritta, ico, alto, basso, gruppo == 'founder'), codice, 9, 8)
+    for gruppo, scritta, colore, codice in RANGHI:
+        carattere('rango_' + gruppo, taghetta(gruppo, scritta, colore), codice, 9, 8)
     carattere('logo', logo_grande(), 0xE100, 24, 8)
     carattere('logo_piccolo', logo_piccolo(), 0xE101, 9, 8)
     for nome, codice, tavolozza, disegno in ICONE:

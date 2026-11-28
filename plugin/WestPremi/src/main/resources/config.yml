@@ -1,0 +1,170 @@
+# WestPremi - dopo le modifiche: /westpremi reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# comandi eseguiti dalla console: {player} = nome del giocatore
+giornaliero:
+  giorni:
+    giorno1:
+      icona: GOLD_NUGGET
+      premio: "<gold>500$"
+      comandi: ["eco give {player} 500"]
+    giorno2:
+      icona: COOKED_BEEF
+      premio: "<white>16 bistecche"
+      comandi: ["give {player} cooked_beef 16", "eco give {player} 500"]
+    giorno3:
+      icona: TRIPWIRE_HOOK
+      premio: "<white>1 chiave comune"
+      comandi: ["chiave dai {player} comune 1"]
+    giorno4:
+      icona: GOLD_INGOT
+      premio: "<gold>1.500$"
+      comandi: ["eco give {player} 1500"]
+    giorno5:
+      icona: DIAMOND
+      premio: "<aqua>3 diamanti"
+      comandi: ["give {player} diamond 3"]
+    giorno6:
+      icona: EMERALD
+      premio: "<gold>2.500$"
+      comandi: ["eco give {player} 2500"]
+    giorno7:
+      icona: NETHER_STAR
+      premio: "<aqua>1 chiave rara"
+      comandi: ["chiave dai {player} raro 1"]
+
+# azioni: rompi, raccogli, uccidi, pesca, minuti. bersagli vuoto = qualsiasi
+missioni:
+  giornaliere:
+    quante: 3
+    elenco:
+      pietra:
+        nome: "<white>Minatore del giorno"
+        azione: rompi
+        bersagli: ["STONE", "DEEPSLATE"]
+        quantita: 200
+        premio: "<gold>800$"
+        comandi: ["eco give {player} 800"]
+      ferro:
+        nome: "<white>Vena di ferro"
+        azione: rompi
+        bersagli: ["IRON_ORE", "DEEPSLATE_IRON_ORE"]
+        quantita: 20
+        premio: "<gold>1.000$"
+        comandi: ["eco give {player} 1000"]
+      legna:
+        nome: "<white>Taglialegna"
+        azione: rompi
+        bersagli: ["OAK_LOG", "SPRUCE_LOG", "BIRCH_LOG", "JUNGLE_LOG", "ACACIA_LOG", "DARK_OAK_LOG", "MANGROVE_LOG", "CHERRY_LOG", "PALE_OAK_LOG"]
+        quantita: 96
+        premio: "<gold>800$"
+        comandi: ["eco give {player} 800"]
+      grano:
+        nome: "<white>Raccolto"
+        azione: raccogli
+        bersagli: ["WHEAT", "CARROTS", "POTATOES"]
+        quantita: 100
+        premio: "<gold>800$"
+        comandi: ["eco give {player} 800"]
+      zombie:
+        nome: "<white>Caccia agli zombie"
+        azione: uccidi
+        bersagli: ["ZOMBIE", "HUSK", "DROWNED"]
+        quantita: 30
+        premio: "<gold>900$"
+        comandi: ["eco give {player} 900"]
+      scheletri:
+        nome: "<white>Ossa rotte"
+        azione: uccidi
+        bersagli: ["SKELETON", "STRAY", "BOGGED"]
+        quantita: 25
+        premio: "<gold>900$"
+        comandi: ["eco give {player} 900"]
+      pesci:
+        nome: "<white>Giornata di pesca"
+        azione: pesca
+        bersagli: ["COD", "SALMON", "TROPICAL_FISH", "PUFFERFISH"]
+        quantita: 15
+        premio: "<gold>1.000$"
+        comandi: ["eco give {player} 1000"]
+      presenza:
+        nome: "<white>Resta con noi"
+        azione: minuti
+        bersagli: []
+        quantita: 45
+        premio: "<white>1 chiave comune"
+        comandi: ["chiave dai {player} comune 1"]
+  settimanali:
+    quante: 2
+    elenco:
+      diamanti:
+        nome: "<aqua>Cacciatore di diamanti"
+        azione: rompi
+        bersagli: ["DIAMOND_ORE", "DEEPSLATE_DIAMOND_ORE"]
+        quantita: 32
+        premio: "<aqua>chiave rara"
+        comandi: ["chiave dai {player} raro 1"]
+      mostri:
+        nome: "<red>Sterminatore"
+        azione: uccidi
+        bersagli: []
+        quantita: 300
+        premio: "<aqua>chiave rara"
+        comandi: ["chiave dai {player} raro 1"]
+      contadino:
+        nome: "<green>Fattore esperto"
+        azione: raccogli
+        bersagli: []
+        quantita: 1000
+        premio: "<gold>6.000$"
+        comandi: ["eco give {player} 6000"]
+      veterano:
+        nome: "<light_purple>Veterano"
+        azione: minuti
+        bersagli: []
+        quantita: 420
+        premio: "<light_purple>chiave epica"
+        comandi: ["chiave dai {player} epico 1"]
+
+# premi dati una sola volta al raggiungimento delle ore giocate
+tempo-giocato:
+  ore1:
+    ore: 1
+    comandi: ["eco give {player} 500", "chiave dai {player} comune 1"]
+  ore5:
+    ore: 5
+    comandi: ["eco give {player} 1500", "chiave dai {player} comune 2"]
+  ore10:
+    ore: 10
+    comandi: ["chiave dai {player} raro 1"]
+  ore25:
+    ore: 25
+    comandi: ["eco give {player} 7500", "chiave dai {player} raro 1"]
+  ore50:
+    ore: 50
+    comandi: ["lp user {player} parent add vip"]
+  ore100:
+    ore: 100
+    comandi: ["chiave dai {player} epico 1"]
+  ore250:
+    ore: 250
+    comandi: ["chiave dai {player} leggendario 1"]
+
+# zona AFK: si imposta in gioco con /afkzona imposta RAGGIO
+afk:
+  ogni-minuti: 10
+  comandi: ["eco give {player} 100"]
+
+messaggi:
+  gia-ritirato: "<prefisso><red>Hai già ritirato il premio di oggi."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, riprova."
+  giornaliero: "<prefisso><green>Premio ritirato! <gray>Giorni di fila: <gold><serie>"
+  traguardo: "<prefisso><white><giocatore> <gray>ha giocato <gold><ore> ore <gray>e riceve un premio!"
+  missione-completata: "<prefisso><green>Missione completata: <missione>"
+  uso-zona: "<prefisso><gray>Usa: <white>/afkzona imposta RAGGIO <gray>(1-100) o <white>/afkzona rimuovi"
+  zona-impostata: "<prefisso><green>Zona AFK creata con raggio <raggio>."
+  zona-rimossa: "<prefisso><gray>Zona AFK rimossa."
+  premio-afk: "<prefisso><green>Premio AFK ricevuto!"
+  conto-afk: "<aqua>Zona AFK <dark_gray>• <white>prossimo premio tra <tempo>"

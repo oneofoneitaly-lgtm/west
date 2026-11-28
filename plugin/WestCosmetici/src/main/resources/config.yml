@@ -1,0 +1,148 @@
+# WestCosmetici - dopo le modifiche: /westcosmetici reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+scie:
+  cuori:
+    nome: "<red>Cuori"
+    icona: POPPY
+    permesso: westcosmetici.vip
+    rango: VIP
+    particella: "HEART"
+  note:
+    nome: "<light_purple>Note musicali"
+    icona: NOTE_BLOCK
+    permesso: westcosmetici.vip
+    rango: VIP
+    particella: "NOTE"
+  felice:
+    nome: "<green>Scintille verdi"
+    icona: EMERALD
+    permesso: westcosmetici.vip
+    rango: VIP
+    particella: "HAPPY_VILLAGER"
+  ciliegio:
+    nome: "<#ffb7d5>Petali di ciliegio"
+    icona: CHERRY_SAPLING
+    permesso: westcosmetici.westside
+    rango: WestSide
+    particella: "CHERRY_LEAVES"
+  neve:
+    nome: "<white>Neve"
+    icona: SNOWBALL
+    permesso: westcosmetici.westside
+    rango: WestSide
+    particella: "SNOWFLAKE"
+  magia:
+    nome: "<light_purple>Magia"
+    icona: ENCHANTING_TABLE
+    permesso: westcosmetici.westside
+    rango: WestSide
+    particella: "ENCHANT"
+  fiamme:
+    nome: "<gold>Fiamme"
+    icona: BLAZE_POWDER
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    particella: "FLAME"
+  anime:
+    nome: "<aqua>Fuoco delle anime"
+    icona: SOUL_LANTERN
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    particella: "SOUL_FIRE_FLAME"
+  stelle:
+    nome: "<white>Polvere di stelle"
+    icona: END_ROD
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    particella: "END_ROD"
+
+# colori ammessi: dark_blue, dark_green, dark_aqua, dark_red, dark_purple, gold, gray, blue, green, aqua, red, light_purple, yellow
+colori:
+  giallo:
+    nome: "<yellow>Giallo"
+    icona: YELLOW_DYE
+    permesso: westcosmetici.vip
+    rango: VIP
+    colore: "yellow"
+  verde:
+    nome: "<green>Verde"
+    icona: LIME_DYE
+    permesso: westcosmetici.vip
+    rango: VIP
+    colore: "green"
+  azzurro:
+    nome: "<aqua>Azzurro"
+    icona: LIGHT_BLUE_DYE
+    permesso: westcosmetici.vip
+    rango: VIP
+    colore: "aqua"
+  oro:
+    nome: "<gold>Oro"
+    icona: ORANGE_DYE
+    permesso: westcosmetici.westside
+    rango: WestSide
+    colore: "gold"
+  rosa:
+    nome: "<light_purple>Rosa"
+    icona: PINK_DYE
+    permesso: westcosmetici.westside
+    rango: WestSide
+    colore: "light_purple"
+  blu:
+    nome: "<blue>Blu"
+    icona: BLUE_DYE
+    permesso: westcosmetici.westside
+    rango: WestSide
+    colore: "blue"
+  rosso:
+    nome: "<red>Rosso"
+    icona: RED_DYE
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    colore: "red"
+  viola:
+    nome: "<dark_purple>Viola"
+    icona: PURPLE_DYE
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    colore: "dark_purple"
+  cremisi:
+    nome: "<dark_red>Cremisi"
+    icona: REDSTONE
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    colore: "dark_red"
+
+entrate:
+  saloon:
+    nome: "<yellow>Saloon"
+    icona: OAK_DOOR
+    permesso: westcosmetici.vip
+    rango: VIP
+    testo: "<dark_gray>» <yellow><giocatore> <gray>entra nel saloon!"
+  sceriffo:
+    nome: "<gold>Sceriffo"
+    icona: GOLD_NUGGET
+    permesso: westcosmetici.westside
+    rango: WestSide
+    testo: "<dark_gray>» <gold><giocatore> <yellow>è arrivato in città. Mani in alto!"
+  leggenda:
+    nome: "<#ff9a3c>Leggenda del West"
+    icona: SADDLE
+    permesso: westcosmetici.westside
+    rango: WestSide
+    testo: "<dark_gray>» <#ff9a3c><bold><giocatore></bold> <white>cavalca verso WestSMP!"
+  inferno:
+    nome: "<red>Dagli inferi"
+    icona: MAGMA_BLOCK
+    permesso: westcosmetici.infernal
+    rango: Infernal
+    testo: "<dark_gray>» <red><bold><giocatore></bold> <gold>è risalito dagli inferi!"
+
+messaggi:
+  non-sbloccato: "<prefisso><red>Questo cosmetico richiede un rango superiore."
+  attivato: "<prefisso><green>Cosmetico attivato!"
+  tolto: "<prefisso><gray>Cosmetico tolto."

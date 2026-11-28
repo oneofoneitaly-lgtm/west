@@ -1,0 +1,105 @@
+name: WestStaff
+version: '${version}'
+main: it.westsmp.staff.WestStaff
+api-version: '1.21'
+description: Strumenti dello staff di WestSMP
+authors: [Adryh01]
+softdepend: [Essentials, LuckPerms, LPC]
+commands:
+  staff:
+    description: Entra o esce dalla staff mode
+    aliases: [staffmode]
+    permission: weststaff.usa
+  sc:
+    description: Chat dello staff
+    aliases: [staffchat]
+    permission: weststaff.chat
+  blocca:
+    description: Blocca o sblocca un giocatore
+    aliases: [freeze]
+    permission: weststaff.blocca
+  controlla:
+    description: Guarda inventario o ender chest
+    aliases: [ispeziona]
+    permission: weststaff.controlla
+  segnala:
+    description: Segnala un giocatore
+    aliases: [report]
+    permission: weststaff.segnala
+  segnalazioni:
+    description: Segnalazioni aperte
+    aliases: [reports]
+    permission: weststaff.segnalazioni
+  punisci:
+    description: Menu delle punizioni
+    permission: weststaff.punisci
+  avvisa:
+    description: Dà un avviso
+    permission: weststaff.punisci.avviso
+  storico:
+    description: Storico delle punizioni
+    permission: weststaff.storico
+  smuta:
+    description: Toglie un muto
+    permission: weststaff.punisci.muto
+  perdona:
+    description: Toglie un ban
+    permission: weststaff.punisci.ban
+  weststaff:
+    description: Ricarica il plugin
+    permission: weststaff.admin
+permissions:
+  weststaff.segnala:
+    default: true
+  weststaff.immune:
+    default: false
+  weststaff.usa:
+    default: op
+  weststaff.chat:
+    default: op
+  weststaff.blocca:
+    default: op
+  weststaff.controlla:
+    default: op
+  weststaff.controlla.modifica:
+    default: op
+  weststaff.segnalazioni:
+    default: op
+  weststaff.teletrasporto:
+    default: op
+  weststaff.vedi:
+    default: op
+  weststaff.punisci:
+    default: op
+  weststaff.punisci.avviso:
+    default: op
+  weststaff.punisci.espulsione:
+    default: op
+  weststaff.punisci.muto:
+    default: op
+  weststaff.punisci.ban:
+    default: op
+  weststaff.punisci.banperm:
+    default: op
+  weststaff.storico:
+    default: op
+  weststaff.admin:
+    default: op
+  weststaff.livello.1:
+    default: false
+  weststaff.livello.2:
+    default: false
+  weststaff.livello.3:
+    default: false
+  weststaff.livello.4:
+    default: false
+  weststaff.livello.5:
+    default: false
+  weststaff.livello.6:
+    default: false
+  weststaff.livello.7:
+    default: false
+  weststaff.livello.8:
+    default: false
+  weststaff.livello.9:
+    default: false

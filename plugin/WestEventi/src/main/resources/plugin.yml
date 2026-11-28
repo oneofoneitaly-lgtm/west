@@ -1,0 +1,25 @@
+name: WestEventi
+version: '${version}'
+main: it.westsmp.eventi.WestEventi
+api-version: '1.21'
+description: Taglie ed eventi di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestCasse, WestClan]
+commands:
+  taglia:
+    description: Mette una taglia
+    permission: westeventi.usa
+  taglie:
+    description: Elenco delle taglie
+    permission: westeventi.usa
+  evento:
+    description: Gestisce gli eventi
+    permission: westeventi.admin
+  westeventi:
+    description: Ricarica il plugin
+    permission: westeventi.admin
+permissions:
+  westeventi.usa:
+    default: true
+  westeventi.admin:
+    default: op

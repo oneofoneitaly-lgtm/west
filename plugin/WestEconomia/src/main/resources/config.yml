@@ -1,0 +1,154 @@
+# WestEconomia - prezzi in $. compra: 0 = non si può comprare, vendi: 0 = non si può vendere
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+aste:
+  # percentuale trattenuta sulle vendite
+  tassa-percentuale: 5
+  durata-ore: 48
+  annunci-per-giocatore: 5
+  prezzo-massimo: 1000000000
+
+scambi:
+  # distanza massima in blocchi tra i due giocatori (0 = nessun limite)
+  distanza-massima: 20
+
+shop:
+  blocchi:
+    nome: "<#c8a165><bold>Blocchi"
+    icona: BRICKS
+    oggetti:
+      STONE: {compra: 4, vendi: 0.5}
+      COBBLESTONE: {compra: 2, vendi: 0.25}
+      DEEPSLATE: {compra: 4, vendi: 0.5}
+      DIRT: {compra: 2, vendi: 0.1}
+      SAND: {compra: 4, vendi: 0.5}
+      GRAVEL: {compra: 4, vendi: 0.5}
+      GLASS: {compra: 6, vendi: 0.5}
+      OAK_LOG: {compra: 12, vendi: 2}
+      SPRUCE_LOG: {compra: 12, vendi: 2}
+      BIRCH_LOG: {compra: 12, vendi: 2}
+      JUNGLE_LOG: {compra: 12, vendi: 2}
+      ACACIA_LOG: {compra: 12, vendi: 2}
+      DARK_OAK_LOG: {compra: 12, vendi: 2}
+      MANGROVE_LOG: {compra: 14, vendi: 2}
+      CHERRY_LOG: {compra: 16, vendi: 2}
+      PALE_OAK_LOG: {compra: 16, vendi: 2}
+      OBSIDIAN: {compra: 60, vendi: 8}
+      GLOWSTONE: {compra: 40, vendi: 5}
+      QUARTZ_BLOCK: {compra: 80, vendi: 0}
+      TERRACOTTA: {compra: 10, vendi: 0}
+      BOOKSHELF: {compra: 90, vendi: 0}
+  minerali:
+    nome: "<aqua><bold>Minerali"
+    icona: DIAMOND
+    oggetti:
+      COAL: {compra: 10, vendi: 2}
+      COPPER_INGOT: {compra: 12, vendi: 1.5}
+      IRON_INGOT: {compra: 40, vendi: 6}
+      GOLD_INGOT: {compra: 60, vendi: 8}
+      REDSTONE: {compra: 8, vendi: 1}
+      LAPIS_LAZULI: {compra: 10, vendi: 1}
+      QUARTZ: {compra: 12, vendi: 2}
+      AMETHYST_SHARD: {compra: 20, vendi: 2}
+      EMERALD: {compra: 150, vendi: 8}
+      DIAMOND: {compra: 300, vendi: 60}
+      NETHERITE_INGOT: {compra: 0, vendi: 900}
+  fattoria:
+    nome: "<green><bold>Fattoria"
+    icona: WHEAT
+    oggetti:
+      WHEAT: {compra: 8, vendi: 2}
+      WHEAT_SEEDS: {compra: 2, vendi: 0.1}
+      CARROT: {compra: 6, vendi: 1}
+      POTATO: {compra: 6, vendi: 1}
+      BEETROOT: {compra: 6, vendi: 1}
+      SUGAR_CANE: {compra: 6, vendi: 0.8}
+      PUMPKIN: {compra: 10, vendi: 1.5}
+      MELON_SLICE: {compra: 3, vendi: 0.3}
+      CACTUS: {compra: 6, vendi: 0.4}
+      BAMBOO: {compra: 3, vendi: 0.1}
+      NETHER_WART: {compra: 12, vendi: 1.5}
+      COCOA_BEANS: {compra: 6, vendi: 0.8}
+      APPLE: {compra: 10, vendi: 1.5}
+      OAK_SAPLING: {compra: 8, vendi: 0}
+      BONE_MEAL: {compra: 4, vendi: 0}
+  cibo:
+    nome: "<#ff9a3c><bold>Cibo"
+    icona: COOKED_BEEF
+    oggetti:
+      BREAD: {compra: 20, vendi: 0}
+      COOKED_BEEF: {compra: 25, vendi: 4}
+      COOKED_PORKCHOP: {compra: 25, vendi: 4}
+      COOKED_CHICKEN: {compra: 18, vendi: 3}
+      COOKED_MUTTON: {compra: 20, vendi: 3}
+      COOKED_COD: {compra: 16, vendi: 3}
+      COOKED_SALMON: {compra: 18, vendi: 3}
+      GOLDEN_CARROT: {compra: 60, vendi: 0}
+      CAKE: {compra: 120, vendi: 0}
+  mostri:
+    nome: "<red><bold>Bottino dei mostri"
+    icona: BONE
+    oggetti:
+      ROTTEN_FLESH: {compra: 4, vendi: 0.4}
+      BONE: {compra: 8, vendi: 1}
+      STRING: {compra: 8, vendi: 1}
+      GUNPOWDER: {compra: 16, vendi: 3}
+      SPIDER_EYE: {compra: 8, vendi: 1}
+      ENDER_PEARL: {compra: 60, vendi: 5}
+      BLAZE_ROD: {compra: 60, vendi: 6}
+      SLIME_BALL: {compra: 20, vendi: 3}
+      LEATHER: {compra: 14, vendi: 2}
+      FEATHER: {compra: 8, vendi: 0.5}
+      GHAST_TEAR: {compra: 150, vendi: 20}
+      PHANTOM_MEMBRANE: {compra: 80, vendi: 10}
+  utili:
+    nome: "<light_purple><bold>Utilità"
+    icona: FIREWORK_ROCKET
+    oggetti:
+      TORCH: {compra: 2, vendi: 0}
+      ARROW: {compra: 3, vendi: 0}
+      FIREWORK_ROCKET: {compra: 20, vendi: 0}
+      EXPERIENCE_BOTTLE: {compra: 80, vendi: 0}
+      LEAD: {compra: 40, vendi: 0}
+      NAME_TAG: {compra: 400, vendi: 0}
+      SADDLE: {compra: 500, vendi: 0}
+      ENDER_CHEST: {compra: 900, vendi: 0}
+      SHULKER_SHELL: {compra: 2500, vendi: 150}
+
+messaggi:
+  senza-economia: "<prefisso><red>L'economia non è disponibile (servono Vault ed EssentialsX)."
+  inventario-pieno: "<prefisso><red>Non hai spazio nell'inventario."
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  comprato: "<prefisso><green>Hai comprato <white><quantita>x <oggetto> <green>per <gold><prezzo><green>."
+  venduto: "<prefisso><green>Hai venduto <white><quantita> <green>oggetti per <gold><prezzo><green>."
+  niente-da-vendere: "<prefisso><red>Non hai niente di vendibile."
+  non-vendibile: "<prefisso><red>Questo oggetto non si può vendere."
+  restituiti: "<prefisso><gray>Gli oggetti non vendibili ti sono stati restituiti."
+  asta-uso: "<prefisso><gray>Usa: <white>/ah<gray>, <white>/ah vendi PREZZO<gray>, <white>/ah ritira"
+  prezzo-non-valido: "<prefisso><red>Prezzo non valido. Esempi: <white>150, 2k, 1,5m"
+  mano-vuota: "<prefisso><red>Prendi in mano l'oggetto da vendere."
+  asta-limite: "<prefisso><red>Puoi avere al massimo <white><limite> <red>annunci."
+  asta-nuova: "<prefisso><white><giocatore> <gray>vende <white><quantita>x <oggetto> <gray>per <gold><prezzo> <gray>in <yellow>/ah"
+  asta-scaduta: "<prefisso><yellow>Un tuo annuncio è scaduto: <white>/ah ritira"
+  asta-non-disponibile: "<prefisso><red>Questo annuncio non è più disponibile."
+  asta-comprata: "<prefisso><green>Acquisto fatto da <white><giocatore> <green>per <gold><prezzo><green>!"
+  asta-venduta: "<prefisso><green><giocatore> ha comprato un tuo oggetto: <gold>+<prezzo>"
+  incassi-offline: "<prefisso><green>Mentre non c'eri hai incassato <gold><prezzo> <green>dalle aste!"
+  promemoria-ritiro: "<prefisso><yellow>Hai oggetti da ritirare: <white>/ah ritira"
+  niente-da-ritirare: "<prefisso><gray>Non hai niente da ritirare."
+  ritirati: "<prefisso><green>Ritirati <white><quantita> <green>oggetti. <gray>Ne restano <restano>."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, operazione annullata. Avvisa lo staff."
+  scambio-uso: "<prefisso><gray>Usa: <white>/scambia NOME"
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  scambio-te-stesso: "<prefisso><red>Non puoi scambiare con te stesso."
+  scambio-occupato: "<prefisso><red>Uno dei due sta già facendo uno scambio."
+  scambio-lontano: "<prefisso><red>Dovete essere vicini per scambiare."
+  scambio-inviato: "<prefisso><gray>Richiesta inviata a <white><giocatore><gray>."
+  scambio-ricevuto: "<prefisso><white><giocatore> <gray>vuole scambiare. Accetta con <yellow>/scambia <giocatore>"
+  scambio-pieno: "<prefisso><red>Il tuo lato è pieno."
+  scambio-conto: "<yellow>Scambio tra <white><secondi><yellow>..."
+  scambio-senza-posto: "<prefisso><red><giocatore> non ha abbastanza spazio."
+  scambio-fatto: "<prefisso><green>Scambio completato!"
+  scambio-annullato: "<prefisso><red>Scambio annullato."

@@ -1,0 +1,27 @@
+name: WestPremi
+version: '${version}'
+main: it.westsmp.premi.WestPremi
+api-version: '1.21'
+description: Premi, missioni e zona AFK di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, LuckPerms, WestCasse]
+commands:
+  daily:
+    description: Premio giornaliero
+    aliases: [premio, giornaliero]
+    permission: westpremi.usa
+  missioni:
+    description: Missioni
+    aliases: [quest, missione]
+    permission: westpremi.usa
+  afkzona:
+    description: Imposta la zona AFK
+    permission: westpremi.admin
+  westpremi:
+    description: Ricarica il plugin
+    permission: westpremi.admin
+permissions:
+  westpremi.usa:
+    default: true
+  westpremi.admin:
+    default: op

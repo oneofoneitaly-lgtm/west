@@ -1,4 +1,5 @@
 # WestCombat
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -33,6 +34,18 @@ comandi-bloccati:
   - ec
   - echest
   - endersee
+  - shop
+  - ah
+  - aste
+  - asta
+  - vendi
+  - scambia
+  - trade
+  - scambio
+  - zaino
+  - zainetto
+  - backpack
+  - sell
 
 messaggi:
   inizio: "<prefisso><red>Sei in combattimento! <gray>Non uscire dal server."

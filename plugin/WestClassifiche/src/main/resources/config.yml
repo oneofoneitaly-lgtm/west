@@ -1,0 +1,18 @@
+# WestClassifiche - dopo le modifiche: /westclassifiche reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+titoli:
+  soldi: "<gold>I più ricchi"
+  uccisioni: "<red>Migliori guerrieri"
+  morti: "<gray>Più sfortunati"
+  tempo: "<aqua>Più presenti"
+# nomi da non mostrare nelle classifiche
+nascosti: []
+
+messaggi:
+  ologramma-creato: "<prefisso><green>Ologramma creato."
+  ologramma-rimosso: "<prefisso><gray>Ologramma rimosso."
+  nessun-ologramma: "<prefisso><red>Nessun ologramma entro 5 blocchi."
+  uso-ologramma: "<prefisso><gray>Usa: <white>/ologramma crea soldi|uccisioni|morti|tempo <gray>o <white>/ologramma rimuovi"

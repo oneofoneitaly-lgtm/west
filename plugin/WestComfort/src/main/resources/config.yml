@@ -1,0 +1,21 @@
+# WestComfort - dopo le modifiche: /westcomfort reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+zaino:
+  # righe di base (1-6); i ranghi ne danno di più con westzaino.righe.N
+  righe-base: 1
+alberi:
+  attiva: true
+  massimo: 128
+vene:
+  attiva: true
+  massimo: 32
+ripianta:
+  attiva: true
+
+messaggi:
+  senza-permesso: "<prefisso><red>Non hai il permesso."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  zaino-errore: "<prefisso><red>Lo zaino non si apre, avvisa lo staff."

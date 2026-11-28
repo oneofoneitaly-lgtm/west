@@ -1,0 +1,36 @@
+name: WestClaim
+version: '${version}'
+main: it.westsmp.claim.WestClaim
+api-version: '1.21'
+description: Protezione dei terreni di WestSMP
+authors: [Adryh01]
+softdepend: []
+commands:
+  claim:
+    description: Protegge un terreno
+    aliases: [terreno]
+    permission: westclaim.usa
+  westclaim:
+    description: Ricarica il plugin
+    permission: westclaim.admin
+permissions:
+  westclaim.usa:
+    default: true
+  westclaim.admin:
+    default: op
+  westclaim.limite.5:
+    default: false
+  westclaim.limite.10:
+    default: false
+  westclaim.limite.15:
+    default: false
+  westclaim.limite.25:
+    default: false
+  westclaim.blocchi.20000:
+    default: false
+  westclaim.blocchi.40000:
+    default: false
+  westclaim.blocchi.80000:
+    default: false
+  westclaim.blocchi.150000:
+    default: false

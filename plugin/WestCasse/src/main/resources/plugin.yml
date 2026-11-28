@@ -1,0 +1,25 @@
+name: WestCasse
+version: '${version}'
+main: it.westsmp.casse.WestCasse
+api-version: '1.21'
+description: Casse e chiavi di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, LuckPerms]
+commands:
+  casse:
+    description: Anteprima dei premi
+    permission: westcasse.usa
+  cassa:
+    description: Crea o rimuove una cassa
+    permission: westcasse.admin
+  chiave:
+    description: Consegna chiavi
+    permission: westcasse.admin
+  westcasse:
+    description: Ricarica il plugin
+    permission: westcasse.admin
+permissions:
+  westcasse.usa:
+    default: true
+  westcasse.admin:
+    default: op

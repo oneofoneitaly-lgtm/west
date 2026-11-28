@@ -1,5 +1,5 @@
 # WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
-versione: 1
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -45,6 +45,12 @@ ranghi:
     simbolo: "\uE002"
     eredita: [default]
     permessi:
+      - "westzaino.righe.2"
+      - "westclaim.limite.5"
+      - "westclaim.blocchi.20000"
+      - "westlavori.limite.3"
+      - "westaste.limite.10"
+      - "westcosmetici.vip"
       - "essentials.sethome.multiple.vip"
       - "essentials.back"
       - "essentials.back.ondeath"
@@ -56,6 +62,12 @@ ranghi:
     simbolo: "\uE003"
     eredita: [vip]
     permessi:
+      - "westzaino.righe.3"
+      - "westclaim.limite.10"
+      - "westclaim.blocchi.40000"
+      - "westlavori.limite.3"
+      - "westaste.limite.15"
+      - "westcosmetici.westside"
       - "essentials.workbench"
       - "essentials.recipe"
   infernal:
@@ -63,6 +75,12 @@ ranghi:
     simbolo: "\uE004"
     eredita: [westside]
     permessi:
+      - "westzaino.righe.4"
+      - "westclaim.limite.15"
+      - "westclaim.blocchi.80000"
+      - "westlavori.limite.4"
+      - "westaste.limite.20"
+      - "westcosmetici.infernal"
       - "essentials.sethome.multiple.staff"
       - "essentials.anvil"
       - "essentials.feed"
@@ -86,6 +104,19 @@ ranghi:
     simbolo: "\uE008"
     eredita: [infernal]
     permessi:
+      - "weststaff.livello.1"
+      - "weststaff.usa"
+      - "weststaff.chat"
+      - "weststaff.vedi"
+      - "weststaff.segnalazioni"
+      - "weststaff.teletrasporto"
+      - "weststaff.controlla"
+      - "weststaff.blocca"
+      - "weststaff.storico"
+      - "weststaff.punisci"
+      - "weststaff.punisci.avviso"
+      - "weststaff.punisci.espulsione"
+      - "weststaff.punisci.muto"
       - "essentials.kick"
       - "essentials.mute"
       - "essentials.unmute"
@@ -95,6 +126,7 @@ ranghi:
     simbolo: "\uE009"
     eredita: [helper]
     permessi:
+      - "weststaff.livello.2"
       - "coreprotect.lookup"
       - "westchat.staff"
   mod:
@@ -102,6 +134,9 @@ ranghi:
     simbolo: "\uE00A"
     eredita: [srhelper]
     permessi:
+      - "weststaff.livello.3"
+      - "weststaff.punisci.ban"
+      - "westzaino.righe.5"
       - "essentials.tempban"
       - "essentials.unban"
       - "essentials.invsee"
@@ -111,6 +146,10 @@ ranghi:
     simbolo: "\uE00B"
     eredita: [mod]
     permessi:
+      - "weststaff.livello.4"
+      - "weststaff.punisci.banperm"
+      - "weststaff.controlla.modifica"
+      - "westclaim.admin"
       - "essentials.ban"
       - "essentials.tp"
       - "essentials.tphere"
@@ -121,6 +160,9 @@ ranghi:
     simbolo: "\uE00C"
     eredita: [srmod]
     permessi:
+      - "weststaff.livello.5"
+      - "westzaino.altri"
+      - "westeventi.admin"
       - "essentials.gamemode"
       - "essentials.gamemode.*"
       - "essentials.fly"
@@ -134,6 +176,12 @@ ranghi:
     simbolo: "\uE00D"
     eredita: [admin]
     permessi:
+      - "weststaff.livello.6"
+      - "westcasse.admin"
+      - "westpremi.admin"
+      - "westclassifiche.admin"
+      - "westclan.admin"
+      - "weststaff.admin"
       - "essentials.setspawn"
       - "essentials.banip"
       - "essentials.unbanip"
@@ -145,6 +193,17 @@ ranghi:
     simbolo: "\uE00E"
     eredita: [sradmin]
     permessi:
+      - "weststaff.livello.7"
+      - "weststaff.immune"
+      - "westeconomia.admin"
+      - "westlavori.admin"
+      - "westcosmetici.admin"
+      - "westcomfort.admin"
+      - "westzaino.righe.6"
+      - "westclaim.limite.25"
+      - "westclaim.blocchi.150000"
+      - "westlavori.limite.5"
+      - "westaste.limite.30"
       - "essentials.eco"
       - "essentials.sudo"
       - "westbenvenuto.admin"
@@ -158,6 +217,8 @@ ranghi:
     permessi:
       - "*"
       - "-westchat.fontnormale"
+      - "-weststaff.livello.9"
+      - "weststaff.livello.8"
       - "-westcombat.bypass"
       - "-essentials.keepinv"
       - "-essentials.keepxp"
@@ -170,6 +231,7 @@ ranghi:
     eredita: [owner]
     permessi:
       - "*"
+      - "weststaff.livello.9"
 
 # comandi in più eseguiti alla fine del setup
 comandi-extra:

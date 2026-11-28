@@ -1,7 +1,9 @@
 rootProject.name = 'westsmp'
 
 // Ogni plugin custom ha la sua cartella dentro plugin/
-['WestBenvenuto', 'WestChat', 'WestBoard', 'WestMenu', 'WestRTP', 'WestTombe', 'WestCombat', 'WestRanghi'].each { nome ->
+['WestBenvenuto', 'WestChat', 'WestBoard', 'WestMenu', 'WestRTP', 'WestTombe', 'WestCombat', 'WestRanghi',
+ 'WestEconomia', 'WestLavori', 'WestClaim', 'WestClan', 'WestCasse', 'WestPremi', 'WestEventi',
+ 'WestComfort', 'WestClassifiche', 'WestCosmetici', 'WestStaff'].each { nome ->
     include ":${nome}"
     project(":${nome}").projectDir = file("plugin/${nome}")
 }

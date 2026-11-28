@@ -5,6 +5,7 @@ import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Font;
 import it.westsmp.common.WestPlugin;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -31,6 +32,7 @@ import org.bukkit.scoreboard.Team;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 public final class WestBoard extends WestPlugin implements Listener, TabExecutor {
@@ -134,6 +136,34 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
         return messaggio("nessun-rango").append(Component.space());
     }
 
+    /** Colore del nome scelto nei cosmetici (WestCosmetici), oppure null. */
+    private static NamedTextColor colore(Player p) {
+        String nome = metadato(p, "westsmp_colore");
+        return nome == null ? null : NamedTextColor.NAMES.value(nome);
+    }
+
+    /** Tag del clan (WestClan), da mettere dopo il nome. */
+    private static Component clan(Player p) {
+        String tag = metadato(p, "westsmp_clan");
+        return tag == null ? Component.empty()
+                : Component.text(" [" + tag + "]", NamedTextColor.GRAY);
+    }
+
+    private static String metadato(Player p, String chiave) {
+        return p.hasMetadata(chiave) ? p.getMetadata(chiave).get(0).asString() : null;
+    }
+
+    private Component nomeInTab(Player p, TagResolver[] valori) {
+        NamedTextColor colore = colore(p);
+        TagResolver[] suoi = valori.clone();
+        if (colore != null) {
+            // <giocatore> è il primo segnaposto
+            suoi[0] = Placeholder.component("giocatore", Component.text(p.getName(), colore));
+        }
+        return testo(getConfig().getString("tablist.formato-nome", "<rango><giocatore>"), suoi)
+                .append(clan(p));
+    }
+
     private void aggiorna(Player p) {
         TagResolver[] valori = segnaposto(p);
 
@@ -143,7 +173,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
                             righe("tablist.intestazione", valori)),
                     Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(),
                             righe("tablist.piede", valori)));
-            p.playerListName(testo(getConfig().getString("tablist.formato-nome", "<rango><giocatore>"), valori));
+            p.playerListName(nomeInTab(p, valori));
         }
 
         // Ogni giocatore ha la sua scheda: serve anche per le taghette sopra la testa
@@ -203,6 +233,14 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
             Component taghetta = rango(altro);
             if (!taghetta.equals(squadra.prefix())) {
                 squadra.prefix(taghetta);
+            }
+            Component tagClan = clan(altro);
+            if (!tagClan.equals(squadra.suffix())) {
+                squadra.suffix(tagClan);
+            }
+            NamedTextColor colore = colore(altro);
+            if (!Objects.equals(colore, squadra.hasColor() ? squadra.color() : null)) {
+                squadra.color(colore);
             }
         }
     }

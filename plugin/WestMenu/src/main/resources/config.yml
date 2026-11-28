@@ -1,5 +1,5 @@
 # WestMenu - slot da 0 a (righe*9 - 1)
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -14,7 +14,7 @@ apri-con-shift-f: true
 
 oggetti:
   spawn:
-    slot: 11
+    slot: 10
     materiale: COMPASS
     nome: "<#ff9a3c><bold>Spawn"
     descrizione:
@@ -23,7 +23,7 @@ oggetti:
       - "<yellow>▸ Clicca"
     comando: "spawn"
   rtp:
-    slot: 13
+    slot: 11
     materiale: ENDER_PEARL
     nome: "<light_purple><bold>Teletrasporto casuale"
     descrizione:
@@ -32,7 +32,7 @@ oggetti:
       - "<yellow>▸ Clicca"
     comando: "rtp"
   casa:
-    slot: 15
+    slot: 12
     materiale: RED_BED
     nome: "<red><bold>Casa"
     descrizione:
@@ -41,15 +41,8 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "home"
-  tpa:
-    slot: 20
-    materiale: PLAYER_HEAD
-    nome: "<aqua><bold>Vai da un amico"
-    descrizione:
-      - "<gray>Scrivi <white>/tpa NOME"
-      - "<gray>L'altro accetta con <white>/tpaccept"
   warp:
-    slot: 22
+    slot: 13
     materiale: MAP
     nome: "<green><bold>Warp"
     descrizione:
@@ -57,8 +50,70 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "warp"
+  tpa:
+    slot: 14
+    materiale: PLAYER_HEAD
+    nome: "<aqua><bold>Vai da un amico"
+    descrizione:
+      - "<gray>Scrivi <white>/tpa NOME"
+      - "<gray>L'altro accetta con <white>/tpaccept"
+  enderchest:
+    slot: 15
+    materiale: ENDER_CHEST
+    nome: "<dark_purple><bold>Ender Chest"
+    descrizione:
+      - "<gray>Aprilo ovunque <gold>(VIP)"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "enderchest"
+  zaino:
+    slot: 16
+    materiale: BUNDLE
+    nome: "<#c8864a><bold>Zaino"
+    descrizione:
+      - "<gray>Il tuo spazio in più"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "zaino"
+  shop:
+    slot: 19
+    materiale: EMERALD
+    nome: "<green><bold>Shop"
+    descrizione:
+      - "<gray>Compra blocchi e oggetti"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "shop"
+  aste:
+    slot: 20
+    materiale: GOLD_BLOCK
+    nome: "<gold><bold>Aste"
+    descrizione:
+      - "<gray>Compra dagli altri giocatori"
+      - "<gray>Per vendere: <white>/ah vendi PREZZO"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "ah"
+  vendi:
+    slot: 21
+    materiale: HOPPER
+    nome: "<yellow><bold>Vendita rapida"
+    descrizione:
+      - "<gray>Vendi subito i tuoi oggetti"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "vendi"
+  lavori:
+    slot: 22
+    materiale: IRON_PICKAXE
+    nome: "<aqua><bold>Lavori"
+    descrizione:
+      - "<gray>Guadagna mentre giochi"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "lavori"
   soldi:
-    slot: 24
+    slot: 23
     materiale: GOLD_INGOT
     nome: "<gold><bold>I tuoi soldi"
     descrizione:
@@ -67,8 +122,88 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "balance"
-  tombe:
+  taglie:
+    slot: 24
+    materiale: IRON_SWORD
+    nome: "<red><bold>Taglie"
+    descrizione:
+      - "<gray>Chi è ricercato"
+      - "<gray>Per metterne una: <white>/taglia NOME CIFRA"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "taglie"
+  scambia:
+    slot: 25
+    materiale: CHEST_MINECART
+    nome: "<white><bold>Scambi sicuri"
+    descrizione:
+      - "<gray>Scrivi <white>/scambia NOME"
+      - "<gray>Dovete confermare in due"
+  claim:
+    slot: 28
+    materiale: GOLDEN_SHOVEL
+    nome: "<yellow><bold>Claim"
+    descrizione:
+      - "<gray>Proteggi la tua base"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "claim"
+  clan:
     slot: 29
+    materiale: RED_BANNER
+    nome: "<red><bold>Clan"
+    descrizione:
+      - "<gray>Squadra, chat e casa comune"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "clan"
+  casse:
+    slot: 30
+    materiale: TRIPWIRE_HOOK
+    nome: "<light_purple><bold>Casse"
+    descrizione:
+      - "<gray>Chiavi e premi"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "casse"
+  missioni:
+    slot: 31
+    materiale: WRITABLE_BOOK
+    nome: "<green><bold>Missioni"
+    descrizione:
+      - "<gray>Giornaliere e settimanali"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "missioni"
+  daily:
+    slot: 32
+    materiale: CLOCK
+    nome: "<gold><bold>Premio giornaliero"
+    descrizione:
+      - "<gray>Torna ogni giorno per il bonus"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "daily"
+  cosmetici:
+    slot: 33
+    materiale: FIREWORK_ROCKET
+    nome: "<light_purple><bold>Cosmetici"
+    descrizione:
+      - "<gray>Scie, colori ed entrate"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "cosmetici"
+  classifica:
+    slot: 34
+    materiale: DIAMOND
+    nome: "<aqua><bold>Classifiche"
+    descrizione:
+      - "<gray>I migliori del server"
+      - " "
+      - "<yellow>▸ Clicca"
+    comando: "classifica"
+  tombe:
+    slot: 38
     materiale: SKELETON_SKULL
     nome: "<white><bold>Le tue tombe"
     descrizione:
@@ -76,17 +211,8 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "tombe"
-  enderchest:
-    slot: 31
-    materiale: ENDER_CHEST
-    nome: "<dark_purple><bold>Ender Chest"
-    descrizione:
-      - "<gray>Aprilo ovunque <gold>(VIP)"
-      - " "
-      - "<yellow>▸ Clicca"
-    comando: "enderchest"
   scoreboard:
-    slot: 33
+    slot: 39
     materiale: OAK_SIGN
     nome: "<yellow><bold>Scoreboard"
     descrizione:
@@ -94,15 +220,22 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "sb"
+  segnala:
+    slot: 40
+    materiale: BELL
+    nome: "<red><bold>Segnala"
+    descrizione:
+      - "<gray>Scrivi <white>/segnala NOME MOTIVO"
+      - "<gray>Lo staff interviene"
   regole:
-    slot: 39
+    slot: 41
     materiale: BOOK
     nome: "<#ffd56b><bold>Regole"
     descrizione:
       - "<yellow>▸ Clicca"
     comando: "regole"
   discord:
-    slot: 41
+    slot: 42
     materiale: BLUE_DYE
     nome: "<#7289da><bold>Discord"
     descrizione:

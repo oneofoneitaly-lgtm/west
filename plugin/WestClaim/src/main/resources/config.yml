@@ -1,0 +1,54 @@
+# WestClaim - dopo le modifiche: /westclaim reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+mondi-permessi: [world, world_nether, world_the_end]
+# non si può claimare entro questa distanza dallo spawn del mondo (0 = nessun limite)
+distanza-dallo-spawn: 100
+lato-minimo: 5
+# limiti base (i ranghi li aumentano con westclaim.limite.N e westclaim.blocchi.N)
+claim-massimi: 3
+blocchi-massimi: 10000
+# la prima volta che si scrive /claim viene regalata una pala d'oro
+regala-pala: true
+
+aiuto:
+  - "<gold><bold>Claim WestSMP"
+  - "<gray>1. Con una <yellow>pala d'oro <gray>clicca (destro) due angoli opposti"
+  - "<gray>2. Scrivi <white>/claim conferma"
+  - "<gray>Oppure <white>/claim qui 10 <gray>per un quadrato attorno a te"
+  - "<white>/claim fidati NOME <dark_gray>• <white>/claim togli NOME"
+  - "<white>/claim info <dark_gray>• <white>/claim lista <dark_gray>• <white>/claim bordi <dark_gray>• <white>/claim elimina"
+
+messaggi:
+  angolo-uno: "<prefisso><green>Primo angolo: <white><x>, <z><green>. Ora clicca l'angolo opposto."
+  angolo-due: "<prefisso><green>Area <white><larghezza>x<lunghezza> <gray>(<blocchi> blocchi). Scrivi <yellow>/claim conferma"
+  nessuna-selezione: "<prefisso><red>Scegli prima due angoli con la pala d'oro."
+  annullata: "<prefisso><gray>Selezione annullata."
+  raggio-non-valido: "<prefisso><red>Il raggio deve essere un numero da 2 a 200."
+  mondo-vietato: "<prefisso><red>In questo mondo non si possono creare claim."
+  troppo-piccolo: "<prefisso><red>Ogni lato deve essere di almeno <white><minimo> <red>blocchi."
+  troppi-claim: "<prefisso><red>Puoi avere al massimo <white><limite> <red>claim."
+  troppi-blocchi: "<prefisso><red>Ti restano <white><disponibili> <red>blocchi, ne servono <white><richiesti><red>."
+  vicino-spawn: "<prefisso><red>Devi stare ad almeno <white><distanza> <red>blocchi dallo spawn."
+  sovrapposto: "<prefisso><red>Si sovrappone al terreno di <white><giocatore><red>."
+  creato: "<prefisso><green>Terreno protetto! <gray>(<blocchi> blocchi)"
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, avvisa lo staff."
+  conferma-elimina: "<prefisso><yellow>Sicuro? Scrivi <white>/claim elimina si"
+  eliminato: "<prefisso><green>Claim eliminato."
+  aiuto-fidati: "<prefisso><gray>Usa: <white>/claim fidati NOME <gray>o <white>/claim togli NOME"
+  fidato: "<prefisso><green>Ora <white><giocatore> <green>può costruire qui."
+  ora-fidato: "<prefisso><white><giocatore> <green>ti ha dato fiducia nel suo terreno."
+  tolto: "<prefisso><gray>Hai tolto la fiducia a <white><giocatore><gray>."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  terreno-libero: "<prefisso><gray>Qui non c'è nessun claim."
+  non-tuo: "<prefisso><red>Questo terreno è di <white><giocatore><red>."
+  info: "<prefisso><gray>Terreno di <white><giocatore> <gray>(<larghezza>x<lunghezza>). Fidati: <white><fidati>"
+  lista-titolo: "<prefisso><gray>I tuoi claim: <white><numero>/<limite> <dark_gray>• <white><blocchi>/<massimo> <gray>blocchi"
+  lista-riga: "<dark_gray>▸ <white><mondo> <gray>x <x> z <z> <dark_gray>(<blocchi> blocchi)"
+  senza-permesso: "<prefisso><red>Non hai il permesso."
+  bypass-acceso: "<prefisso><yellow>Bypass dei claim attivo."
+  bypass-spento: "<prefisso><gray>Bypass dei claim spento."
+  protetto: "<red>Terreno protetto di <white><giocatore>"
+  pala-regalata: "<prefisso><green>Ecco la tua pala d'oro per scegliere il terreno!"

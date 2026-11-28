@@ -1,0 +1,38 @@
+name: WestEconomia
+version: '${version}'
+main: it.westsmp.economia.WestEconomia
+api-version: '1.21'
+description: Shop, aste, vendita rapida e scambi di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials]
+commands:
+  shop:
+    description: Apre lo shop
+    permission: westeconomia.usa
+  vendi:
+    description: Vende oggetti
+    permission: westeconomia.usa
+  ah:
+    description: Aste tra giocatori
+    aliases: [aste, asta]
+    permission: westeconomia.usa
+  scambia:
+    description: Scambio sicuro con un giocatore
+    aliases: [trade, scambio]
+    permission: westeconomia.usa
+  westeconomia:
+    description: Ricarica il plugin
+    permission: westeconomia.admin
+permissions:
+  westeconomia.usa:
+    default: true
+  westeconomia.admin:
+    default: op
+  westaste.limite.10:
+    default: false
+  westaste.limite.15:
+    default: false
+  westaste.limite.20:
+    default: false
+  westaste.limite.30:
+    default: false

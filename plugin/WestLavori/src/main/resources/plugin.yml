@@ -1,0 +1,26 @@
+name: WestLavori
+version: '${version}'
+main: it.westsmp.lavori.WestLavori
+api-version: '1.21'
+description: Lavori di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials]
+commands:
+  lavori:
+    description: Apre il menu dei lavori
+    aliases: [jobs, lavoro]
+    permission: westlavori.usa
+  westlavori:
+    description: Ricarica il plugin
+    permission: westlavori.admin
+permissions:
+  westlavori.usa:
+    default: true
+  westlavori.admin:
+    default: op
+  westlavori.limite.3:
+    default: false
+  westlavori.limite.4:
+    default: false
+  westlavori.limite.5:
+    default: false

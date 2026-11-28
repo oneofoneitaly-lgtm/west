@@ -1,0 +1,23 @@
+name: WestClassifiche
+version: '${version}'
+main: it.westsmp.classifiche.WestClassifiche
+api-version: '1.21'
+description: Classifiche di WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials]
+commands:
+  classifica:
+    description: Mostra le classifiche
+    aliases: [classifiche, lb]
+    permission: westclassifiche.usa
+  ologramma:
+    description: Crea o rimuove una classifica fluttuante
+    permission: westclassifiche.admin
+  westclassifiche:
+    description: Ricarica il plugin
+    permission: westclassifiche.admin
+permissions:
+  westclassifiche.usa:
+    default: true
+  westclassifiche.admin:
+    default: op

@@ -1,0 +1,56 @@
+# WestStaff - dopo le modifiche: /weststaff reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+annuncia-ban: true
+segnalazioni:
+  secondi-di-attesa: 60
+comandi-vietati-in-staff: [shop, vendi, ah, aste, asta, scambia, trade, scambio, zaino, zainetto, backpack, daily, premio, giornaliero, kit, kits, enderchest, ec, echest, casse, sell, clear, ci]
+comandi-permessi-da-bloccati: [msg, tell, r, reply, w]
+
+messaggi:
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  senza-permesso: "<prefisso><red>Non hai il permesso."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, operazione annullata."
+  staff-acceso: "<prefisso><green>Staff mode attiva. <gray>Sei invisibile."
+  staff-spento: "<prefisso><gray>Staff mode disattivata."
+  vanish-acceso: "<prefisso><green>Vanish attivo."
+  vanish-spento: "<prefisso><yellow>Ora sei visibile."
+  nessun-giocatore: "<prefisso><red>Non ci sono altri giocatori."
+  vietato-in-staff: "<prefisso><red>Comando non disponibile in staff mode."
+  ripristinato: "<prefisso><yellow>Il tuo inventario di prima della staff mode è stato ripristinato."
+  chat: "<dark_gray>[<red>staff<dark_gray>] <white><giocatore> <dark_gray>» <red><testo>"
+  uso-chat: "<prefisso><gray>Usa: <white>/sc MESSAGGIO"
+  uso-blocca: "<prefisso><gray>Usa: <white>/blocca NOME"
+  bloccato: "<prefisso><red><bold>Sei stato bloccato dallo staff. <reset><red>Non uscire dal server e segui le istruzioni."
+  sbloccato: "<prefisso><green>Sei stato sbloccato."
+  sei-bloccato-barra: "<red><bold>SEI BLOCCATO <reset><gray>Non uscire dal server"
+  registro-blocco: "<dark_gray>[<red>staff<dark_gray>] <white><staff> <gray>ha bloccato <white><giocatore>"
+  registro-sblocco: "<dark_gray>[<red>staff<dark_gray>] <white><staff> <gray>ha sbloccato <white><giocatore>"
+  uscito-bloccato: "<dark_gray>[<red>staff<dark_gray>] <red><giocatore> è uscito mentre era bloccato!"
+  uso-controlla: "<prefisso><gray>Usa: <white>/controlla NOME [ender]"
+  uso-segnala: "<prefisso><gray>Usa: <white>/segnala NOME MOTIVO"
+  segnala-te-stesso: "<prefisso><red>Non puoi segnalare te stesso."
+  segnala-attendi: "<prefisso><red>Aspetta un po' prima di un'altra segnalazione."
+  segnalazione-inviata: "<prefisso><green>Segnalazione inviata allo staff. Grazie!"
+  segnalazione-staff: "<dark_gray>[<red>segnalazione<dark_gray>] <white><da> <gray>segnala <red><giocatore><gray>: <white><motivo>"
+  segnalazione-chiusa: "<prefisso><green>Segnalazione chiusa."
+  uso-punisci: "<prefisso><gray>Usa: <white>/punisci NOME [motivo]"
+  uso-avvisa: "<prefisso><gray>Usa: <white>/avvisa NOME MOTIVO"
+  uso-storico: "<prefisso><gray>Usa: <white>/storico NOME"
+  uso-smuta: "<prefisso><gray>Usa: <white>/smuta NOME"
+  uso-perdona: "<prefisso><gray>Usa: <white>/perdona NOME"
+  non-puoi-punire: "<prefisso><red>Non puoi farlo a questo giocatore."
+  punito: "<prefisso><red>Hai ricevuto: <white><tipo><red>. Motivo: <white><motivo>"
+  schermata-ban: "<red><bold>Sei stato bannato da WestSMP</bold><newline><newline><gray>Tipo: <white><tipo><newline><gray>Motivo: <white><motivo>"
+  schermata-espulso: "<red><bold>Sei stato espulso</bold><newline><newline><gray>Motivo: <white><motivo>"
+  registro: "<dark_gray>[<red>staff<dark_gray>] <white><staff> <gray>» <white><giocatore><gray>: <red><tipo> <dark_gray>(<motivo>)"
+  annuncio-ban: "<prefisso><red><giocatore> è stato bannato. <gray>Motivo: <motivo>"
+  storico-titolo: "<prefisso><gray>Storico di <white><giocatore> <gray>(<numero>)"
+  storico-riga: "<dark_gray>▸ <gray><riga>"
+  non-muto: "<prefisso><red>Non è muto."
+  smutato: "<prefisso><green>Muto tolto a <white><giocatore><green>."
+  muto-finito: "<prefisso><green>Puoi di nuovo scrivere in chat."
+  sei-muto: "<prefisso><red>Sei muto ancora per <white><tempo><red>."
+  perdonato: "<prefisso><green>Ban rimosso per <white><giocatore><green>."

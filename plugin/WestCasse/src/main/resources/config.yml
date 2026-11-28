@@ -1,0 +1,74 @@
+# WestCasse - dopo le modifiche: /westcasse reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# materiale = oggetto vinto; soldi = denaro; comandi = eseguiti dalla console ({player} = nome)
+# peso = più è alto più il premio è probabile
+casse:
+  comune:
+    nome: "<white>Cassa Comune"
+    icona: CHEST
+    premi:
+      - {materiale: IRON_INGOT, quantita: 16, peso: 22}
+      - {materiale: COOKED_BEEF, quantita: 32, peso: 20}
+      - {materiale: OAK_LOG, quantita: 64, peso: 15}
+      - {materiale: EXPERIENCE_BOTTLE, quantita: 16, peso: 12}
+      - {soldi: 250, icona: GOLD_INGOT, peso: 15}
+      - {soldi: 750, icona: GOLD_INGOT, peso: 8}
+      - {materiale: DIAMOND, quantita: 3, peso: 7}
+      - {nome: "<aqua>Chiave Rara", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} raro 1"], peso: 4}
+  raro:
+    nome: "<aqua>Cassa Rara"
+    icona: ENDER_CHEST
+    premi:
+      - {materiale: DIAMOND, quantita: 8, peso: 20}
+      - {materiale: GOLDEN_APPLE, quantita: 6, peso: 18}
+      - {materiale: EMERALD, quantita: 16, peso: 12}
+      - {materiale: ENDER_PEARL, quantita: 16, peso: 12}
+      - {soldi: 2000, icona: GOLD_INGOT, peso: 18}
+      - {soldi: 5000, icona: GOLD_INGOT, peso: 8}
+      - {materiale: NAME_TAG, quantita: 2, peso: 6}
+      - {materiale: NETHERITE_SCRAP, quantita: 1, peso: 5}
+      - {nome: "<light_purple>Chiave Epica", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} epico 1"], peso: 3, annuncia: true}
+  epico:
+    nome: "<light_purple>Cassa Epica"
+    icona: PURPLE_SHULKER_BOX
+    premi:
+      - {materiale: DIAMOND_BLOCK, quantita: 3, peso: 18}
+      - {materiale: GOLDEN_APPLE, quantita: 16, peso: 16}
+      - {materiale: NETHERITE_SCRAP, quantita: 3, peso: 14}
+      - {soldi: 10000, icona: GOLD_INGOT, peso: 18}
+      - {soldi: 25000, icona: GOLD_INGOT, peso: 6, annuncia: true}
+      - {materiale: SHULKER_BOX, quantita: 2, peso: 12}
+      - {materiale: TOTEM_OF_UNDYING, quantita: 1, peso: 10}
+      - {materiale: ELYTRA, quantita: 1, peso: 2, annuncia: true}
+      - {nome: "<gold>Chiave Leggendaria", icona: TRIPWIRE_HOOK, comandi: ["chiave dai {player} leggendario 1"], peso: 2, annuncia: true}
+  leggendario:
+    nome: "<gold>Cassa Leggendaria"
+    icona: BEACON
+    premi:
+      - {materiale: NETHERITE_INGOT, quantita: 2, peso: 18, annuncia: true}
+      - {materiale: ENCHANTED_GOLDEN_APPLE, quantita: 2, peso: 14, annuncia: true}
+      - {materiale: ELYTRA, quantita: 1, peso: 12, annuncia: true}
+      - {materiale: BEACON, quantita: 1, peso: 10, annuncia: true}
+      - {soldi: 50000, icona: GOLD_INGOT, peso: 20, annuncia: true}
+      - {materiale: TOTEM_OF_UNDYING, quantita: 3, peso: 14}
+      - {materiale: DIAMOND_BLOCK, quantita: 10, peso: 12}
+      - {nome: "<gold><bold>Rango VIP", icona: NETHER_STAR, comandi: ["lp user {player} parent add vip"], peso: 2, annuncia: true}
+
+messaggi:
+  solo-giocatori: "<prefisso><red>Solo in gioco."
+  tipo-sconosciuto: "<prefisso><red>Tipi disponibili: <white><tipi>"
+  guarda-blocco: "<prefisso><red>Guarda il blocco della cassa."
+  cassa-creata: "<prefisso><green>Cassa <white><tipo> <green>creata."
+  cassa-rimossa: "<prefisso><gray>Cassa rimossa."
+  uso-cassa: "<prefisso><gray>Usa: <white>/cassa crea TIPO <gray>o <white>/cassa rimuovi"
+  uso-chiave: "<prefisso><gray>Usa: <white>/chiave dai NOME TIPO [N] <gray>o <white>/chiave tutti TIPO [N]"
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  chiavi-date: "<prefisso><green>Date <quantita> chiavi <tipo> a <white><giocatore><green>."
+  chiavi-ricevute: "<prefisso><green>Hai ricevuto <white><quantita>x <green>chiave <white><tipo><green>! Vedi <yellow>/casse"
+  serve-chiave: "<prefisso><red>Serve una chiave <white><tipo><red>."
+  inventario-pieno: "<prefisso><red>Libera un posto nell'inventario."
+  vinto: "<prefisso><green>Hai vinto <premio><green>!"
+  annuncio: "<prefisso><white><giocatore> <gray>ha trovato <premio> <gray>nella cassa <yellow><tipo><gray>!"

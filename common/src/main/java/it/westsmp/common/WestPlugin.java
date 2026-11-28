@@ -4,10 +4,12 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -20,6 +22,8 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.logging.Level;
 
 /** Base comune dei plugin WestSMP: config, messaggi e comandi. */
 public abstract class WestPlugin extends JavaPlugin {
@@ -30,7 +34,13 @@ public abstract class WestPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         aggiornaConfig();
-        avvia();
+        try {
+            avvia();
+        } catch (RuntimeException e) {
+            // per esempio un file di dati illeggibile: meglio spegnersi che sovrascriverlo
+            getLogger().log(Level.SEVERE, "Avvio non riuscito: plugin disattivato, nessun dato modificato.", e);
+            getServer().getPluginManager().disablePlugin(this);
+        }
     }
 
     /**
@@ -116,6 +126,69 @@ public abstract class WestPlugin extends JavaPlugin {
     /** Segnaposto di testo semplice: il valore non viene convertito né interpretato. */
     public static TagResolver val(String nome, Object valore) {
         return Placeholder.unparsed(nome, String.valueOf(valore));
+    }
+
+    /** Comando eseguibile anche da console, con suggerimenti per il tasto Tab. */
+    protected void comando(String nome, Azione azione, Suggerimenti suggerimenti) {
+        comando(nome, new TabExecutor() {
+            @Override
+            public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+                azione.esegui(sender, args);
+                return true;
+            }
+
+            @Override
+            public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+                List<String> proposte = suggerimenti.per(sender, args);
+                if (proposte == null) {
+                    return null; // Bukkit propone i nomi dei giocatori
+                }
+                String scritto = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
+                return proposte.stream().filter(s -> s.toLowerCase(Locale.ROOT).startsWith(scritto)).toList();
+            }
+        });
+    }
+
+    /** Comando riservato ai giocatori. */
+    protected void comandoGiocatore(String nome, AzioneGiocatore azione, Suggerimenti suggerimenti) {
+        comando(nome, (sender, args) -> {
+            if (sender instanceof Player p) {
+                azione.esegui(p, args);
+            } else {
+                sender.sendMessage(testo("<prefisso><red>Solo i giocatori possono usare questo comando."));
+            }
+        }, suggerimenti);
+    }
+
+    @FunctionalInterface
+    public interface Azione {
+        void esegui(CommandSender sender, String[] args);
+    }
+
+    @FunctionalInterface
+    public interface AzioneGiocatore {
+        void esegui(Player giocatore, String[] args);
+    }
+
+    @FunctionalInterface
+    public interface Suggerimenti {
+        List<String> per(CommandSender sender, String[] args);
+    }
+
+    /** Messaggio inviato a tutti. */
+    public void annuncia(String chiave, TagResolver... segnaposto) {
+        String grezzo = getConfig().getString("messaggi." + chiave);
+        if (grezzo == null || !grezzo.isEmpty()) {
+            getServer().broadcast(messaggio(chiave, segnaposto));
+        }
+    }
+
+    /** Esegue dalla console i comandi di un premio; {player} diventa il nome del giocatore. */
+    public void esegui(List<String> comandi, String giocatore) {
+        for (String comando : comandi) {
+            getServer().dispatchCommand(getServer().getConsoleSender(),
+                    comando.replace("{player}", giocatore));
+        }
     }
 
     protected void comando(String nome, TabExecutor esecutore) {

@@ -1,0 +1,55 @@
+# WestClan - dopo le modifiche: /westclan reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+costo-creazione: 5000
+membri-massimi: 10
+lunghezza-tag: 5
+tag-vietati: [admin, mod, staff, owner, founder, helper]
+tag-in-chat: true
+
+aiuto:
+  - "<gold><bold>Clan WestSMP"
+  - "<white>/clan crea TAG <gray>crea un clan"
+  - "<white>/clan invita NOME <gray>• <white>/clan accetta <gray>• <white>/clan esci"
+  - "<white>/clan sethome <gray>• <white>/clan home <gray>• <white>/clan fuocoamico"
+  - "<white>/clan caccia NOME <gray>• <white>/clan promuovi NOME <gray>• <white>/clan sciogli"
+  - "<white>/clan info [TAG] <gray>• <white>/clan lista"
+  - "<white>/cc MESSAGGIO <gray>chat del clan"
+
+messaggi:
+  gia-in-clan: "<prefisso><red>Sei già in un clan."
+  non-in-clan: "<prefisso><red>Non sei in un clan. <gray>Vedi <white>/clan"
+  nessun-invito: "<prefisso><red>Non hai inviti."
+  clan-pieno: "<prefisso><red>Il clan è pieno."
+  entrato: "<prefisso><green><giocatore> è entrato nel clan!"
+  clan-inesistente: "<prefisso><red>Questo clan non esiste."
+  lista-titolo: "<prefisso><gold>Migliori clan"
+  lista-riga: "<gray><posto>. <yellow><tag> <dark_gray>• <white><membri> <gray>membri <dark_gray>• <red><uccisioni> <gray>uccisioni"
+  tag-non-valido: "<prefisso><red>Il tag deve avere da 2 a <massimo> lettere o numeri."
+  tag-occupato: "<prefisso><red>Questo tag non è disponibile."
+  soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."
+  creato: "<prefisso><white><giocatore> <gray>ha fondato il clan <yellow><tag><gray>!"
+  info: "<prefisso><yellow><tag> <gray>(<numero> membri, <uccisioni> uccisioni): <white><membri>"
+  solo-ufficiali: "<prefisso><red>Solo capo e ufficiali possono farlo."
+  solo-capo: "<prefisso><red>Solo il capo può farlo."
+  giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
+  ha-gia-clan: "<prefisso><red>Ha già un clan."
+  invitato: "<prefisso><gray>Hai invitato <white><giocatore><gray>."
+  invito: "<prefisso><white><giocatore> <gray>ti invita nel clan <yellow><tag><gray>: <white>/clan accetta"
+  capo-non-esce: "<prefisso><red>Sei il capo: usa <white>/clan sciogli"
+  uscito: "<prefisso><gray><giocatore> ha lasciato il clan."
+  non-puoi: "<prefisso><red>Non puoi farlo."
+  cacciato: "<prefisso><red><giocatore> è stato cacciato dal clan."
+  promosso: "<prefisso><green><giocatore> ora è ufficiale."
+  degradato: "<prefisso><gray><giocatore> non è più ufficiale."
+  conferma-sciogli: "<prefisso><yellow>Sicuro? Scrivi <white>/clan sciogli si"
+  sciolto: "<prefisso><gray>Il clan <yellow><tag> <gray>è stato sciolto."
+  casa-impostata: "<prefisso><green><giocatore> ha impostato la casa del clan."
+  nessuna-casa: "<prefisso><red>Il clan non ha una casa: <white>/clan sethome"
+  a-casa: "<prefisso><green>Sei alla casa del clan."
+  fuoco-acceso: "<prefisso><red>Fuoco amico attivato!"
+  fuoco-spento: "<prefisso><green>Fuoco amico disattivato."
+  uso-chat: "<prefisso><gray>Usa: <white>/cc MESSAGGIO"
+  chat: "<dark_gray>[<yellow>clan<dark_gray>] <white><giocatore> <dark_gray>» <yellow><testo>"
