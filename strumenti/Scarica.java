@@ -45,6 +45,8 @@ public class Scarica {
             // login con password per premium e non premium, e le loro skin
             {"authmereloaded", "AuthMe.jar", "paper"},
             {"skinsrestorer", "SkinsRestorer.jar"},
+            // serve ad AuthMe per riconoscere i premium (/premium)
+            {"packetevents", "PacketEvents.jar", "spigot"},
     };
 
     static final HttpClient HTTP = HttpClient.newBuilder()
@@ -135,7 +137,7 @@ public class Scarica {
         for (Object o : files) {
             Map<?, ?> f = mappa(o);
             String nome = String.valueOf(f.get("filename")).toLowerCase();
-            if (!nome.endsWith(".jar") || nome.contains("java8")
+            if (!nome.endsWith(".jar") || nome.contains("java8") || nome.contains("-sources")
                     || piattaforma != null && !nome.contains(piattaforma)) {
                 continue;
             }

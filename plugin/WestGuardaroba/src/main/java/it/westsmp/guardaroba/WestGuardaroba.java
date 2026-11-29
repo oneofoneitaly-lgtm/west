@@ -146,7 +146,9 @@ public final class WestGuardaroba extends WestPlugin implements Listener {
     }
 
     private static boolean occupato(Player p) {
-        return p.hasMetadata("westsmp_arena") || p.hasMetadata("westsmp_staff");
+        // nella lobby d'ingresso l'inventario resta vuoto: niente cappello
+        return p.hasMetadata("westsmp_arena") || p.hasMetadata("westsmp_staff")
+                || p.getWorld().hasMetadata("westsmp_hub");
     }
 
     /** Toglie le copie fuori posto e rimette in testa il cappello scelto. */

@@ -24,7 +24,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Lobby e SMP sono separati: chi è in lobby legge solo la chat della lobby, chi è
  * nell'SMP (spawn compreso) non la legge. Vale anche per annunci, entrate, uscite,
- * morti, obiettivi e suggerimenti dei comandi.
+ * morti, obiettivi e suggerimenti dei comandi. Il messaggio di entrata è riservato:
+ * in lobby a VIP e staff, nell'SMP ai soli VIP.
  */
 @SuppressWarnings("deprecation") // la chat passa da AsyncPlayerChatEvent, come LPC
 final class Zone implements Listener {
@@ -87,20 +88,44 @@ final class Zone implements Listener {
         }
     }
 
-    // dopo WestBenvenuto, che scrive il messaggio
-    @EventHandler(priority = EventPriority.HIGH)
+    /** Chi si fa annunciare: in lobby VIP e staff, nell'SMP solo i VIP (lo staff no). */
+    static boolean annuncia(boolean lobby, boolean vip, boolean staff) {
+        return lobby ? vip || staff : vip && !staff;
+    }
+
+    private boolean ha(Player p, String chiave) {
+        String permesso = plugin.getConfig().getString(chiave);
+        return permesso != null && !permesso.isEmpty() && p.hasPermission(permesso);
+    }
+
+    // per ultimo: dopo WestBenvenuto e le entrate personalizzate dei cosmetici
+    @EventHandler(priority = EventPriority.MONITOR)
     public void entra(PlayerJoinEvent event) {
         Component messaggio = event.joinMessage();
-        if (!separata() || messaggio == null) {
+        if (messaggio == null) {
+            return;
+        }
+        Player p = event.getPlayer();
+        UUID chi = p.getUniqueId();
+        boolean lobby = inLobby.contains(chi);
+        boolean riservate = plugin.getConfig().getBoolean("entrate-riservate");
+        boolean vip = ha(p, "permesso-vip");
+        boolean staff = ha(p, "permesso-staff");
+        boolean qui = !riservate || annuncia(lobby, vip, staff);
+        if (!separata()) {
+            if (!qui) {
+                event.joinMessage(null);
+            }
             return;
         }
         event.joinMessage(null);
-        UUID chi = event.getPlayer().getUniqueId();
-        boolean lobby = inLobby.contains(chi);
-        if (lobby) {
+        // quando arriverà nell'SMP
+        if (lobby && (!riservate || annuncia(false, vip, staff))) {
             daAnnunciare.put(chi, messaggio);
         }
-        manda(messaggio, lobby);
+        if (qui) {
+            manda(messaggio, lobby);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)

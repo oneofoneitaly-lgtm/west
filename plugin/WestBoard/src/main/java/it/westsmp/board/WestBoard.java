@@ -55,6 +55,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
 
     @Override
     protected void avvia() {
+        aggiornaTesti();
         chiaveNascosta = new NamespacedKey(this, "nascosta");
         getServer().getPluginManager().registerEvents(this, this);
         comando("sb", this);
@@ -64,8 +65,41 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
 
     @Override
     protected void ricarica() {
+        aggiornaTesti();
         getServer().getOnlinePlayers().forEach(this::rimuovi);
         programma();
+    }
+
+    /**
+     * Aggiorna le scritte rimaste dalle versioni precedenti, senza toccare il resto del
+     * config: "Rank" al posto di "Rango" e niente logo nella lobby.
+     */
+    private void aggiornaTesti() {
+        boolean cambiato = false;
+        for (String chiave : new String[]{"scoreboard.righe", "lobby.scoreboard.righe"}) {
+            if (getConfig().isSet(chiave)) {
+                List<String> prima = getConfig().getStringList(chiave);
+                List<String> dopo = Aggiorna.righe(prima, chiave.startsWith("lobby."));
+                if (!dopo.equals(prima)) {
+                    getConfig().set(chiave, dopo);
+                    cambiato = true;
+                }
+            }
+        }
+        if (getConfig().isSet("lobby.scoreboard.titolo")
+                && Aggiorna.LOGO_PICCOLO.equals(getConfig().getString("lobby.scoreboard.titolo"))) {
+            getConfig().set("lobby.scoreboard.titolo", null);
+            cambiato = true;
+        }
+        if (getConfig().isSet("lobby.tablist.intestazione")
+                && getConfig().getStringList("lobby.tablist.intestazione").contains(Aggiorna.LOGO)) {
+            // torna quella del plugin, senza logo
+            getConfig().set("lobby.tablist.intestazione", null);
+            cambiato = true;
+        }
+        if (cambiato) {
+            saveConfig();
+        }
     }
 
     @Override
@@ -259,7 +293,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
     /** Tag del clan (WestClan), da mettere dopo il nome. */
     private static Component clan(Player p) {
         String tag = metadato(p, "westsmp_clan");
-        return tag == null ? Component.empty()
+        return tag == null || inLobby(p) ? Component.empty()
                 : Component.text(" [" + tag + "]", NamedTextColor.GRAY);
     }
 
@@ -301,7 +335,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
         if (p.getScoreboard() != scheda) {
             p.setScoreboard(scheda);
         }
-        aggiornaTaghette(scheda);
+        aggiornaTaghette(p, scheda);
         aggiornaSotto(p, scheda);
 
         Objective obiettivo = scheda.getObjective("west");
@@ -378,7 +412,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
     }
 
     /** Una squadra per giocatore: il nome della squadra decide l'ordine nella tab. */
-    private void aggiornaTaghette(Scoreboard scheda) {
+    private void aggiornaTaghette(Player chiGuarda, Scoreboard scheda) {
         if (!getConfig().getBoolean("taghette-sopra-la-testa", true)) {
             return;
         }
@@ -402,7 +436,8 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
             if (!taghetta.equals(squadra.prefix())) {
                 squadra.prefix(taghetta);
             }
-            Component tagClan = clan(altro);
+            // in lobby i clan non si vedono
+            Component tagClan = inLobby(chiGuarda) ? Component.empty() : clan(altro);
             if (!tagClan.equals(squadra.suffix())) {
                 squadra.suffix(tagClan);
             }

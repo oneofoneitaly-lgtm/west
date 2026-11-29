@@ -68,6 +68,11 @@ public final class WestHub extends WestPlugin {
         getServer().getPluginManager().registerEvents(new Gui.Gestore(this), this);
         getServer().getPluginManager().registerEvents(ingresso, this);
         getServer().getPluginManager().registerEvents(new Protezione(this), this);
+        Zaino zaino = new Zaino(this::inHub, () -> getConfig().getBoolean("inventario-separato"),
+                (p, chiave) -> invia(p, chiave), getLogger());
+        getServer().getPluginManager().registerEvents(zaino, this);
+        getServer().getScheduler().runTaskTimer(this,
+                () -> getServer().getOnlinePlayers().forEach(zaino::sistema), 10L, 10L);
         comandoGiocatore("lobby", (p, a) -> ingresso.comando(p), (s, a) -> List.of());
         comandoGiocatore("smp", (p, a) -> {
             if (inHub(p.getWorld())) {

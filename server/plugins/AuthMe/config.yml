@@ -2,6 +2,9 @@
 # al primo avvio AuthMe aggiunge da solo tutte le altre impostazioni.
 settings:
   messagesLanguage: it
+  # chi ha comprato Minecraft scrive /premium (dopo il login) e non mette più la password.
+  # Serve il plugin PacketEvents.
+  enablePremium: true
   sessions:
     # false = la password si chiede a ogni ingresso
     enabled: false
@@ -21,7 +24,7 @@ settings:
     maxRegPerIp: 3
     # i teletrasporti li fa WestHub (si entra in lobby)
     noTeleport: true
-    # richiede il plugin PacketEvents, che non serve
+    # in lobby non c'è niente da nascondere nell'inventario
     ProtectInventoryBeforeLogIn: false
   security:
     minPasswordLength: 6

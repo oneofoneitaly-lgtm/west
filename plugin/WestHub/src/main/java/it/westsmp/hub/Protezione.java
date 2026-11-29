@@ -33,8 +33,8 @@ import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.weather.WeatherChangeEvent;
 
 /**
- * Nella lobby d'ingresso non si tocca niente, non ci si fa male e non si usano oggetti:
- * l'inventario è quello dell'SMP e deve tornare identico. Costruisce solo chi ha
+ * Nella lobby d'ingresso non si tocca niente, non ci si fa male e non si usano oggetti
+ * (l'inventario dell'SMP lo mette da parte Zaino). Costruisce solo chi ha
  * westhub.costruisci ed è in creativa.
  */
 final class Protezione implements Listener {

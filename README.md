@@ -34,12 +34,12 @@ Questo aggiornamento rende il server aperto anche ai **non premium** (`online-mo
   ai giocatori, pensaci prima di procedere.
 - Chi registra per primo un nick ne diventa il proprietario: registra il tuo e quelli dello staff
   **prima** di dare l'IP a qualcuno.
-- Anche i premium usano la password.
+- All’inizio tutti usano la password; i premium poi la tolgono con `/premium` (vedi sotto).
 
 **Passi, a server spento**
 1. Fai una copia di tutta la cartella del server.
 2. In `plugins/` cancella tutti i vecchi `West*.jar` e `EssentialsXSpawn.jar`.
-3. Copia i nuovi jar, compresi `AuthMe.jar` e `SkinsRestorer.jar`.
+3. Copia i nuovi jar, compresi `AuthMe.jar`, `PacketEvents.jar` e `SkinsRestorer.jar`.
 4. Copia `plugins/AuthMe/config.yml` (nel pacchetto scaricato da GitHub c'è già).
 5. In `server.properties` metti `online-mode=false` e `enforce-secure-profile=false`. Fallo
    solo dopo aver messo AuthMe: senza, WestHub non fa entrare nessuno.
@@ -62,6 +62,20 @@ cambiati sono in `plugins/WestLobby/copia-prima-di-spawnsmp/`. La nuova lobby è
   vedono ovunque.
 - La mappa si costruisce da sola. `/westhub ricostruisci si` rimette a posto i blocchi del
   progetto. Per costruirci a mano serve la creativa e il permesso `westhub.costruisci`.
+- **Premium:** chi ha comprato Minecraft entra, fa il login e scrive `/premium`; dal rientro
+  successivo non mette più la password. `/freemium` torna alla password. Serve
+  `PacketEvents.jar`: senza, resta il login normale.
+- `/premium` va scritto **solo** da chi ha l'account comprato con quel nick: gli altri non
+  riuscirebbero più a entrare. Si rimedia dalla console con `authme freemium NOME`.
+- AuthMe già installato prima di questa funzione? In `plugins/AuthMe/config.yml` metti
+  `enablePremium: true` sotto `settings` e riavvia.
+- **Inventario:** in lobby è vuoto; entrando nell'SMP torna quello di prima. Premi e kit ricevuti
+  in lobby arrivano nell'SMP (se l'inventario è pieno aspettano). Quello preso in creativa in
+  lobby resta lì. Prima di togliere WestHub metti `inventario-separato: false` e lascia rientrare
+  i giocatori, altrimenti il loro inventario resta da parte.
+- **Entrate:** il messaggio "è entrato" in lobby si vede solo per VIP e staff, nell'SMP solo per i
+  VIP (creator compresi). Si cambia in `plugins/WestHub/config.yml` (`entrate-riservate`).
+- In lobby non si vedono i clan, né sopra la testa né nella tab.
 - Le skin si cambiano con `/skin` (SkinsRestorer).
 - Se dimentichi la password di un giocatore, dalla console: `authme password NOME NUOVA`.
 
@@ -336,7 +350,7 @@ Dopo un aggiornamento carica su GitHub il nuovo `WestSMP-Pack.zip`.
 
 ## Plugin base scaricati
 LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, LPC, PlaceholderAPI, WorldEdit,
-WorldGuard, CoreProtect, Chunky, ViaVersion, AuthMe (login) e SkinsRestorer (skin).
+WorldGuard, CoreProtect, Chunky, ViaVersion, AuthMe (login), PacketEvents (per `/premium`) e SkinsRestorer (skin).
 **Non installare EssentialsXSpawn:** il suo `/spawn` si scontra con quello di WestLobby.
 
 ## Prima di aprire il server

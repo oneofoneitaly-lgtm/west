@@ -33,7 +33,7 @@ scoreboard:
   righe:
     - "<dark_gray><strikethrough>                         "
     - "<white>\uE110</white> <gray>Nome: <white><giocatore>"
-    - "<white>\uE111</white> <gray>Rango: <rango>"
+    - "<white>\uE111</white> <gray>Rank: <rango>"
     - "<white>\uE112</white> <gray>Soldi: <green><soldi>"
     - " "
     - "<white>\uE113</white> <gray>Uccisioni: <white><uccisioni>"
@@ -70,13 +70,11 @@ lobby:
   # statistiche sotto il nome anche in lobby
   sotto-il-nome: false
   scoreboard:
-    titolo: "<white>\uE101"
+    titolo: "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient>"
     righe:
       - "<dark_gray><strikethrough>                         "
-      - "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient>"
-      - " "
       - "<white>\uE110</white> <gray>Nome: <white><giocatore>"
-      - "<white>\uE111</white> <gray>Rango: <rango>"
+      - "<white>\uE111</white> <gray>Rank: <rango>"
       - " "
       - "<white>\uE116</white> <gray>In lobby: <white><lobby>"
       - "<white>\uE113</white> <gray>In SMP: <green><smp>"
@@ -85,12 +83,9 @@ lobby:
       - "<dark_gray><strikethrough>                         "
   tablist:
     intestazione:
-      - "<white>\uE100"
       - " "
-      - " "
-      - " "
-      - " "
-      - "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient> <dark_gray>| <gray>Versione <versione>"
+      - "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient>"
+      - "<gray>Versione <versione>"
       - " "
     piede:
       - " "

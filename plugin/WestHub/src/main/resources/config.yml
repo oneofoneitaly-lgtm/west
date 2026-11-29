@@ -13,6 +13,13 @@ apri-menu-dopo-il-login: true
 attesa-secondi: 3
 # lobby e SMP hanno chat, annunci, entrate/uscite e morti separati
 chat-separata: true
+# in lobby l'inventario è vuoto e nell'SMP torna quello di prima
+inventario-separato: true
+# messaggio "è entrato": in lobby solo VIP e staff, nell'SMP (spawn) solo i VIP
+entrate-riservate: true
+# permesso che hanno i VIP (VIP, Westside, Infernal e creator) e quello dello staff
+permesso-vip: westlobby.volo
+permesso-staff: weststaff.usa
 # il personaggio dell'SMP al centro della piazza
 npc: true
 
@@ -86,6 +93,8 @@ messaggi:
   attesa: "<prefisso><gray>Vai in lobby tra <#ff9a3c><secondi>s<gray>, non muoverti!"
   annullato: "<prefisso><red>Teletrasporto annullato!"
   non-pronta: "<prefisso><red>La lobby non è ancora pronta."
+  oggetti-in-attesa: "<prefisso><yellow>Inventario pieno: <gray>gli oggetti ricevuti arrivano appena liberi spazio."
+  inventario-errore: "<prefisso><red>Non riesco a sistemare il tuo inventario: avvisa lo staff. <gray>Non è stato cancellato niente."
   comando-bloccato: "<prefisso><red>Questo comando si usa nell'SMP. <gray>Entra con <white>/smp"
   uso: "<prefisso><gray>Usa: <white>/westhub reload <gray>o <white>ricostruisci si"
   ricostruisci-conferma: "<prefisso><red>Rifà tutta la lobby d'ingresso. <gray>Conferma con <white>/westhub ricostruisci si"
