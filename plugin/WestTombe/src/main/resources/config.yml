@@ -20,7 +20,7 @@ messaggi:
   errore: "<prefisso><red>Errore nel salvataggio, avvisa lo staff."
   nessuna: "<prefisso><gray>Non hai nessuna tomba."
   titolo-elenco: "<prefisso><gray>Le tue tombe:"
-  voce: "  <#ff9a3c>▸ <white><x> <y> <z> <gray>(<mondo>) <dark_gray>- <minuti> min fa"
+  voce: "  <#ff9a3c><white><x> <y> <z> <gray>(<mondo>) <dark_gray>- <minuti> min fa"
   uso-recupera: "<prefisso><gray>Usa: <white>/tombe recupera NOME"
   giocatore-offline: "<prefisso><red>Quel giocatore non è online."
   senza-tombe: "<prefisso><red><giocatore> non ha tombe."

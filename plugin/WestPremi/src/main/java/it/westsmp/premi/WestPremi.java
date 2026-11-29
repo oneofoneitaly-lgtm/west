@@ -4,12 +4,10 @@ import it.westsmp.common.Cifre;
 import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
-import it.westsmp.common.Oggetti;
 import it.westsmp.common.Piazzati;
 import it.westsmp.common.Sfondo;
 import it.westsmp.common.WestPlugin;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.Statistic;
 import org.bukkit.World;
@@ -91,25 +89,29 @@ public final class WestPremi extends WestPlugin {
 
     private void premi(Player p) {
         Gui gui = Sfondo.menu(this, Sfondo.PREMI);
-        Sfondo.area(gui, 0, 0, 4, 3, Sfondo.invisibile(this, "<gold><bold>Premio giornaliero",
-                List.of("<gray>Un regalo ogni giorno", " ", "<yellow>▸ Clicca")),
+        Sfondo.area(gui, 0, 0, 5, 3, Sfondo.invisibile(this, "<gold><bold>Premio giornaliero",
+                List.of("<gray>Un regalo ogni giorno", " ", "<yellow>Clicca per aprire")),
                 clic -> giornaliero(clic.giocatore()));
-        scelta(gui, 5, 0, "<light_purple><bold>Casse", "<gray>Le chiavi e dove aprirle", "casse");
-        scelta(gui, 0, 3, "<aqua><bold>Kit", "<gray>I kit che puoi ritirare", "kit");
-        scelta(gui, 5, 3, "<yellow><bold>VIP", "<gray>I ranghi e cosa danno", "vip");
-        gui.metti(49, Oggetti.crea(this, Material.ARROW, "<yellow>Torna al pass"),
-                clic -> clic.giocatore().performCommand("pass"));
+        scelta(gui, 5, 0, 4, 3, "<light_purple><bold>Casse", "<gray>Le chiavi e dove aprirle", "casse");
+        scelta(gui, 0, 3, 5, 2, "<aqua><bold>Kit", "<gray>I kit che puoi ritirare", "kit");
+        scelta(gui, 5, 3, 4, 2, "<yellow><bold>VIP", "<gray>I ranghi e cosa danno", "vip");
+        indietro(gui, "<yellow>Torna al pass", clic -> clic.giocatore().performCommand("pass"));
         gui.apri(p);
     }
 
     /** Un pulsante grande che esegue un comando di un altro plugin. */
-    private void scelta(Gui gui, int colonna, int riga, String nome, String descrizione, String comando) {
-        // la freccia in basso al centro lascia libera la colonna 4
-        Sfondo.area(gui, colonna, riga, 4, riga == 0 ? 3 : 2,
-                Sfondo.invisibile(this, nome, List.of(descrizione, " ", "<yellow>▸ Clicca")), clic -> {
+    private void scelta(Gui gui, int colonna, int riga, int larghezza, int altezza, String nome,
+                        String descrizione, String comando) {
+        Sfondo.area(gui, colonna, riga, larghezza, altezza,
+                Sfondo.invisibile(this, nome, List.of(descrizione, " ", "<yellow>Clicca per aprire")), clic -> {
                     clic.giocatore().closeInventory();
                     clic.giocatore().performCommand(comando);
                 });
+    }
+
+    /** Il tasto "indietro" disegnato in basso al centro. */
+    private void indietro(Gui gui, String nome, Consumer<Gui.Clic> azione) {
+        Sfondo.area(gui, 3, 5, 3, 1, Sfondo.invisibile(this, nome, List.of()), azione);
     }
 
     // ---------------- premio giornaliero ----------------
@@ -131,25 +133,27 @@ public final class WestPremi extends WestPlugin {
             String config = "giornaliero.giorni." + giorni.get(i) + ".";
             boolean preso = i < posizione || (i == posizione && ritirato);
             boolean disponibile = i == posizione && !ritirato;
-            Material icona = Material.matchMaterial(getConfig().getString(config + "icona", "CHEST"));
-            Material mostrata = preso ? Material.LIME_DYE : icona == null ? Material.CHEST : icona;
             String nome = "<yellow><bold>Giorno " + (i + 1);
             List<String> righe = List.of("<gray>Premio: " + getConfig().getString(config + "premio", "-"), " ",
-                    preso ? "<green>✔ Ritirato" : disponibile ? "<yellow>▸ Clicca per ritirare" : "<red>Non ancora");
+                    preso ? "<green>Ritirato" : disponibile ? "<yellow>Clicca per ritirare" : "<red>Non ancora");
             // la scheda disegnata nella pack: tre slot in colonna, l'icona in mezzo
             Consumer<Gui.Clic> azione = disponibile ? clic -> ritira(clic.giocatore()) : null;
             Sfondo.area(gui, 1 + i, 1, 1, 3, Sfondo.invisibile(this, nome, righe), azione);
-            var voce = Oggetti.crea(this, new ItemStack(mostrata), nome, righe);
+            var voce = Sfondo.icona(this, preso ? "icona_spunta"
+                    : disponibile ? "icona_regalo" : "icona_regalo_chiuso", nome, righe);
             if (azione != null) {
                 gui.metti(19 + i, voce, azione);
             } else {
                 gui.metti(19 + i, voce);
             }
         }
-        gui.metti(40, Oggetti.crea(this, Material.BLAZE_POWDER, "<gold><bold>Giorni di fila: " + (ritirato ? serie : serie - 1),
-                "<gray>Se salti un giorno si ricomincia"));
-        gui.metti(49, Oggetti.crea(this, Material.ARROW, "<yellow>Torna ai premi"),
-                clic -> premi(clic.giocatore()));
+        int fila = Math.max(0, ritirato ? serie : serie - 1);
+        ItemStack fiamma = Sfondo.icona(this, "icona_fiamma", "<gold><bold>Giorni di fila: " + fila,
+                List.of("<gray>Se salti un giorno si ricomincia"));
+        // il numero sull'icona è la serie
+        fiamma.setAmount(Math.max(1, Math.min(64, fila)));
+        gui.metti(40, fiamma);
+        indietro(gui, "<yellow>Torna ai premi", clic -> premi(clic.giocatore()));
         gui.apri(p);
     }
 

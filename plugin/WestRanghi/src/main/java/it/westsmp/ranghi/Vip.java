@@ -2,9 +2,7 @@ package it.westsmp.ranghi;
 
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
-import it.westsmp.common.Ologrammi;
 import it.westsmp.common.Sfondo;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -32,8 +30,10 @@ final class Vip {
 
     /** nell'ordine delle tre colonne disegnate nella resource pack */
     static final String[] PACCHETTI = {"vip", "westside", "infernal"};
-    /** il cartellone è largo 8 blocchi e alto 5 */
-    private static final float GRANDEZZA = 8f;
+    /** il modello della pack è 15/16 x 9/16: ingrandito di 16 fa 15 blocchi per 9 */
+    private static final float GRANDEZZA = 16f;
+    /** la versione delle coordinate salvate: la 2 è quella del tabellone grande */
+    private static final int VERSIONE = 2;
 
     private final WestRanghi plugin;
     private final Dati dati;
@@ -43,6 +43,28 @@ final class Vip {
     Vip(WestRanghi plugin) {
         this.plugin = plugin;
         this.dati = Dati.apri(new File(plugin.getDataFolder(), "vip.yml"));
+        aggiorna();
+    }
+
+    /** I cartelloni messi quando erano alti 5 blocchi vanno alzati, o finirebbero nel pavimento. */
+    private void aggiorna() {
+        ConfigurationSection s = dati.yml().getConfigurationSection("cartelloni");
+        if (s == null) {
+            return;
+        }
+        for (String id : s.getKeys(false)) {
+            String base = "cartelloni." + id + ".";
+            if (dati.yml().getInt(base + "versione", 1) >= VERSIONE) {
+                continue;
+            }
+            dati.yml().set(base + "y", dati.yml().getDouble(base + "y") + 1.5);
+            // quello della lobby si centra sulla nuova parete
+            if (id.startsWith("f_")) {
+                dati.yml().set(base + "z", dati.yml().getDouble(base + "z") + 0.5);
+            }
+            dati.yml().set(base + "versione", VERSIONE);
+            dati.salva();
+        }
     }
 
     private String voce(String pacchetto, String campo, String altrimenti) {
@@ -64,10 +86,10 @@ final class Vip {
             righe.add("<white>Prezzo: <gold><bold>" + voce(id, "prezzo", "?"));
             righe.add(" ");
             for (String v : vantaggi(id)) {
-                righe.add("<gray>▪ <white>" + v);
+                righe.add("<white>" + v);
             }
             righe.add(" ");
-            righe.add(suo ? "<green>✔ Ce l'hai già" : "<yellow>▸ Clicca per comprarlo");
+            righe.add(suo ? "<green>Ce l'hai già" : "<yellow>Clicca per comprarlo");
             ItemStack scheda = Sfondo.invisibile(plugin,
                     "<" + voce(id, "colore", "#ffffff") + "><bold>" + voce(id, "nome", id), righe);
             Sfondo.area(gui, i * 3, 0, 3, Sfondo.RIGHE, scheda, clic -> compra(clic.giocatore(), id));
@@ -110,12 +132,12 @@ final class Vip {
             }
             plugin.invia(sender, "vip-uso");
         } else if (azione.equals("crea") && args.length == 2 && sender instanceof Player p) {
-            // cinque blocchi davanti, girato verso chi lo crea (a quarti di giro)
+            // dieci blocchi davanti, girato verso chi lo crea (a quarti di giro)
             Location l = p.getLocation();
             float guarda = Math.floorMod(Math.round(l.getYaw() / 90f) * 90, 360);
             double radianti = Math.toRadians(guarda);
-            Location centro = new Location(l.getWorld(), l.getX() - Math.sin(radianti) * 5, l.getY() + 3,
-                    l.getZ() + Math.cos(radianti) * 5, guarda + 180f, 0f);
+            Location centro = new Location(l.getWorld(), l.getX() - Math.sin(radianti) * 10, l.getY() + 4.5,
+                    l.getZ() + Math.cos(radianti) * 10, guarda + 180f, 0f);
             salva("c" + System.currentTimeMillis(), centro);
             plugin.invia(p, "vip-cartellone-creato");
         } else if (azione.equals("rimuovi") && sender instanceof Player p) {
@@ -124,7 +146,7 @@ final class Vip {
                 for (String id : new ArrayList<>(s.getKeys(false))) {
                     Location l = posto(id);
                     if (l != null && l.getWorld().equals(p.getWorld())
-                            && l.distanceSquared(p.getLocation()) <= 100) {
+                            && l.distanceSquared(p.getLocation()) <= 256) {
                         dati.yml().set("cartelloni." + id, null);
                         dati.salva();
                         togli(id);
@@ -146,6 +168,7 @@ final class Vip {
         dati.yml().set(base + "y", l.getY());
         dati.yml().set(base + "z", l.getZ());
         dati.yml().set(base + "yaw", (double) l.getYaw());
+        dati.yml().set(base + "versione", VERSIONE);
         dati.salva();
         togli(id);
         cura();
@@ -192,46 +215,22 @@ final class Vip {
         }
     }
 
-    /** Lo sfondo è un modello della pack; nomi, prezzi e vantaggi sono scritte prese dal config. */
+    /** Il manifesto (ranghi, prezzi e vantaggi) è tutto disegnato nel modello della pack. */
     private List<Entity> disegna(Location centro) {
-        List<Entity> parti = new ArrayList<>();
         ItemStack foglio = new ItemStack(Material.PAPER);
         ItemMeta meta = foglio.getItemMeta();
         meta.setItemModel(NamespacedKey.fromString("westsmp:cartellone_vip"));
         foglio.setItemMeta(meta);
-        parti.add(centro.getWorld().spawn(centro, ItemDisplay.class, d -> {
+        return List.of(centro.getWorld().spawn(centro, ItemDisplay.class, d -> {
             d.setPersistent(false);
             d.setItemStack(foglio);
             d.setRotation(centro.getYaw(), 0f);
             d.setBrightness(new Display.Brightness(15, 15));
+            // visibile anche da lontano, come un cartellone vero
+            d.setViewRange(2f);
             Transformation forma = d.getTransformation();
             forma.getScale().set(GRANDEZZA, GRANDEZZA, GRANDEZZA);
             d.setTransformation(forma);
         }));
-        double radianti = Math.toRadians(centro.getYaw());
-        double destraX = Math.cos(radianti);
-        double destraZ = Math.sin(radianti);
-        for (int i = 0; i < PACCHETTI.length; i++) {
-            String id = PACCHETTI[i];
-            double lato = (i - 1) * GRANDEZZA / 3.0;
-            // un filo davanti allo sfondo
-            Location colonna = centro.clone().add(destraX * lato - Math.sin(radianti) * 0.1, 0,
-                    destraZ * lato + Math.cos(radianti) * 0.1);
-            Component titolo = plugin.scritta("<" + voce(id, "colore", "#ffffff") + "><bold>" + voce(id, "nome", id)
-                    + "</bold><newline><white><bold>" + voce(id, "prezzo", "?"));
-            parti.add(Ologrammi.crea(colonna.clone().add(0, -0.25, 0), 1.4f, titolo));
-            Component elenco = null;
-            for (String v : vantaggi(id)) {
-                Component riga = plugin.scritta("<" + voce(id, "colore", "#ffffff") + ">▪ <white><testo>",
-                        WestRanghi.val("testo", v));
-                elenco = elenco == null ? riga : elenco.append(Component.newline()).append(riga);
-            }
-            if (elenco != null) {
-                float piccolo = 0.62f;
-                double alto = vantaggi(id).size() * 0.25 * piccolo;
-                parti.add(Ologrammi.crea(colonna.clone().add(0, -0.35 - alto, 0), piccolo, elenco));
-            }
-        }
-        return parti;
     }
 }

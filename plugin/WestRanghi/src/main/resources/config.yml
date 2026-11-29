@@ -1,5 +1,5 @@
 # WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
-versione: 5
+versione: 6
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -248,9 +248,9 @@ ranghi:
       - "*"
       - "weststaff.livello.9"
 
-# ---------------- negozio VIP: /vip e cartellone allo spawn ----------------
-# Qui cambi testi e prezzi del cartellone. Il disegno del menu /vip ha i prezzi
-# stampati: se li cambi, rigenera la pack con python strumenti/genera_pack.py
+# ---------------- negozio VIP: /vip e cartellone in lobby ----------------
+# Nomi, prezzi e vantaggi sono disegnati nel tabellone e nel menu /vip: se li cambi
+# qui, rigenera la pack con python strumenti/genera_pack.py e ricaricala sul server
 vip:
   # link del tuo negozio (https://...). Vuoto = si compra aprendo un ticket sul Discord
   store: ""
@@ -266,7 +266,7 @@ vip:
         - "5 case con /sethome"
         - "5 claim, 20.000 blocchi"
         - "3 lavori e 10 aste"
-        - "Fly nello spawn"
+        - "Fly in lobby"
         - "/enderchest /back /hat"
         - "Pass premium incluso"
     westside:
@@ -314,6 +314,6 @@ messaggi:
   vip-senza-store: "<prefisso><gray>Per comprarlo apri un ticket sul nostro Discord: <white>/discord"
   vip-cartellone-creato: "<prefisso><green>Cartellone VIP creato."
   vip-cartellone-rimosso: "<prefisso><gray>Cartellone VIP rimosso."
-  vip-nessun-cartellone: "<prefisso><red>Nessun cartellone entro 10 blocchi."
+  vip-nessun-cartellone: "<prefisso><red>Nessun cartellone entro 16 blocchi."
   vip-uso: "<prefisso><gray>Usa: <white>/westvip cartellone crea <gray>o <white>rimuovi"
   pack-errore: "<prefisso><red>Non riesco a scaricare la resource pack, controlla il link in config.yml."

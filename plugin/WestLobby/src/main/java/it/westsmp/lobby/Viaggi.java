@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Entrata in lobby, /lobby e portale per tornare nell'SMP dov'eri. */
+/** Entrata in lobby, /lobby e portale: porta sempre nel mondo SMP, dove eri rimasto. */
 final class Viaggi implements Listener {
 
     private final WestLobby plugin;
@@ -103,6 +103,17 @@ final class Viaggi implements Listener {
         return testo == null ? 0 : Float.parseFloat(testo.substring(testo.lastIndexOf(';') + 1));
     }
 
+    /** Il mondo SMP con il suo Nether e il suo End: risorse, arene e altri mondi non contano. */
+    private boolean mondoSmp(World mondo) {
+        World gioco = plugin.gioco();
+        if (mondo == null || gioco == null) {
+            return false;
+        }
+        String nome = mondo.getName();
+        return mondo.equals(gioco) || nome.equals(gioco.getName() + "_nether")
+                || nome.equals(gioco.getName() + "_the_end");
+    }
+
     private static boolean spazio(Location l) {
         Block piedi = l.getBlock();
         Block testa = piedi.getRelative(0, 1, 0);
@@ -136,11 +147,14 @@ final class Viaggi implements Listener {
             return;
         }
         Location salvato = leggi(p);
+        if (salvato != null && !mondoSmp(salvato.getWorld())) {
+            salvato = null;
+        }
         float caduta = salvato == null ? 0 : caduta(p);
         Location meta = salvato;
         if (meta == null) {
             Location letto = p.getRespawnLocation();
-            meta = letto != null && !letto.getWorld().equals(plugin.lobby()) ? letto
+            meta = letto != null && mondoSmp(letto.getWorld()) ? letto
                     : gioco.getSpawnLocation().add(0.5, 0, 0.5);
         }
         Location scelta = meta;
@@ -166,9 +180,8 @@ final class Viaggi implements Listener {
     public void teletrasporto(PlayerTeleportEvent event) {
         World lobby = plugin.lobby();
         Location da = event.getFrom();
-        // dalle arene non si "torna": il portale riporta al punto di prima
-        if (lobby == null || da.getWorld().equals(lobby) || !event.getTo().getWorld().equals(lobby)
-                || da.getWorld().getName().equals("westsmp_arene")) {
+        // si ricorda solo il punto lasciato nell'SMP: da arene e mondo risorse resta quello di prima
+        if (lobby == null || !event.getTo().getWorld().equals(lobby) || !mondoSmp(da.getWorld())) {
             return;
         }
         event.getPlayer().getPersistentDataContainer().set(ritorno, PersistentDataType.STRING,

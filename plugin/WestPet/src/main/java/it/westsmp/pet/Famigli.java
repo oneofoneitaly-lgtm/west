@@ -222,7 +222,7 @@ final class Famigli implements Listener {
             boolean mio = miei.contains(tipo);
             double prezzo = tipi.getDouble(tipo + ".prezzo");
             String stato = tipo.equals(attivo) ? "<green>Con te adesso"
-                    : mio ? "<yellow>▸ Clicca per chiamarlo" : "<yellow>▸ Clicca per comprarlo";
+                    : mio ? "<yellow>Clicca per chiamarlo" : "<yellow>Clicca per comprarlo";
             gui.metti(slot, Oggetti.crea(plugin, icona == null ? Material.LEAD : icona,
                     "<gold><bold>" + tipi.getString(tipo + ".nome", tipo),
                     mio ? "<gray>Già tuo" : "<gray>Prezzo: <gold>" + Cifre.soldi(prezzo), " ", stato),

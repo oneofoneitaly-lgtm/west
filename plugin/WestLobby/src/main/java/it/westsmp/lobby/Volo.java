@@ -1,10 +1,8 @@
 package it.westsmp.lobby;
 
-import it.westsmp.common.Dati;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
-import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -26,7 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * /fly per VIP e creator: vale in tutta la lobby e intorno allo spawn dell'SMP.
+ * /fly per VIP e creator: vale solo in lobby, mai nel mondo SMP.
  * Tocca solo il volo dato da questo comando, mai quello di creativa o staff.
  */
 final class Volo implements Listener {
@@ -34,45 +32,18 @@ final class Volo implements Listener {
     private static final long PROTEZIONE_CADUTA = 20_000L;
 
     private final WestLobby plugin;
-    private final Dati dati;
     /** rimane sul giocatore: dopo un crash il volo va tolto al rientro */
     private final NamespacedKey segno;
     private final Set<UUID> inVolo = new HashSet<>();
     private final Map<UUID, Long> paracadute = new HashMap<>();
 
-    Volo(WestLobby plugin, Dati dati) {
+    Volo(WestLobby plugin) {
         this.plugin = plugin;
-        this.dati = dati;
         this.segno = new NamespacedKey(plugin, "volo");
     }
 
-    /** Centro della zona nel mondo di gioco: quello scelto dallo staff o lo spawn del mondo. */
-    private Location centro() {
-        World gioco = plugin.gioco();
-        if (gioco == null) {
-            return null;
-        }
-        if (dati.yml().contains("volo.x")) {
-            return new Location(gioco, dati.yml().getDouble("volo.x"), 0, dati.yml().getDouble("volo.z"));
-        }
-        return gioco.getSpawnLocation();
-    }
-
-    private int raggio() {
-        return plugin.getConfig().getInt("volo.raggio-spawn", 60);
-    }
-
-    static boolean dentro(double dx, double dz, int raggio) {
-        return raggio > 0 && dx * dx + dz * dz <= (double) raggio * raggio;
-    }
-
     private boolean zona(Location l) {
-        if (l.getWorld().equals(plugin.lobby())) {
-            return true;
-        }
-        Location centro = centro();
-        return centro != null && l.getWorld().equals(centro.getWorld())
-                && dentro(l.getX() - centro.getX(), l.getZ() - centro.getZ(), raggio());
+        return l.getWorld().equals(plugin.lobby());
     }
 
     private static boolean libero(Player p) {
@@ -103,15 +74,6 @@ final class Volo implements Listener {
             p.setAllowFlight(true);
             plugin.invia(p, "volo-acceso");
         }
-    }
-
-    /** Imposta il centro della zona dove si trova lo staff. */
-    void impostaCentro(Location l, int raggio) {
-        dati.yml().set("volo.x", l.getX());
-        dati.yml().set("volo.z", l.getZ());
-        dati.salva();
-        plugin.getConfig().set("volo.raggio-spawn", raggio);
-        plugin.saveConfig();
     }
 
     private void dimentica(Player p) {

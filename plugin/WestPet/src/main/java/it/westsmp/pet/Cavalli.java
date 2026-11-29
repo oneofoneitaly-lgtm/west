@@ -190,12 +190,12 @@ final class Cavalli implements Listener {
             double prezzo = plugin.getConfig().getDouble("cavallo.prezzo", 8000);
             gui.metti(13, Oggetti.crea(plugin, Material.SADDLE, "<gold><bold>Compra il cavallo",
                     "<gray>Si compra una volta sola,", "<gray>poi lo chiami con <white>/cavallo", " ",
-                    "<gray>Prezzo: <gold>" + Cifre.soldi(prezzo), "<yellow>▸ Clicca"),
+                    "<gray>Prezzo: <gold>" + Cifre.soldi(prezzo), "<yellow>Clicca per aprire"),
                     clic -> compra(clic.giocatore(), "il cavallo", prezzo, -1));
             gui.apri(p);
             return;
         }
-        gui.metti(11, Oggetti.crea(plugin, Material.SADDLE, "<gold><bold>Chiama il cavallo", "<yellow>▸ Clicca"),
+        gui.metti(11, Oggetti.crea(plugin, Material.SADDLE, "<gold><bold>Chiama il cavallo", "<yellow>Clicca per aprire"),
                 clic -> {
                     clic.giocatore().closeInventory();
                     chiama(clic.giocatore());
@@ -206,7 +206,7 @@ final class Cavalli implements Listener {
         righe.add("<gray>Livello <white>" + livello + "<gray>/" + prezzi.size());
         if (livello < prezzi.size()) {
             righe.add("<gray>Prezzo: <gold>" + Cifre.soldi(prezzi.get(livello)));
-            righe.add("<yellow>▸ Clicca per migliorare");
+            righe.add("<yellow>Clicca per migliorare");
             gui.metti(15, Oggetti.crea(plugin, new ItemStack(Material.GOLDEN_CARROT), "<aqua><bold>Velocità",
                     righe), clic -> compra(clic.giocatore(), "più velocità", prezzi.get(livello), livello + 1));
         } else {

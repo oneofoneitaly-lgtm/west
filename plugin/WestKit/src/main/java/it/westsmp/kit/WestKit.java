@@ -321,10 +321,10 @@ public final class WestKit extends WestPlugin implements Listener {
         }
         righe.add(" ");
         if (prendibile) {
-            righe.add("<yellow>▸ Clicca per ritirare");
-            righe.add("<gray>▸ Tasto destro: cosa contiene");
+            righe.add("<yellow>Clicca per ritirare");
+            righe.add("<gray>Tasto destro: cosa contiene");
         } else {
-            righe.add("<yellow>▸ Clicca per vedere cosa contiene");
+            righe.add("<yellow>Clicca per vedere cosa contiene");
         }
         boolean ritirabile = prendibile;
         ItemStack bottone = Oggetti.crea(this, new ItemStack(icona(id)), nome(id), righe);

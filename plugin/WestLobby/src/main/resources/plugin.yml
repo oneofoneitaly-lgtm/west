@@ -12,7 +12,7 @@ commands:
     aliases: [hub]
     permission: westlobby.usa
   fly:
-    description: Vola in lobby e allo spawn (VIP e creator)
+    description: Vola in lobby (VIP e creator)
     aliases: [volo]
   westlobby:
     description: Gestisce la lobby
@@ -27,7 +27,7 @@ permissions:
   westlobby.subito:
     default: op
   westlobby.volo:
-    description: Può usare /fly in lobby e allo spawn
+    description: Può usare /fly in lobby
     default: op
   westlobby.volo.ovunque:
     description: Può usare /fly dappertutto

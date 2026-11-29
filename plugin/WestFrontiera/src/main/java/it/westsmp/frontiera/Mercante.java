@@ -207,7 +207,7 @@ final class Mercante implements Listener {
                     plugin.getConfig().getString(base + "nome", chiave), List.of(
                             "<gray>Prezzo: <gold>" + Cifre.soldi(plugin.getConfig().getDouble(base + "prezzo")),
                             "<gray>Rimasti: <white>" + voce.getValue(),
-                            "<dark_gray>Uno a testa per visita", " ", "<yellow>▸ Clicca per comprare")),
+                            "<dark_gray>Uno a testa per visita", " ", "<yellow>Clicca per comprare")),
                     clic -> compra(clic.giocatore(), chiave));
         }
         gui.apri(p);

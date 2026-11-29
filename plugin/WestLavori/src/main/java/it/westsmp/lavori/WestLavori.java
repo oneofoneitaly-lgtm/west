@@ -136,7 +136,7 @@ public final class WestLavori extends WestPlugin implements Listener {
                     "<gray>Bonus paga: <green>+"
                             + (int) ((liv[0] - 1) * getConfig().getDouble("bonus-per-livello", 2)) + "%",
                     " ",
-                    attivo ? "<green>✔ Attivo <gray>(clicca per lasciare)" : "<yellow>▸ Clicca per iniziare"),
+                    attivo ? "<green>Attivo <gray>(clicca per lasciare)" : "<yellow>Clicca per iniziare"),
                     clic -> {
                         cambia(clic.giocatore(), chiave);
                         disegna(gui, clic.giocatore());

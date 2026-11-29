@@ -12,7 +12,7 @@ cartello:
   grandezza: 1.0
   righe:
     - "<#ff9a3c><bold><nome>"
-    - "<#ff9a3c>▪ <white>Clicca npc <#ff9a3c>▪"
+    - "<white>Clicca npc"
 
 npc:
   negozio:

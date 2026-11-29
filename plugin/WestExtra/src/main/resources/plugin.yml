@@ -1,0 +1,34 @@
+name: WestExtra
+version: '${version}'
+main: it.westsmp.extra.WestExtra
+api-version: '1.21'
+description: Banca, sedie, teste, vita dei mostri, bottiglie e booster per WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, LPC]
+commands:
+  banca:
+    description: Il tuo conto in banca
+    aliases: [bank]
+    permission: westextra.usa
+  siediti:
+    description: Siediti per terra
+    aliases: [sit, siedi]
+    permission: westextra.usa
+  danni:
+    description: Accende o spegne i numeri dei danni
+    permission: westextra.usa
+  bottiglia:
+    description: Metti i tuoi livelli in una bottiglia
+    aliases: [xpbottle]
+    permission: westextra.usa
+  booster:
+    description: Esperienza doppia per tutti
+    permission: westextra.usa
+  westextra:
+    description: Ricarica il plugin
+    permission: westextra.admin
+permissions:
+  westextra.usa:
+    default: true
+  westextra.admin:
+    default: op

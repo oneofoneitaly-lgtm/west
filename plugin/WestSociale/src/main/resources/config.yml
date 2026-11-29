@@ -1,0 +1,52 @@
+# WestSociale - dopo le modifiche: /westsociale reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+profilo:
+  # accovacciato + clic destro su un giocatore apre il suo profilo
+  clic-accovacciato: true
+amici:
+  massimi: 30
+pacchi:
+  # quanti pacchi può avere in attesa una persona
+  massimi: 18
+  attesa-secondi: 10
+mostra:
+  attesa-secondi: 15
+
+messaggi:
+  mai-visto: "<prefisso><red><giocatore> non è mai entrato sul server."
+  non-connesso: "<prefisso><red><giocatore> non è connesso."
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, operazione annullata."
+  mano-vuota: "<prefisso><red>Tieni in mano un oggetto."
+  mostra: "<prefisso><white><giocatore> <gray>mostra <white><oggetto> <gray>x<quanti>"
+  mostra-muto: "<prefisso><red>Non puoi farlo mentre sei muto."
+  mostra-attendi: "<prefisso><red>Aspetta ancora <white><secondi>s<red>."
+  amico-uso: "<prefisso><gray>Usa: <white>/amico aggiungi NOME<gray>, <white>accetta NOME<gray>, <white>rimuovi NOME <gray>o <white>lista"
+  amico-te-stesso: "<prefisso><red>Sei già il tuo migliore amico."
+  amico-gia: "<prefisso><yellow><giocatore> è già tuo amico."
+  amico-gia-chiesto: "<prefisso><yellow>Hai già mandato la richiesta a <giocatore>."
+  amico-chiesto: "<prefisso><green>Richiesta inviata a <white><giocatore><green>."
+  amico-richiesta: "<prefisso><white><giocatore> <gray>vuole essere tuo amico. Scrivi <white>/amico accetta <giocatore>"
+  amico-nessuna-richiesta: "<prefisso><red>Nessuna richiesta valida da <giocatore>."
+  amico-nuovo: "<prefisso><green>Tu e <white><giocatore> <green>ora siete amici."
+  amico-rimosso: "<prefisso><gray><giocatore> non è più tra i tuoi amici."
+  amico-non-in-lista: "<prefisso><red><giocatore> non è tra i tuoi amici."
+  amici-pieni: "<prefisso><red>Una delle due liste di amici è piena."
+  amici-vuoti: "<prefisso><gray>Non hai ancora amici in lista: <white>/amico aggiungi NOME"
+  amici-titolo: "<prefisso><gold>I tuoi amici: <white><numero>"
+  amico-online: "<green><giocatore> <dark_gray>- <gray>connesso (<mondo>)"
+  amico-offline: "<gray><giocatore> <dark_gray>- non connesso"
+  amico-entrato: "<prefisso><gray>Il tuo amico <white><giocatore> <gray>è entrato."
+  amico-uscito: "<prefisso><gray>Il tuo amico <white><giocatore> <gray>è uscito."
+  pacco-uso: "<prefisso><gray>Usa: <white>/pacco NOME <gray>con l'oggetto in mano, o <white>/pacco ritira <gray>(in arrivo: <numero>)"
+  pacco-non-qui: "<prefisso><red>Qui non puoi usare i pacchi."
+  pacco-te-stesso: "<prefisso><red>Non puoi spedire a te stesso."
+  pacco-attendi: "<prefisso><red>Aspetta ancora <white><secondi>s <red>prima di spedire."
+  pacco-pieno: "<prefisso><red><giocatore> ha troppi pacchi in attesa."
+  pacco-spedito: "<prefisso><green>Pacco spedito a <white><giocatore> <gray>(<quanti> oggetti)<green>."
+  pacco-arrivato: "<prefisso><yellow>Hai <white><numero> <yellow>pacchi: scrivi <white>/pacco ritira"
+  pacco-nessuno: "<prefisso><gray>Non hai pacchi da ritirare."
+  pacco-inventario-pieno: "<prefisso><yellow>Inventario pieno: libera spazio e ripeti il comando."
+  pacco-ritirato: "<prefisso><green>Ritirato il pacco di <white><giocatore> <gray>(<quanti> oggetti)<green>."

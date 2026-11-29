@@ -1,0 +1,31 @@
+name: WestSociale
+version: '${version}'
+main: it.westsmp.sociale.WestSociale
+api-version: '1.21'
+description: Profili, amici, pacchi e oggetti in chat per WestSMP
+authors: [Adryh01]
+softdepend: [Vault, Essentials, LPC]
+commands:
+  profilo:
+    description: Statistiche di un giocatore
+    aliases: [profile, stats]
+    permission: westsociale.usa
+  amico:
+    description: Lista amici
+    aliases: [amici]
+    permission: westsociale.usa
+  pacco:
+    description: Spedisci l'oggetto che hai in mano
+    aliases: [pacchi]
+    permission: westsociale.usa
+  mostra:
+    description: Mostra in chat l'oggetto che hai in mano
+    permission: westsociale.usa
+  westsociale:
+    description: Ricarica il plugin
+    permission: westsociale.admin
+permissions:
+  westsociale.usa:
+    default: true
+  westsociale.admin:
+    default: op

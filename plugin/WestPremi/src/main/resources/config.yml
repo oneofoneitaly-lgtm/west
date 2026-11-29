@@ -7,31 +7,24 @@ prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>
 giornaliero:
   giorni:
     giorno1:
-      icona: GOLD_NUGGET
       premio: "<gold>500$"
       comandi: ["eco give {player} 500"]
     giorno2:
-      icona: COOKED_BEEF
       premio: "<white>16 bistecche"
       comandi: ["give {player} cooked_beef 16", "eco give {player} 500"]
     giorno3:
-      icona: TRIPWIRE_HOOK
       premio: "<white>1 chiave comune"
       comandi: ["chiave dai {player} comune 1"]
     giorno4:
-      icona: GOLD_INGOT
       premio: "<gold>1.500$"
       comandi: ["eco give {player} 1500"]
     giorno5:
-      icona: DIAMOND
       premio: "<aqua>3 diamanti"
       comandi: ["give {player} diamond 3"]
     giorno6:
-      icona: EMERALD
       premio: "<gold>2.500$"
       comandi: ["eco give {player} 2500"]
     giorno7:
-      icona: NETHER_STAR
       premio: "<aqua>1 chiave rara"
       comandi: ["chiave dai {player} raro 1"]
 

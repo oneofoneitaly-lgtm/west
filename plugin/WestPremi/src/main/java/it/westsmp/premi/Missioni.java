@@ -1,7 +1,6 @@
 package it.westsmp.premi;
 
 import it.westsmp.common.Gui;
-import it.westsmp.common.Oggetti;
 import it.westsmp.common.Piazzati;
 import it.westsmp.common.Sfondo;
 import org.bukkit.GameMode;
@@ -28,6 +27,9 @@ import java.util.List;
 
 /** /missioni: obiettivi giornalieri e settimanali. */
 final class Missioni implements Listener {
+
+    /** le azioni che nella pack hanno la loro icona */
+    private static final List<String> ICONE = List.of("rompi", "raccogli", "uccidi", "pesca", "minuti");
 
     private final WestPremi plugin;
 
@@ -92,7 +94,7 @@ final class Missioni implements Listener {
         // le fasce disegnate stanno sulle righe 0 e 3, le schede sulle righe 1 e 4
         riga(gui, p, "giornaliere", 9);
         riga(gui, p, "settimanali", 36);
-        gui.metti(49, Oggetti.crea(plugin, Material.ARROW, "<yellow>Torna al pass"),
+        gui.metti(49, Sfondo.invisibile(plugin, "<yellow>Torna al pass", List.of()),
                 clic -> clic.giocatore().performCommand("pass"));
         gui.apri(p);
     }
@@ -109,14 +111,16 @@ final class Missioni implements Listener {
             String nome = plugin.getConfig().getString(config + "nome", id);
             List<String> righe = List.of("<gray>Progresso: <white>" + fatto + "/" + richiesto,
                     "<gray>Premio: " + plugin.getConfig().getString(config + "premio", "-"),
-                    " ", finita ? "<green>✔ Completata" : "<yellow>In corso");
+                    " ", finita ? "<green>Completata" : "<yellow>In corso");
             int posto = inizio + i * 2 + (i > 1 ? 1 : 0);
             ItemStack scheda = Sfondo.invisibile(plugin, nome, righe);
             for (int slot : new int[]{posto, posto + 1, posto + 9, posto + 10}) {
                 gui.metti(slot, scheda);
             }
-            gui.metti(posto, Oggetti.crea(plugin, new ItemStack(finita ? Material.LIME_DYE : Material.PAPER),
-                    nome, righe));
+            String azione = plugin.getConfig().getString(config + "azione", "");
+            // l'icona è grande quanto la scheda: dice che tipo di missione è
+            gui.metti(posto, Sfondo.icona(plugin, "missione_"
+                    + (finita ? "fatta" : ICONE.contains(azione) ? azione : "minuti"), nome, righe));
         }
     }
 

@@ -1,6 +1,5 @@
 package it.westsmp.lobby;
 
-import it.westsmp.common.Cifre;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Ologrammi;
 import it.westsmp.common.WestPlugin;
@@ -67,14 +66,14 @@ public final class WestLobby extends WestPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(viaggi, this);
         getServer().getPluginManager().registerEvents(new Protezione(this), this);
-        volo = new Volo(this, dati);
+        volo = new Volo(this);
         getServer().getPluginManager().registerEvents(volo, this);
         getServer().getScheduler().runTaskTimer(this, volo::controlla, 20L, 5L);
         comandoGiocatore("fly", (p, a) -> volo.comando(p), (s, a) -> List.of());
         comandoGiocatore("lobby", (p, a) -> viaggi.comando(p), (s, a) -> List.of());
         comando("westlobby", this::amministra, (s, a) -> {
             if (a.length == 1) {
-                return List.of("reload", "ricostruisci", "scritta", "spawnvolo");
+                return List.of("reload", "ricostruisci", "scritta");
             }
             if (!a[0].equalsIgnoreCase("scritta")) {
                 return List.of();
@@ -118,8 +117,10 @@ public final class WestLobby extends WestPlugin implements Listener {
         return lobby;
     }
 
+    /** Il mondo SMP del config; se quel nome non esiste, il mondo principale del server. */
     World gioco() {
-        return getServer().getWorld(getConfig().getString("mondo-gioco", "world"));
+        World mondo = getServer().getWorld(getConfig().getString("mondo-gioco", "world"));
+        return mondo != null ? mondo : getServer().getWorlds().get(0);
     }
 
     Location arrivo() {
@@ -448,14 +449,6 @@ public final class WestLobby extends WestPlugin implements Listener {
             }
         } else if (args.length >= 1 && args[0].equalsIgnoreCase("scritta")) {
             sposta(sender, args);
-        } else if (args.length >= 1 && args[0].equalsIgnoreCase("spawnvolo")) {
-            int raggio = args.length > 1 ? Cifre.intero(args[1], 0) : 60;
-            if (!(sender instanceof Player p) || !p.getWorld().equals(gioco()) || raggio < 1 || raggio > 1000) {
-                invia(sender, "uso-spawnvolo");
-            } else {
-                volo.impostaCentro(p.getLocation(), raggio);
-                invia(p, "spawnvolo-impostato", val("raggio", raggio));
-            }
         } else {
             invia(sender, "uso");
         }

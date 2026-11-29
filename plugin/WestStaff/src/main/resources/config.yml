@@ -48,7 +48,7 @@ messaggi:
   registro: "<dark_gray>[<red>staff<dark_gray>] <white><staff> <gray>» <white><giocatore><gray>: <red><tipo> <dark_gray>(<motivo>)"
   annuncio-ban: "<prefisso><red><giocatore> è stato bannato. <gray>Motivo: <motivo>"
   storico-titolo: "<prefisso><gray>Storico di <white><giocatore> <gray>(<numero>)"
-  storico-riga: "<dark_gray>▸ <gray><riga>"
+  storico-riga: "<dark_gray><gray><riga>"
   non-muto: "<prefisso><red>Non è muto."
   smutato: "<prefisso><green>Muto tolto a <white><giocatore><green>."
   muto-finito: "<prefisso><green>Puoi di nuovo scrivere in chat."

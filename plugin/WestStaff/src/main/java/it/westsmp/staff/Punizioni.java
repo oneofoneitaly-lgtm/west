@@ -34,7 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 final class Punizioni implements Listener {
 
     private static final Set<String> COMANDI_MUTI = Set.of("msg", "tell", "w", "m", "t", "whisper", "pm",
-            "emsg", "r", "reply", "er", "me", "action", "mail", "email", "helpop", "amsg", "cc", "say");
+            "emsg", "r", "reply", "er", "me", "action", "mail", "email", "helpop", "amsg", "cc", "say", "mostra");
 
     private final WestStaff plugin;
     private final Dati dati;
@@ -134,7 +134,7 @@ final class Punizioni implements Listener {
                 continue;
             }
             gui.metti(posti[i], Oggetti.crea(plugin, tipo.icona, "<red><bold>" + tipo.nome,
-                    "<yellow>▸ Clicca"), clic -> {
+                    "<yellow>Clicca per aprire"), clic -> {
                 clic.giocatore().closeInventory();
                 applica(clic.giocatore(), bersaglio, nome, tipo, motivo);
             });

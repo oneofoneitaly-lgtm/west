@@ -57,7 +57,15 @@ public final class WestRTP extends WestPlugin implements Listener, TabExecutor {
             invia(sender, "solo-giocatori");
             return true;
         }
-        if (!getConfig().getStringList("mondi").contains(p.getWorld().getName())) {
+        World qui = p.getWorld();
+        // dalla lobby si parte subito per il mondo SMP
+        boolean daLobby = getConfig().getStringList("dalla-lobby").contains(qui.getName());
+        World meta = daLobby ? smp() : qui;
+        if (meta == null) {
+            invia(p, "mondo-mancante");
+            return true;
+        }
+        if (!daLobby && !permesso(qui)) {
             invia(p, "mondo-vietato");
             return true;
         }
@@ -75,7 +83,9 @@ public final class WestRTP extends WestPlugin implements Listener, TabExecutor {
         Richiesta richiesta = new Richiesta();
         richiesta.partenza = p.getLocation();
         richieste.put(p.getUniqueId(), richiesta);
-        int attesa = libero ? 0 : Math.max(0, getConfig().getInt("attesa-secondi", 5));
+        // in lobby non si combatte: niente attesa
+        int attesa = libero || daLobby ? 0 : Math.max(0, getConfig().getInt("attesa-secondi", 5));
+        richiesta.inAttesa = attesa > 0;
         if (attesa > 0) {
             invia(p, "attesa", val("secondi", attesa));
         }
@@ -93,7 +103,7 @@ public final class WestRTP extends WestPlugin implements Listener, TabExecutor {
                     cancel();
                     richiesta.inAttesa = false;
                     invia(p, "ricerca");
-                    cerca(p, richiesta, p.getWorld(), getConfig().getInt("tentativi", 20));
+                    cerca(p, richiesta, meta, getConfig().getInt("tentativi", 20));
                     return;
                 }
                 p.sendActionBar(messaggio("conto", val("secondi", restano)));
@@ -104,11 +114,26 @@ public final class WestRTP extends WestPlugin implements Listener, TabExecutor {
         return true;
     }
 
+    /** Il mondo principale del server, quelli del config e i mondi risorse. */
+    private boolean permesso(World mondo) {
+        String nome = mondo.getName();
+        return mondo.equals(getServer().getWorlds().get(0))
+                || getConfig().getStringList("mondi").contains(nome)
+                || getConfig().getStringList("mondi-che-iniziano-con").stream().anyMatch(nome::startsWith);
+    }
+
+    /** Dove porta /rtp usato in lobby; se il nome nel config non esiste, il mondo principale. */
+    private World smp() {
+        World mondo = getServer().getWorld(getConfig().getString("mondo-smp", "world"));
+        return mondo != null ? mondo : getServer().getWorlds().get(0);
+    }
+
     private void cerca(Player p, Richiesta richiesta, World mondo, int tentativi) {
         if (richieste.get(p.getUniqueId()) != richiesta) {
             return;
         }
-        if (!p.isOnline() || !p.getWorld().equals(mondo)) {
+        // chi nel frattempo ha cambiato mondo non viene più spostato
+        if (!p.isOnline() || !p.getWorld().equals(richiesta.partenza.getWorld())) {
             richieste.remove(p.getUniqueId());
             return;
         }

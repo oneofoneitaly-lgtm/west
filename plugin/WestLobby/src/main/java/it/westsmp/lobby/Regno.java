@@ -622,24 +622,23 @@ final class Regno extends Paesaggio {
         riempi(19, 0, -7, 29, 0, 11, "polished_deepslate");
         riempi(20, 0, -5, 26, 0, 9, "calcite");
         riempi(18, 0, 0, 26, 0, 4, "red_nether_bricks");
-        impasto(27, 1, -5, 28, 8, 9, this::muratura);
-        riempi(27, 1, -3, 27, 7, 7, "red_wool");
-        riempi(27, 8, -4, 27, 8, 8, "gold_block");
-        riempi(27, 1, -3, 27, 1, 7, "gold_block");
+        // la parete è tutta per il tabellone VIP: 15 blocchi di larghezza e 9 di altezza
+        impasto(27, 1, -5, 28, 9, 9, this::muratura);
+        riempi(27, 1, -5, 27, 9, 9, "polished_blackstone_bricks");
         for (int z : new int[]{-6, 10}) {
-            riempi(27, 1, z, 27, 9, z, "quartz_pillar[axis=y]");
+            riempi(27, 1, z, 27, 10, z, "quartz_pillar[axis=y]");
             metti(26, 1, z, "gold_block");
             metti(26, 2, z, "lantern[hanging=false]");
-            metti(27, 10, z, "gold_block");
+            metti(27, 11, z, "gold_block");
         }
         stendardo(29, 2, -2, false, 6, "red_wool");
         stendardo(29, 2, 6, false, 6, "red_wool");
-        riempi(27, 9, -5, 28, 9, 9, "chiseled_stone_bricks");
-        int cima = padiglione(25, -7, 30, 11, 10, ROSSO);
+        riempi(27, 10, -5, 28, 10, 9, "chiseled_stone_bricks");
+        int cima = padiglione(25, -7, 30, 11, 11, ROSSO);
         metti(27, cima, 2, "gold_block");
         metti(27, cima + 1, 2, "end_rod[facing=up]");
         braciere(21, 1, -6);
-        vip = new double[]{26.85, 4.0, 2.0, 90};
+        vip = new double[]{26.85, 5.5, 2.5, 90};
     }
 
     private void bancarella(int cx, int cz, String colore) {
@@ -1252,7 +1251,6 @@ final class Regno extends Paesaggio {
         scritte.add(new Scritta("taverna", -19.2, 5.8, -4.5, -90f, 1.6f));
         scritte.add(new Scritta("mercato", 28.5, 6.8, 23.5, 0f, 1.8f));
         scritte.add(new Scritta("casse", -17.4, 6.0, 20.0, -90f, 2f));
-        scritte.add(new Scritta("vip", 23.6, 9.4, 2.0, 90f, 2f));
         scritte.add(new Scritta("miniera", -47.5, 9.6, -20.6, 0f, 1.7f));
         scritte.add(new Scritta("fattoria", -45.5, 4.4, 11.5, 0f, 1.6f));
         scritte.add(new Scritta("scuderie", -79.5, 6.4, -3.5, -90f, 2f));
@@ -1317,7 +1315,7 @@ final class Regno extends Paesaggio {
         // casse e VIP
         persona("casse", -22.5, 14.5, -90);
         persona("premi", -22.5, 25.5, -90);
-        persona("vip", 21.5, 9.5, 90);
+        persona("vip", 21.5, 10.5, 90);
         // miniera
         persona("miniere", -42.5, -17.5, 0);
         persona("risorse", -35.5, -20.5, 0);

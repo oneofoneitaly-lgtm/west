@@ -1,4 +1,5 @@
 # WestRTP
+versione: 2
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -7,6 +8,13 @@ mondi:
   - "world"
   - "world_nether"
   - "world_the_end"
+# valgono anche i mondi che iniziano così (il mondo risorse cambia nome ogni volta che si rinnova)
+mondi-che-iniziano-con:
+  - "westsmp_risorse_"
+# da questi mondi /rtp porta subito nel mondo SMP
+dalla-lobby:
+  - "lobby"
+mondo-smp: "world"
 raggio-minimo: 500
 raggio-massimo: 5000
 centro-x: 0
@@ -17,6 +25,7 @@ tentativi: 20
 
 messaggi:
   solo-giocatori: "<prefisso><red>Solo i giocatori possono usare questo comando."
+  mondo-mancante: "<prefisso><red>Il mondo SMP non è disponibile."
   mondo-vietato: "<prefisso><red>Non puoi usare /rtp in questo mondo."
   cooldown: "<prefisso><red>Devi aspettare <white><secondi>s <red>prima di rifarlo."
   gia-in-corso: "<prefisso><red>C'è già un teletrasporto in corso."

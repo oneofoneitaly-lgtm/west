@@ -1,0 +1,59 @@
+# WestExtra - dopo le modifiche: /westextra reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+banca:
+  # ogni giorno il conto rende questa percentuale, solo sui primi "interesse-fino-a" soldi
+  interesse-percento: 1
+  interesse-fino-a: 100000
+  # chi manca a lungo riceve al massimo gli interessi di questi giorni
+  giorni-massimi: 7
+  saldo-massimo: 10000000
+sedie:
+  # clic destro a mani vuote su scale e mezzi blocchi
+  clic-su-scale: true
+teste:
+  # probabilità (su 100) che chi muore in PvP lasci la testa
+  probabilita: 100
+  # dallo stesso uccisore, un'altra testa della stessa persona solo dopo questi minuti
+  attesa-minuti: 60
+danni:
+  numeri: true
+  vita-mostri: true
+bottiglia:
+  serve-bottiglia-vuota: true
+booster:
+  prezzo: 50000
+  minuti: 30
+  minuti-massimi: 180
+
+messaggi:
+  errore-salvataggio: "<prefisso><red>Errore di salvataggio, operazione annullata."
+  non-qui: "<prefisso><red>Qui non puoi farlo."
+  senza-economia: "<prefisso><red>L'economia non è disponibile."
+  soldi-insufficienti: "<prefisso><red>Non hai abbastanza soldi."
+  cifra-non-valida: "<prefisso><red>Cifra non valida. <gray>Esempi: 500, 2k, tutto."
+  banca-uso: "<prefisso><gray>Usa: <white>/banca deposita CIFRA<gray>, <white>preleva CIFRA <gray>o <white>saldo"
+  banca-saldo: "<prefisso><gray>In banca hai <green><cifra><gray>. Rende il <percento>% al giorno sui primi <tetto>."
+  banca-interessi: "<prefisso><green>La banca ti ha dato <white><cifra> <green>di interessi."
+  banca-depositato: "<prefisso><green>Depositati <white><cifra><green>. <gray>Saldo: <saldo>"
+  banca-prelevato: "<prefisso><green>Prelevati <white><cifra><green>. <gray>Saldo: <saldo>"
+  banca-insufficiente: "<prefisso><red>In banca hai solo <white><cifra><red>."
+  banca-piena: "<prefisso><red>Il conto non può contenere così tanto."
+  non-puoi-sederti: "<prefisso><red>Qui non puoi sederti."
+  danni-accesi: "<prefisso><green>Numeri dei danni accesi."
+  danni-spenti: "<prefisso><gray>Numeri dei danni spenti."
+  bottiglia-uso: "<prefisso><gray>Usa: <white>/bottiglia LIVELLI <gray>o <white>/bottiglia tutto"
+  bottiglia-pochi-livelli: "<prefisso><red>Hai solo <white><livello> <red>livelli."
+  bottiglia-serve-vuota: "<prefisso><red>Ti serve una bottiglia di vetro vuota."
+  bottiglia-riempita: "<prefisso><green>Messi <white><livelli> <green>livelli in bottiglia <gray>(<punti> punti)<green>."
+  bottiglia-bevuta: "<prefisso><green>Hai ottenuto <white><punti> <green>punti esperienza."
+  booster-uso: "<prefisso><gray>Usa: <white>/booster <gray>o <white>/booster compra<gray>; staff: <white>/booster avvia MINUTI"
+  booster-spento: "<prefisso><gray>Nessun booster attivo. Esperienza doppia per tutti: <white>/booster compra <gray>(<prezzo>)"
+  booster-attivo: "<prefisso><green>Esperienza doppia attiva ancora per <white><tempo><green>."
+  booster-conferma: "<prefisso><gray>Esperienza doppia per tutti per <white><tempo><gray> a <gold><prezzo><gray>. Conferma con <white>/booster compra si"
+  booster-pieno: "<prefisso><red>Il booster è già al massimo della durata."
+  booster-avviato: "<prefisso><green><giocatore> ha attivato l'<bold>esperienza doppia</bold> per tutti! <gray>Restano <tempo>"
+  booster-finito: "<prefisso><gray>Il booster di esperienza è finito."
+  booster-barra: "<green><bold>Esperienza doppia</bold> <white><tempo>"
