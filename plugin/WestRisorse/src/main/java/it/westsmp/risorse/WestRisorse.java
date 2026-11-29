@@ -373,6 +373,6 @@ public final class WestRisorse extends WestPlugin implements Listener {
             } else if (mondo == null || !era.equals(mondo.getName())) {
                 evacua(p);
             }
-        }, 10L);
+        }, 1L);
     }
 }

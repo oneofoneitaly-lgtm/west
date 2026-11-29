@@ -331,6 +331,22 @@ def menu_case():
     f.icona(grafica.fiamma(), 124, 97, 12)
     return f.img
 
+def menu_modalita():
+    """La lobby d'ingresso: la carta grande dell'SMP, cliccabile (colonne 2-6)."""
+    f = base('GIOCA', grafica.spada())
+    for x, simboli in ((7, (grafica.casa(), grafica.moneta(), grafica.baule())),
+                       (135, (grafica.spada(), grafica.corona(), grafica.bandiera()))):
+        f.pannello(x, 17, 34, 108, (58, 52, 72), raggio=4, spessore=4, luce=1.15)
+        for i, simbolo in enumerate(simboli):
+            f.icona(simbolo, x + 17, 36 + i * 34, 22)
+    f.pannello(43, 17, 90, 108, (66, 120, 52), raggio=4, spessore=4, luce=1.2)
+    f.pieno(47, 21, 82, 78, tinta((34, 31, 41), 1), 3)
+    f.icona(grafica.blocco_erba(), 88, 49, 46)
+    f.testo('SMP', 88, 79, 5, colore=(255, 214, 80))
+    f.pannello(49, 102, 78, 19, ARANCIO, raggio=3, spessore=4)
+    f.testo('ENTRA', 88, 106, 3)
+    return f.img
+
 def principale(slot, logo):
     """Il menu /menu (cinque righe): si disegna solo la parte della cassa."""
     f = Foglio(108, 20)
@@ -357,7 +373,7 @@ def principale(slot, logo):
 MENU = [('menu_pass', 0xE210, pass_principale), ('menu_livelli', 0xE214, pass_livelli),
         ('menu_giornaliero', 0xE218, giornaliero), ('menu_missioni', 0xE21C, missioni),
         ('menu_premi', 0xE220, premi), ('menu_vip', 0xE224, menu_vip),
-        ('menu_case', 0xE228, menu_case)]
+        ('menu_case', 0xE228, menu_case), ('menu_modalita', 0xE22C, menu_modalita)]
 CODICE_PRINCIPALE = 0xE230
 
 def tessere(img, righe):

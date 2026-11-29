@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Entrata in lobby, /lobby e portale: porta sempre nel mondo SMP, dove eri rimasto. */
+/** /spawn, il portale (porta nel mondo SMP, dove eri rimasto) e le cadute dallo spawn. */
 final class Viaggi implements Listener {
 
     private final WestLobby plugin;
@@ -41,18 +41,20 @@ final class Viaggi implements Listener {
     void comando(Player p) {
         World lobby = plugin.lobby();
         if (lobby == null) {
-            plugin.invia(p, "lobby-non-pronta");
+            plugin.invia(p, "spawn-non-pronto");
             return;
         }
         int secondi = Math.max(0, plugin.getConfig().getInt("attesa-secondi", 3));
-        if (secondi == 0 || p.getWorld().equals(lobby) || p.hasPermission("westlobby.subito")) {
+        // dalla lobby d'ingresso si arriva subito
+        if (secondi == 0 || p.getWorld().equals(lobby) || p.getWorld().hasMetadata("westsmp_hub")
+                || p.hasPermission("westlobby.subito")) {
             inLobby(p);
             return;
         }
         if (attese.containsKey(p.getUniqueId())) {
             return;
         }
-        plugin.invia(p, "attesa", WestLobby.val("secondi", secondi));
+        plugin.invia(p, "spawn-attesa", WestLobby.val("secondi", secondi));
         attese.put(p.getUniqueId(), plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             attese.remove(p.getUniqueId());
             if (p.isOnline() && !p.isDead()) {
@@ -171,7 +173,7 @@ final class Viaggi implements Listener {
                         p.setFallDistance(arrivo.getWorld().equals(scelta.getWorld()) ? caduta : 0);
                         p.getPersistentDataContainer().remove(ritorno);
                         p.playSound(p.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1f);
-                        plugin.invia(p, "nel-gioco");
+                        plugin.invia(p, "spawn-bentornato");
                     }
                 }));
     }
@@ -180,8 +182,10 @@ final class Viaggi implements Listener {
     public void teletrasporto(PlayerTeleportEvent event) {
         World lobby = plugin.lobby();
         Location da = event.getFrom();
+        World verso = event.getTo().getWorld();
         // si ricorda solo il punto lasciato nell'SMP: da arene e mondo risorse resta quello di prima
-        if (lobby == null || !event.getTo().getWorld().equals(lobby) || !mondoSmp(da.getWorld())) {
+        if (lobby == null || !verso.equals(lobby) && !verso.hasMetadata("westsmp_hub")
+                || !mondoSmp(da.getWorld())) {
             return;
         }
         event.getPlayer().getPersistentDataContainer().set(ritorno, PersistentDataType.STRING,
@@ -192,7 +196,9 @@ final class Viaggi implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void entra(PlayerJoinEvent event) {
         Player p = event.getPlayer();
-        if (!plugin.getConfig().getBoolean("entra-in-lobby", true)) {
+        // con la lobby d'ingresso (WestHub) si arriva là
+        if (!plugin.getConfig().getBoolean("entra-in-lobby", true)
+                || plugin.getServer().getPluginManager().isPluginEnabled("WestHub")) {
             return;
         }
         // dopo gli altri plugin (Essentials, ripristino della staff mode)

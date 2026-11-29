@@ -27,7 +27,7 @@ commands:
     aliases: [cripta]
     permission: westarene.usa
   parkour:
-    description: Il parkour della lobby
+    description: Il parkour dello spawn
     permission: westarene.usa
   attivita:
     description: Menu delle attivita

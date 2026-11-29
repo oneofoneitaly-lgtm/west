@@ -11,9 +11,9 @@ mondi:
 # valgono anche i mondi che iniziano così (il mondo risorse cambia nome ogni volta che si rinnova)
 mondi-che-iniziano-con:
   - "westsmp_risorse_"
-# da questi mondi /rtp porta subito nel mondo SMP
+# da questi mondi (lo spawn) /rtp porta subito nel mondo SMP
 dalla-lobby:
-  - "lobby"
+  - "spawnsmp"
 mondo-smp: "world"
 raggio-minimo: 500
 raggio-massimo: 5000

@@ -1,0 +1,92 @@
+# WestHub, la lobby d'ingresso - dopo le modifiche: /westhub reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# il mondo della lobby d'ingresso (diverso da spawnsmp e dal mondo di gioco)
+mondo-lobby: hub
+# chi entra nel server arriva qui
+entra-in-lobby: true
+# dopo il login si apre il menu per scegliere la modalità
+apri-menu-dopo-il-login: true
+# secondi da stare fermi dopo /lobby (allo spawnsmp non si aspetta)
+attesa-secondi: 3
+# lobby e SMP hanno chat, annunci, entrate/uscite e morti separati
+chat-separata: true
+# il personaggio dell'SMP al centro della piazza
+npc: true
+
+# la modalità SMP: cosa succede scegliendola (menu o portale)
+smp:
+  nome: "<#ff9a3c><bold>SMP"
+  comando: "spawn"
+  descrizione:
+    - "<gray>Survival con clan, case, economia,"
+    - "<gray>pass, duelli e tanto altro."
+    - ""
+    - "<gray>Giocatori dentro: <white><online>"
+    - "<yellow>Clicca per entrare"
+
+# comandi utilizzabili nella lobby (permesso westhub.comandi: tutti)
+comandi-permessi:
+  - login
+  - l
+  - log
+  - register
+  - reg
+  - email
+  - captcha
+  - 2fa
+  - totp
+  - changepassword
+  - changepass
+  - logout
+  - premium
+  - freemium
+  - lobby
+  - hub
+  - smp
+  - modalita
+  - gioca
+  - spawn
+  - spawnsmp
+  - msg
+  - tell
+  - w
+  - r
+  - reply
+  - rispondi
+  - aiuto
+  - help
+  - fly
+  - volo
+  - skin
+  - discord
+  - regole
+  - vip
+  - segnala
+  - report
+  - sc
+  - staffchat
+
+# scritte fisse ("" per toglierne una). Segnaposto: <smp> giocatori nell'SMP,
+# <online> giocatori in tutto il server, <versione> del gioco
+scritte:
+  npc: "<gradient:#ff9a3c:#ffd56b><bold>SMP</bold></gradient><newline><green><smp> <white>giocatori online<newline><gray>Versione <white><versione><newline><yellow>Clicca per entrare"
+  portale: "<gradient:#ff9a3c:#ffd56b><bold>ENTRA NELL'SMP</bold></gradient><newline><white>Attraversa il portale"
+  benvenuto: "<white>Benvenuto su <gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient><newline><newline><white>Fai il <#ff9a3c><bold>login</bold><white>, poi scegli<newline><white>la modalità <#ff9a3c><bold>SMP</bold><white>."
+  aiuto: "<aqua><bold>COME SI GIOCA</bold><newline><newline><white>/smp <gray>scegli la modalità<newline><white>/spawn <gray>lo spawn dell'SMP<newline><white>/lobby <gray>torni qui<newline><white>/discord <gray>per chiedere aiuto"
+
+messaggi:
+  senza-login: "<red>Il login del server non è attivo: riprova più tardi."
+  benvenuto: "<prefisso><white>Accesso fatto! <gray>Scegli l'SMP dal menu, dal personaggio o dal portale."
+  serve-login: "<prefisso><red>Prima fai il login."
+  smp-non-disponibile: "<prefisso><red>L'SMP non è disponibile in questo momento."
+  solo-in-lobby: "<prefisso><gray>La modalità si sceglie in lobby: <white>/lobby"
+  attesa: "<prefisso><gray>Vai in lobby tra <#ff9a3c><secondi>s<gray>, non muoverti!"
+  annullato: "<prefisso><red>Teletrasporto annullato!"
+  non-pronta: "<prefisso><red>La lobby non è ancora pronta."
+  comando-bloccato: "<prefisso><red>Questo comando si usa nell'SMP. <gray>Entra con <white>/smp"
+  uso: "<prefisso><gray>Usa: <white>/westhub reload <gray>o <white>ricostruisci si"
+  ricostruisci-conferma: "<prefisso><red>Rifà tutta la lobby d'ingresso. <gray>Conferma con <white>/westhub ricostruisci si"
+  ricostruita: "<prefisso><green>Lobby ricostruita!"

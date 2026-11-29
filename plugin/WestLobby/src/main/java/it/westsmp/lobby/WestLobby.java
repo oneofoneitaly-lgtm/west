@@ -19,6 +19,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.generator.BiomeProvider;
 import org.bukkit.generator.ChunkGenerator;
+import org.bukkit.metadata.FixedMetadataValue;
 
 import java.io.File;
 import java.util.HashMap;
@@ -28,7 +29,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Lo spawn (la lobby) e il mondo di gioco a tema West. */
+/** Lo spawn dell'SMP (spawnsmp) e il mondo di gioco a tema West. */
 public final class WestLobby extends WestPlugin implements Listener {
 
     private final MondoWest mondoWest = new MondoWest();
@@ -52,6 +53,13 @@ public final class WestLobby extends WestPlugin implements Listener {
         return mondoWest.biomi();
     }
 
+    // prima di tutti gli altri plugin: i loro file non sono ancora stati letti
+    @Override
+    public void onLoad() {
+        File plugin = getDataFolder().getAbsoluteFile().getParentFile();
+        Trasloco.esegui(getServer().getWorldContainer(), plugin, getLogger());
+    }
+
     @Override
     protected void avvia() {
         dati = Dati.apri(new File(getDataFolder(), "lobby.yml"));
@@ -70,7 +78,7 @@ public final class WestLobby extends WestPlugin implements Listener {
         getServer().getPluginManager().registerEvents(volo, this);
         getServer().getScheduler().runTaskTimer(this, volo::controlla, 20L, 5L);
         comandoGiocatore("fly", (p, a) -> volo.comando(p), (s, a) -> List.of());
-        comandoGiocatore("lobby", (p, a) -> viaggi.comando(p), (s, a) -> List.of());
+        comandoGiocatore("spawn", (p, a) -> viaggi.comando(p), (s, a) -> List.of());
         comando("westlobby", this::amministra, (s, a) -> {
             if (a.length == 1) {
                 return List.of("reload", "ricostruisci", "scritta");
@@ -142,7 +150,7 @@ public final class WestLobby extends WestPlugin implements Listener {
                 gioco.getWorldBorder().setSize(bordo);
             }
         }
-        String nome = getConfig().getString("mondo-lobby", "lobby");
+        String nome = getConfig().getString("mondo-lobby", Trasloco.NUOVO);
         if (gioco != null && gioco.getName().equalsIgnoreCase(nome)) {
             getLogger().severe("mondo-lobby e mondo-gioco devono essere diversi.");
             return;
@@ -155,6 +163,8 @@ public final class WestLobby extends WestPlugin implements Listener {
             getLogger().severe("Impossibile creare il mondo della lobby.");
             return;
         }
+        // lo leggono WestHub e gli altri plugin per riconoscere lo spawn
+        lobby.setMetadata("westsmp_spawn", new FixedMetadataValue(this, true));
         lobby.setSpawnLocation(arrivo());
         if (!dati.yml().getBoolean("costruita", false)) {
             // se al centro c'è già qualcosa è una mappa di qualcun altro: non si tocca
@@ -347,7 +357,7 @@ public final class WestLobby extends WestPlugin implements Listener {
     /** /westlobby scritta NOME su|giu [blocchi] | qui | reset */
     private void sposta(CommandSender sender, String[] args) {
         if (lobby == null) {
-            invia(sender, "lobby-non-pronta");
+            invia(sender, "spawn-non-pronto");
             return;
         }
         String nome = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
@@ -372,7 +382,7 @@ public final class WestLobby extends WestPlugin implements Listener {
             }
         } else if (azione.equals("qui") && scelte.size() == 1) {
             if (!(sender instanceof Player p) || !p.getWorld().equals(lobby)) {
-                invia(sender, "scritta-solo-lobby");
+                invia(sender, "spawn-solo-qui");
                 return;
             }
             qui = p.getEyeLocation();
@@ -437,7 +447,7 @@ public final class WestLobby extends WestPlugin implements Listener {
             sender.sendMessage(testo("<prefisso><green>Configurazione ricaricata!"));
         } else if (args.length >= 1 && args[0].equalsIgnoreCase("ricostruisci")) {
             if (lobby == null) {
-                invia(sender, "lobby-non-pronta");
+                invia(sender, "spawn-non-pronto");
             } else if (args.length != 2 || !args[1].equalsIgnoreCase("si")) {
                 invia(sender, "ricostruisci-conferma");
             } else {
@@ -445,7 +455,7 @@ public final class WestLobby extends WestPlugin implements Listener {
                 for (Player p : lobby.getPlayers()) {
                     viaggi.inLobby(p);
                 }
-                invia(sender, "ricostruita", val("blocchi", disegno.blocchi().size()));
+                invia(sender, "spawn-ricostruito", val("blocchi", disegno.blocchi().size()));
             }
         } else if (args.length >= 1 && args[0].equalsIgnoreCase("scritta")) {
             sposta(sender, args);

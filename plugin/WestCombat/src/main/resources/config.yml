@@ -55,6 +55,10 @@ comandi-bloccati:
   - sell
   - lobby
   - hub
+  - spawnsmp
+  - smp
+  - modalita
+  - gioca
   - kit
   - kits
   - ekit

@@ -86,7 +86,7 @@ final class Parkour implements Listener {
     }
 
     private World lobby() {
-        return plugin.getServer().getWorld(plugin.getConfig().getString("parkour.mondo", "lobby"));
+        return plugin.getServer().getWorld(plugin.getConfig().getString("parkour.mondo", "spawnsmp"));
     }
 
     private boolean costruito() {

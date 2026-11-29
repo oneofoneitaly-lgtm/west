@@ -21,6 +21,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -96,6 +97,49 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
         }, 5L);
     }
 
+    /** Passando tra lobby e SMP la scheda e la tab cambiano subito. */
+    @EventHandler
+    public void cambiaMondo(PlayerChangedWorldEvent event) {
+        Player p = event.getPlayer();
+        getServer().getScheduler().runTask(this, () -> {
+            if (p.isOnline()) {
+                sottoNome.clear();
+                aggiorna(p);
+                getServer().getOnlinePlayers().forEach(this::elencoTab);
+            }
+        });
+    }
+
+    /** La lobby d'ingresso di WestHub. */
+    private static boolean inLobby(Player p) {
+        return p.getWorld().hasMetadata("westsmp_hub");
+    }
+
+    /** "lobby." davanti alle impostazioni di scheda e tab, per chi è nella lobby. */
+    private static String zona(Player p) {
+        return inLobby(p) ? "lobby." : "";
+    }
+
+    /** Nella tab si vede solo chi è nella stessa zona: lobby da una parte, SMP dall'altra. */
+    private void elencoTab(Player chiGuarda) {
+        boolean separata = getConfig().getBoolean("tablist.attiva", true)
+                && getConfig().getBoolean("lobby.tab-separata", true);
+        for (Player altro : getServer().getOnlinePlayers()) {
+            // chi è nascosto (vanish) non si tocca
+            if (altro.equals(chiGuarda) || !chiGuarda.canSee(altro)) {
+                continue;
+            }
+            boolean mostra = !separata || inLobby(chiGuarda) == inLobby(altro);
+            if (mostra != chiGuarda.isListed(altro)) {
+                if (mostra) {
+                    chiGuarda.listPlayer(altro);
+                } else {
+                    chiGuarda.unlistPlayer(altro);
+                }
+            }
+        }
+    }
+
     @EventHandler
     public void esce(PlayerQuitEvent event) {
         schede.remove(event.getPlayer().getUniqueId());
@@ -124,6 +168,11 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
         }
         p.sendPlayerListHeaderAndFooter(Component.empty(), Component.empty());
         p.playerListName(null);
+        for (Player altro : getServer().getOnlinePlayers()) {
+            if (!altro.equals(p) && p.canSee(altro) && !p.isListed(altro)) {
+                p.listPlayer(altro);
+            }
+        }
     }
 
     private TagResolver[] segnaposto(Player p) {
@@ -134,6 +183,11 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
                 val("giocatore", p.getName()),
                 Placeholder.component("rango", rango),
                 val("online", getServer().getOnlinePlayers().stream().filter(p::canSee).count()),
+                val("lobby", getServer().getOnlinePlayers().stream().filter(p::canSee)
+                        .filter(WestBoard::inLobby).count()),
+                val("smp", getServer().getOnlinePlayers().stream().filter(p::canSee)
+                        .filter(o -> !inLobby(o)).count()),
+                val("versione", getServer().getMinecraftVersion()),
                 val("max", getServer().getMaxPlayers()),
                 val("ping", p.getPing()),
                 val("uccisioni", p.getStatistic(Statistic.PLAYER_KILLS)),
@@ -231,11 +285,12 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
         if (getConfig().getBoolean("tablist.attiva", true)) {
             p.sendPlayerListHeaderAndFooter(
                     Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(),
-                            righe("tablist.intestazione", valori)),
+                            righe(zona(p) + "tablist.intestazione", valori)),
                     Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(),
-                            righe("tablist.piede", valori)));
+                            righe(zona(p) + "tablist.piede", valori)));
             p.playerListName(nomeInTab(p, valori));
         }
+        elencoTab(p);
 
         // Ogni giocatore ha la sua scheda: serve anche per le taghette sopra la testa
         Scoreboard scheda = schede.get(p.getUniqueId());
@@ -247,7 +302,7 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
             p.setScoreboard(scheda);
         }
         aggiornaTaghette(scheda);
-        aggiornaSotto(scheda);
+        aggiornaSotto(p, scheda);
 
         Objective obiettivo = scheda.getObjective("west");
         if (!getConfig().getBoolean("scoreboard.attiva", true) || nascosta(p)) {
@@ -256,26 +311,37 @@ public final class WestBoard extends WestPlugin implements Listener, TabExecutor
             }
             return;
         }
+        Component titolo = testo(getConfig().getString(zona(p) + "scoreboard.titolo"), valori);
         if (obiettivo == null) {
-            obiettivo = scheda.registerNewObjective("west", Criteria.DUMMY,
-                    testo(getConfig().getString("scoreboard.titolo", "WestSMP")));
+            obiettivo = scheda.registerNewObjective("west", Criteria.DUMMY, titolo);
             obiettivo.setDisplaySlot(DisplaySlot.SIDEBAR);
             obiettivo.numberFormat(NumberFormat.blank());
+        } else if (!titolo.equals(obiettivo.displayName())) {
+            obiettivo.displayName(titolo);
         }
-        List<Component> righe = righe("scoreboard.righe", valori);
+        List<Component> righe = righe(zona(p) + "scoreboard.righe", valori);
         int totale = Math.min(15, righe.size());
         for (int i = 0; i < totale; i++) {
             Score punteggio = obiettivo.getScore("riga" + i);
             punteggio.setScore(totale - i);
             punteggio.customName(righe.get(i));
         }
+        // le righe in più della scheda di prima (quella dell'SMP è più lunga della lobby)
+        for (int i = totale; i < 15; i++) {
+            Score avanzo = obiettivo.getScore("riga" + i);
+            if (avanzo.isScoreSet()) {
+                avanzo.resetScore();
+            }
+        }
     }
 
     /** Le statistiche sotto il nome: le pagine del config si alternano ogni pochi secondi. */
-    private void aggiornaSotto(Scoreboard scheda) {
+    private void aggiornaSotto(Player chiGuarda, Scoreboard scheda) {
         Objective sotto = scheda.getObjective("west_sotto");
         List<String> pagine = getConfig().getStringList("sotto-il-nome.pagine");
-        if (!getConfig().getBoolean("sotto-il-nome.attiva", true) || pagine.isEmpty()) {
+        // le statistiche sono dell'SMP: in lobby di norma resta solo la targhetta
+        if (!getConfig().getBoolean("sotto-il-nome.attiva", true) || pagine.isEmpty()
+                || inLobby(chiGuarda) && !getConfig().getBoolean("lobby.sotto-il-nome", false)) {
             if (sotto != null) {
                 sotto.unregister();
             }

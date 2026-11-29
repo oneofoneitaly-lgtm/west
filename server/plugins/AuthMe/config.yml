@@ -1,0 +1,54 @@
+# Login di WestSMP (plugin AuthMe). Qui ci sono solo le scelte di WestSMP:
+# al primo avvio AuthMe aggiunge da solo tutte le altre impostazioni.
+settings:
+  messagesLanguage: it
+  sessions:
+    # false = la password si chiede a ogni ingresso
+    enabled: false
+  restrictions:
+    # un secondo collegamento con lo stesso nome non butta fuori chi è dentro
+    ForceSingleSession: true
+    minNicknameLength: 3
+    maxNicknameLength: 16
+    allowedNicknameCharacters: '[a-zA-Z0-9_]*'
+    allowChat: false
+    allowMovement: false
+    kickOnWrongPassword: true
+    # secondi per fare login e registrazione
+    loginTimeout: 60
+    registerTimeout: 120
+    # quanti account si possono registrare dalla stessa connessione
+    maxRegPerIp: 3
+    # i teletrasporti li fa WestHub (si entra in lobby)
+    noTeleport: true
+    # richiede il plugin PacketEvents, che non serve
+    ProtectInventoryBeforeLogIn: false
+  security:
+    minPasswordLength: 6
+    passwordMaxLength: 30
+    passwordHash: BCRYPT
+    unsafePasswords:
+      - '123456'
+      - '1234567'
+      - '12345678'
+      - '123456789'
+      - password
+      - qwerty
+      - minecraft
+      - ciao123
+      - westsmp
+  registration:
+    enabled: true
+    force: true
+    dialog:
+      # la finestra di login appare già mentre si entra
+      preJoin:
+        enable: true
+      postJoin:
+        enable: true
+Security:
+  tempban:
+    # troppi tentativi sbagliati: bloccato per un po'
+    enableTempban: true
+    maxLoginTries: 6
+    tempbanLength: 10

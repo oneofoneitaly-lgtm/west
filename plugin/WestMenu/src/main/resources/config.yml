@@ -248,7 +248,7 @@ oggetti:
     materiale: GRASS_BLOCK
     nome: "<yellow><bold>Lobby"
     descrizione:
-      - "<gray>Torna sull'isola"
+      - "<gray>Torna nella lobby"
       - " "
       - "<yellow>Clicca per aprire"
     comando: "lobby"
@@ -273,7 +273,7 @@ case:
     staff: "Infernal"
   comando-negozio: "vip"
   # mondi in cui dal menu non si salvano case
-  mondi-senza-case: [lobby, westsmp_arene]
+  mondi-senza-case: [spawnsmp, hub, westsmp_arene]
 
 # /luoghi: i warp di Essentials come icone da cliccare.
 luoghi:

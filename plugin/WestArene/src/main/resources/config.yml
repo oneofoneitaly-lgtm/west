@@ -59,7 +59,7 @@ miniere:
     comandi:
       - "westcasse:chiave dai {player} raro 1"
 parkour:
-  mondo: lobby
+  mondo: spawnsmp
   # al massimo una volta al giorno
   premio:
     soldi: 500

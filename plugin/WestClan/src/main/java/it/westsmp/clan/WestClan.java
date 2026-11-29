@@ -179,6 +179,16 @@ public final class WestClan extends WestPlugin implements Listener {
         }
     }
 
+    /** La chat del clan resta nell'SMP: chi è in lobby non la vede. */
+    private void chatClan(Clan c, net.kyori.adventure.text.minimessage.tag.resolver.TagResolver... v) {
+        for (UUID id : c.membri.keySet()) {
+            Player p = getServer().getPlayer(id);
+            if (p != null && !p.getWorld().hasMetadata("westsmp_hub")) {
+                invia(p, "chat", v);
+            }
+        }
+    }
+
     private void entraNel(Clan c, Player p) {
         c.membri.put(p.getUniqueId(), new Clan.Membro(p.getName(), false));
         tag.put(p.getUniqueId(), c.tag);
@@ -555,9 +565,9 @@ public final class WestClan extends WestPlugin implements Listener {
             invia(p, "non-in-clan");
         } else if (args.length == 0) {
             invia(p, "uso-chat");
-        } else if (!p.hasMetadata("westsmp_muto")) {
+        } else if (!p.hasMetadata("westsmp_muto") && !p.getWorld().hasMetadata("westsmp_hub")) {
             String testo = String.join(" ", args);
-            aiClan(c, "chat", val("giocatore", p.getName()), val("testo",
+            chatClan(c, val("giocatore", p.getName()), val("testo",
                     getConfig().getBoolean("piccole-maiuscole", true)
                             ? it.westsmp.common.Font.piccolo(testo) : testo));
             getLogger().info("[" + c.tag + "] " + p.getName() + ": " + testo);

@@ -325,7 +325,7 @@ final class Sessioni implements Listener {
         }
     }
 
-    // prima di WestLobby, che sposta il giocatore due tick dopo l'entrata
+    // prima di WestHub, che porta il giocatore in lobby poco dopo l'entrata
     @EventHandler(priority = EventPriority.LOW)
     public void entraServer(PlayerJoinEvent event) {
         Player p = event.getPlayer();

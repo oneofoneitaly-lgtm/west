@@ -27,12 +27,14 @@ public class Scarica {
     static final String MODRINTH = System.getProperty("westsmp.modrinth", "https://api.modrinth.com");
     static final String PAPER = System.getProperty("westsmp.paper", "https://fill.papermc.io");
 
-    /** nome del progetto su Modrinth -> nome del file salvato */
+    /**
+     * nome del progetto su Modrinth -> nome del file salvato; il terzo valore, se c'è,
+     * è la piattaforma da scegliere quando il progetto pubblica un jar per ognuna
+     */
     static final String[][] PLUGIN = {
             {"luckperms", "LuckPerms.jar"},
             {"vaultunlocked", "VaultUnlocked.jar"},
             {"essentialsx", "EssentialsX.jar"},
-            {"essentialsx-spawn", "EssentialsXSpawn.jar"},
             {"lpc-free", "LPC.jar"},
             {"placeholderapi", "PlaceholderAPI.jar"},
             {"worldedit", "WorldEdit.jar"},
@@ -40,6 +42,9 @@ public class Scarica {
             {"coreprotect", "CoreProtect.jar"},
             {"chunky", "Chunky.jar"},
             {"viaversion", "ViaVersion.jar"},
+            // login con password per premium e non premium, e le loro skin
+            {"authmereloaded", "AuthMe.jar", "paper"},
+            {"skinsrestorer", "SkinsRestorer.jar"},
     };
 
     static final HttpClient HTTP = HttpClient.newBuilder()
@@ -60,7 +65,7 @@ public class Scarica {
         }
         for (String[] p : PLUGIN) {
             try {
-                modrinth(p[0], cartella.resolve(p[1]));
+                modrinth(p[0], cartella.resolve(p[1]), p.length > 2 ? p[2] : null);
             } catch (Exception e) {
                 errori.add(p[0] + ": " + e.getMessage());
             }
@@ -99,10 +104,12 @@ public class Scarica {
                 (String) mappa(file.get("checksums")).get("sha256"));
     }
 
-    static void modrinth(String progetto, Path destinazione) throws Exception {
+    static void modrinth(String progetto, Path destinazione, String piattaforma) throws Exception {
+        String loader = piattaforma != null ? "[\"" + piattaforma + "\"]"
+                : "[\"paper\",\"spigot\",\"bukkit\"]";
         String url = MODRINTH + "/v2/project/" + progetto + "/version"
                 + "?game_versions=" + codifica("[\"" + VERSIONE + "\"]")
-                + "&loaders=" + codifica("[\"paper\",\"spigot\",\"bukkit\"]");
+                + "&loaders=" + codifica(loader);
         List<?> versioni = lista(json(url));
         // Modrinth le elenca dalla più recente: prima le release, poi le altre
         for (boolean soloRelease : new boolean[]{true, false}) {
@@ -111,7 +118,7 @@ public class Scarica {
                 if (soloRelease && !"release".equals(v.get("version_type"))) {
                     continue;
                 }
-                Map<?, ?> file = scegliFile(lista(v.get("files")));
+                Map<?, ?> file = scegliFile(lista(v.get("files")), piattaforma);
                 if (file != null) {
                     System.out.println(progetto + " " + v.get("version_number"));
                     scarica((String) file.get("url"), destinazione, "SHA-512",
@@ -123,12 +130,13 @@ public class Scarica {
         throw new IOException("nessuna versione per " + VERSIONE);
     }
 
-    static Map<?, ?> scegliFile(List<?> files) {
+    static Map<?, ?> scegliFile(List<?> files, String piattaforma) {
         Map<?, ?> scelto = null;
         for (Object o : files) {
             Map<?, ?> f = mappa(o);
             String nome = String.valueOf(f.get("filename")).toLowerCase();
-            if (!nome.endsWith(".jar") || nome.contains("java8")) {
+            if (!nome.endsWith(".jar") || nome.contains("java8")
+                    || piattaforma != null && !nome.contains(piattaforma)) {
                 continue;
             }
             if (Boolean.TRUE.equals(f.get("primary"))) {

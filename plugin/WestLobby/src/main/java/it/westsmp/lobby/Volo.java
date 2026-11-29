@@ -3,6 +3,7 @@ package it.westsmp.lobby;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -12,6 +13,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataType;
@@ -24,7 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * /fly per VIP e creator: vale solo in lobby, mai nel mondo SMP.
+ * /fly per VIP e creator: vale solo nella lobby e allo spawn, mai nel mondo SMP.
  * Tocca solo il volo dato da questo comando, mai quello di creativa o staff.
  */
 final class Volo implements Listener {
@@ -43,7 +45,8 @@ final class Volo implements Listener {
     }
 
     private boolean zona(Location l) {
-        return l.getWorld().equals(plugin.lobby());
+        World mondo = l.getWorld();
+        return mondo.equals(plugin.lobby()) || mondo.hasMetadata("westsmp_hub");
     }
 
     private static boolean libero(Player p) {
@@ -60,7 +63,7 @@ final class Volo implements Listener {
         } else if (!p.hasPermission("westlobby.volo") && !p.hasPermission("westlobby.volo.ovunque")) {
             plugin.invia(p, "volo-serve-rango");
         } else if (!p.hasPermission("westlobby.volo.ovunque") && !zona(p.getLocation())) {
-            plugin.invia(p, "volo-solo-spawn");
+            plugin.invia(p, "spawn-volo-solo");
         } else if (p.getAllowFlight()) {
             // dato da un altro comando: lo si spegne e basta
             p.setFlying(false);
@@ -104,7 +107,7 @@ final class Volo implements Listener {
                 dimentica(p); // cambiata modalità, o volo già tolto da altri
             } else if (!p.hasPermission("westlobby.volo.ovunque") && !zona(p.getLocation())) {
                 spegni(p);
-                plugin.invia(p, "volo-fuori-zona");
+                plugin.invia(p, "spawn-volo-uscito");
             }
         }
     }
@@ -126,6 +129,16 @@ final class Volo implements Listener {
             if (fino != null && System.currentTimeMillis() < fino) {
                 event.setCancelled(true);
             }
+        }
+    }
+
+    /** Passando tra lobby e spawn il volo resta acceso. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void cambiaMondo(PlayerChangedWorldEvent event) {
+        Player p = event.getPlayer();
+        if (inVolo.contains(p.getUniqueId()) && zona(p.getLocation()) && !libero(p)
+                && !p.hasMetadata("westsmp_staff")) {
+            p.setAllowFlight(true);
         }
     }
 

@@ -1,0 +1,31 @@
+name: WestHub
+version: '${version}'
+main: it.westsmp.hub.WestHub
+api-version: '1.21'
+description: Lobby d'ingresso di WestSMP (login e scelta della modalità)
+authors: [Adryh01]
+softdepend: [AuthMe, WestLobby]
+commands:
+  lobby:
+    description: Torna nella lobby
+    aliases: [hub]
+    permission: westhub.usa
+  smp:
+    description: Scegli la modalità
+    aliases: [modalita, gioca]
+    permission: westhub.usa
+  westhub:
+    description: Gestisce la lobby d'ingresso
+    permission: westhub.admin
+permissions:
+  westhub.usa:
+    default: true
+  westhub.admin:
+    default: op
+  westhub.costruisci:
+    default: op
+  westhub.comandi:
+    description: Può usare tutti i comandi anche nella lobby
+    default: op
+  westhub.subito:
+    default: op

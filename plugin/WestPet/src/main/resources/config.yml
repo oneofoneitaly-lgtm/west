@@ -44,7 +44,7 @@ cavallo:
   velocita-base: 0.225
   velocita-per-livello: 0.035
   pausa-se-muore-minuti: 5
-  mondi-vietati: [lobby, westsmp_arene]
+  mondi-vietati: [spawnsmp, hub, westsmp_arene]
 
 messaggi:
   soldi-insufficienti: "<prefisso><red>Ti servono <gold><prezzo><red>."

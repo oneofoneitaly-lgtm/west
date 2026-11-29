@@ -141,7 +141,13 @@ public final class WestChat extends WestPlugin implements Listener {
     private void avvisaMenzionati(UUID autore, String nomeAutore, String messaggio) {
         // L'evento è asincrono: suoni e lista giocatori vanno gestiti sul thread principale
         getServer().getScheduler().runTask(this, () -> {
+            Player chi = getServer().getPlayer(autore);
             for (Player altro : getServer().getOnlinePlayers()) {
+                // lobby e SMP hanno chat separate
+                if (chi != null && chi.getWorld().hasMetadata("westsmp_hub")
+                        != altro.getWorld().hasMetadata("westsmp_hub")) {
+                    continue;
+                }
                 if (!altro.getUniqueId().equals(autore) && Filtro.menziona(messaggio, altro.getName())) {
                     altro.playSound(altro.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
                     altro.sendActionBar(messaggio("menzione", val("giocatore", nomeAutore)));

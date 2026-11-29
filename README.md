@@ -18,10 +18,52 @@ strumenti/     scarica Paper e i plugin base
 4. Estrailo, accetta la EULA in `eula.txt` (`eula=true`) e avvia `start.bat` (Linux: `sh start.sh`).
 5. In console scrivi `westsetup`: crea tutti i ranghi e i permessi.
 6. Dai il rango a te stesso: `rango IL_TUO_NICK founder`
-7. Entri in **lobby**: attraversa il portale e nell'SMP scrivi `/setspawn` e `/setworldspawn`
-   nello stesso punto, poi `/setwarp nome` per i warp.
+7. Entri in **lobby**: registrati, clicca l'NPC **SMP** e arrivi allo spawn (`spawnsmp`).
+   Dal portale vai nel mondo SMP: lì scrivi `/setworldspawn`, poi `/setwarp nome` per i warp.
+
+**Hai già un server avviato?** Segui prima la sezione qui sotto.
 
 Se la build è rossa, copia l'errore dal log di Actions.
+
+## Aggiornare un server già avviato (lobby e login)
+Questo aggiornamento rende il server aperto anche ai **non premium** (`online-mode=false`).
+
+**Prima di tutto sappi che**
+- Con `online-mode=false` cambia l'identificativo di ogni giocatore: ranghi, op, soldi, case,
+  inventari, clan e claim salvati prima **non vengono più ritrovati**. Se il server era già aperto
+  ai giocatori, pensaci prima di procedere.
+- Chi registra per primo un nick ne diventa il proprietario: registra il tuo e quelli dello staff
+  **prima** di dare l'IP a qualcuno.
+- Anche i premium usano la password.
+
+**Passi, a server spento**
+1. Fai una copia di tutta la cartella del server.
+2. In `plugins/` cancella tutti i vecchi `West*.jar` e `EssentialsXSpawn.jar`.
+3. Copia i nuovi jar, compresi `AuthMe.jar` e `SkinsRestorer.jar`.
+4. Copia `plugins/AuthMe/config.yml` (nel pacchetto scaricato da GitHub c'è già).
+5. In `server.properties` metti `online-mode=false` e `enforce-secure-profile=false`. Fallo
+   solo dopo aver messo AuthMe: senza, WestHub non fa entrare nessuno.
+6. Carica su GitHub il nuovo `WestSMP-Pack.zip`.
+7. Non copiare sopra il tuo `server/` le altre impostazioni o la cartella `plugins` intera.
+8. Avvia, entra, registrati e dalla console ridai `rango IL_TUO_NICK founder` (e `op` se ti serve).
+
+Al primo avvio il vecchio mondo `lobby` viene **rinominato** in `spawnsmp` con tutte le tue
+modifiche, e casse, personaggi, classifiche, cartellone e zona AFK lo seguono. Le copie dei file
+cambiati sono in `plugins/WestLobby/copia-prima-di-spawnsmp/`. La nuova lobby è il mondo `hub`.
+
+## Lobby d'ingresso (/lobby) e login
+- Si entra nella lobby: si fa il login (la prima volta `/register password password`) e si sceglie
+  **SMP** dal menu, cliccando l'NPC, attraversando il portale o con `/smp`.
+- L'NPC mostra quanti giocatori sono nell'SMP e la versione.
+- Chat, annunci, entrate e uscite di lobby e SMP sono **separati**; la chat dei clan non arriva in
+  lobby.
+- In lobby funzionano solo i comandi in `comandi-permessi` di `plugins/WestHub/config.yml`.
+- Scheda e tab sono diverse (`plugins/WestBoard/config.yml`, sezione `lobby`); le taghette si
+  vedono ovunque.
+- La mappa si costruisce da sola. `/westhub ricostruisci si` rimette a posto i blocchi del
+  progetto. Per costruirci a mano serve la creativa e il permesso `westhub.costruisci`.
+- Le skin si cambiano con `/skin` (SkinsRestorer).
+- Se dimentichi la password di un giocatore, dalla console: `authme password NOME NUOVA`.
 
 ## Plugin WestSMP
 | Plugin | Cosa fa | Comandi |
@@ -44,12 +86,13 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestComfort | zaino, taglio alberi, vene di minerali, ripianta raccolti | `/zaino` `/comodita` |
 | WestClassifiche | classifiche e ologrammi | `/classifica`, staff: `/ologramma` |
 | WestCosmetici | scie, colore del nome, messaggi di entrata | `/cosmetici` |
-| WestLobby | spawn medievale su isole volanti, portale, mondo West, `/fly` in lobby | `/lobby` `/fly`, staff: `/westlobby` |
+| WestHub | lobby d'ingresso: NPC SMP, menu modalità, chat e comandi separati | `/lobby` `/smp`, staff: `/westhub` |
+| WestLobby | spawn dell'SMP (medievale, su isole volanti), portale, mondo West, `/fly` | `/spawn` `/fly`, staff: `/westlobby` |
 | WestKit | kit VIP a tempo e kit delle casse | `/kit`, staff: `/kit dai NOME KIT` |
 | WestNPC | personaggi cliccabili: negozio, aste, vendita, lavori, kit, premi, casse, regole, guida | staff: `/npc` |
 | WestAC | anticheat: fly, speed, reach, autoclick, killaura, nuker, piazzamento troppo rapido, avvisi x-ray | staff: `/ac` |
 | WestStaff | staff mode, controlli, segnalazioni, punizioni | `/staff` `/sc` `/blocca` `/controlla` `/segnala` `/segnalazioni` `/punisci` `/avvisa` `/storico` `/smuta` `/perdona` |
-| WestArene | duelli con arene, corse di cavalli, miniere abbandonate, parkour in lobby | `/duello` `/corsa` `/miniere` `/parkour` `/attivita` |
+| WestArene | duelli con arene, corse di cavalli, miniere abbandonate, parkour allo spawn | `/duello` `/corsa` `/miniere` `/parkour` `/attivita` |
 | WestFrontiera | mercante itinerante, boss del sabato, cacce al tesoro, gare di pesca | `/mercante` `/boss` `/tesoro` `/pesca` |
 | WestCarriera | pass stagionale, titoli in chat, abilità, voti e vote party | `/pass` `/titoli` `/abilita` `/vota` |
 | WestPet | pet che ti seguono e cavallo personale | `/pet` `/cavallo` |
@@ -133,16 +176,16 @@ bloccate (`case.blocca-oltre-limite` in `plugins/WestMenu/config.yml`).
 - I `config.yml` che hai già non vengono azzerati: le voci nuove non ci compaiono ma valgono i
   valori di serie. Per cambiarle, copiale dal file dentro `plugin/NOME/src/main/resources/`.
 
-## Lobby e mondo West
-La lobby (mondo `lobby`) è un regno medievale su isole volanti: castello, borgo con la fontana,
-taverna, mercato, miniera, fattoria, scuderie, arena, portale, parkour tra le rovine, giardino AFK,
-velieri volanti e un drago. Si costruisce da sola al primo avvio (circa 200.000 blocchi: il server
-si ferma qualche secondo) e piazza anche personaggi, classifiche, casse e cartellone VIP. Chi entra
-arriva in lobby; il portale lo riporta dov'era nell'SMP. Chi cade dalle isole torna all'arrivo.
+## Spawn (spawnsmp) e mondo West
+Lo spawn dell'SMP (mondo `spawnsmp`, comando `/spawn`) è un regno medievale su isole volanti:
+castello, borgo con la fontana, taverna, mercato, miniera, fattoria, scuderie, arena, portale,
+parkour tra le rovine, giardino AFK, velieri volanti e un drago. Su un server nuovo si costruisce
+da solo al primo avvio (circa 200.000 blocchi: il server si ferma qualche secondo) e piazza anche
+personaggi, classifiche, casse e cartellone VIP. Il portale riporta dov'eri nell'SMP; chi cade
+dalle isole torna all'arrivo.
 
 **Se avevi già la vecchia isola:** resta finché non scrivi `/westlobby ricostruisci si`.
-Attenzione: cancella le modifiche fatte a mano in lobby. Fallo a server vuoto. Dopo, rifai
-`/setspawn` di Essentials (se lo avevi messo in lobby) nel punto di arrivo.
+Attenzione: cancella le modifiche fatte a mano allo spawn. Fallo a server vuoto.
 
 Scritte fisse: testi in `plugins/WestLobby/config.yml`; per spostarle
 `/westlobby scritta NOME su|giu [blocchi]`, `qui` o `reset` (`tutte` per muoverle insieme).
@@ -159,14 +202,14 @@ le righe `worlds:` di quello nuovo.
 Il bordo del mondo è di 10.000 blocchi (`bordo-mondo` in `plugins/WestLobby/config.yml`).
 
 ## Personaggi (NPC)
-In lobby ci sono già tutti, con il cartello fermo sopra la testa. Per metterne uno altrove (es. allo spawn SMP) mettiti nel punto e
+Allo spawn ci sono già tutti, con il cartello fermo sopra la testa. Per metterne uno altrove mettiti nel punto e
 guarda dove deve guardare lui e scrivi `/npc crea negozio` (`/npc lista` per i tipi, `/npc rimuovi` toglie il più vicino).
 Nomi e comandi in `plugins/WestNPC/config.yml`.
 
 ## Negozio VIP
-`/vip` apre il menu con VIP (5€), Westside (10€) e Infernal (15€); in lobby tutta la parete del
+`/vip` apre il menu con VIP (5€), Westside (10€) e Infernal (15€); allo spawn tutta la parete del
 padiglione VIP è un tabellone (15×9 blocchi) con personaggi, prezzi e vantaggi.
-Se la lobby era già costruita, scrivi `/westlobby ricostruisci si` per allargare la parete e
+Se lo spawn era già costruito, scrivi `/westlobby ricostruisci si` per allargare la parete e
 installa la nuova pack. In `plugins/WestRanghi/config.yml`:
 - `vip.store`: il link `https://` del tuo store. Finché è vuoto, il giocatore viene mandato su Discord.
 - `vip.pacchetti`: nomi, prezzi e vantaggi mostrati. Cambiare il testo **non** cambia i permessi.
@@ -194,18 +237,20 @@ aggiornamento ricarica la nuova pack** insieme ai plugin.
   Fuorilegge, Pistolero, Re del West, Leggenda. Se l'inventario è pieno restano in `/kit`.
 - Contenuto e tempi in `plugins/WestKit/config.yml`; probabilità in `plugins/WestCasse/config.yml`.
 
-## Fly in lobby
-VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` **solo in lobby**:
-nel mondo SMP si spegne da solo, senza danni da caduta. Admin e superiori volano ovunque.
+## Fly in lobby e allo spawn
+VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` **solo in lobby e
+allo spawn**: nel mondo SMP si spegne da solo, senza danni da caduta. Admin e superiori volano
+ovunque.
 
 ## Portale e /rtp
-Il portale della lobby porta sempre nel mondo SMP, nel punto in cui eri rimasto (se venivi dal
-mondo risorse o dalle arene, torni all'ultimo punto nell'SMP o allo spawn). `/rtp` scritto in
-lobby parte subito e ti porta in un punto a caso dell'SMP; funziona anche nel mondo risorse.
+Il portale dello spawn porta sempre nel mondo SMP, nel punto in cui eri rimasto (se venivi dal
+mondo risorse o dalle arene, torni all'ultimo punto nell'SMP o allo spawn del mondo). `/rtp`
+scritto allo spawn parte subito e ti porta in un punto a caso dell'SMP; funziona anche nel mondo
+risorse. In lobby non si usa.
 
 ## Attività
 Arene, pista, miniere e parkour si costruiscono da sole al primo avvio: non c'è niente da
-preparare. Se la lobby era già costruita, `/westlobby ricostruisci si` aggiunge il nuovo
+preparare. Se lo spawn era già costruito, `/westlobby ricostruisci si` aggiunge il nuovo
 personaggio **Capo spedizioni** (menu delle attività).
 
 | Attività | Come funziona | Staff |
@@ -213,7 +258,7 @@ personaggio **Capo spedizioni** (menu delle attività).
 | Duelli | `/duello NOME`; chi perde non muore, pozioni, cibo e frecce si consumano | `/westarene ricostruisci` |
 | Corse | `/corsa`, cavalli prestati, premio con almeno 2 fantini | |
 | Miniere | `/miniere`, fino a 4 giocatori, ondate e boss finale, una volta l'ora | |
-| Parkour | `/parkour` in lobby, checkpoint, classifica, premio giornaliero | |
+| Parkour | `/parkour` allo spawn, checkpoint, classifica, premio giornaliero | |
 | Mercante | ogni 90 minuti per 10 minuti, offerte rare in quantità limitata | `/mercante arriva`, `via`, `posizione` |
 | Bandito | sabato alle 21:00 (ora italiana) | `/boss evoca`, `via`, `posizione` |
 | Tesori | `/tesoro` costa 250$, segui la freccia con la mappa in mano | |
@@ -253,10 +298,10 @@ e nella sezione `anticheat` → `anti-xray` metti `enabled: true` e `engine-mode
 ## Da preparare in gioco
 | Cosa | Come |
 |---|---|
-| Casse | già pronte in lobby; altre: guarda un blocco e scrivi `/cassa crea comune` (o raro, epico, leggendario) |
+| Casse | già pronte allo spawn; altre: guarda un blocco e scrivi `/cassa crea comune` (o raro, epico, leggendario) |
 | Chiavi | `chiave dai NOME TIPO` oppure `chiave tutti TIPO` |
-| Zona AFK | già pronta in lobby; per spostarla: `/afkzona imposta 5` |
-| Classifica fluttuante | soldi e tempo già in lobby; altre: `/ologramma crea uccisioni` (o morti) |
+| Zona AFK | già pronta allo spawn; per spostarla: `/afkzona imposta 5` |
+| Classifica fluttuante | soldi e tempo già allo spawn; altre: `/ologramma crea uccisioni` (o morti) |
 | Re della collina | mettiti al centro: `/evento kothqui 6` |
 
 Gli eventi partono da soli ogni 30 minuti con almeno 2 giocatori (`plugins/WestEventi/config.yml`).
@@ -269,7 +314,7 @@ A 50 ore di gioco WestPremi regala il rango VIP: per toglierlo modifica
 - Ognuno può spegnerle con `/comodita`.
 
 ## Vantaggi dei ranghi
-| Rango | Zaino | Claim / blocchi | Lavori | Aste | Kit | Fly lobby |
+| Rango | Zaino | Claim / blocchi | Lavori | Aste | Kit | Fly lobby/spawn |
 |---|---|---|---|---|---|---|
 | membro | 1 riga | 3 / 10.000 | 2 | 5 | — | no |
 | vip, media | 2 righe | 5 / 20.000 | 3 | 10 | VIP | sì |
@@ -290,8 +335,9 @@ Per rigenerarla dopo modifiche: `python strumenti/genera_pack.py`.
 Dopo un aggiornamento carica su GitHub il nuovo `WestSMP-Pack.zip`.
 
 ## Plugin base scaricati
-LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, EssentialsXSpawn, LPC,
-PlaceholderAPI, WorldEdit, WorldGuard, CoreProtect, Chunky, ViaVersion.
+LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, LPC, PlaceholderAPI, WorldEdit,
+WorldGuard, CoreProtect, Chunky, ViaVersion, AuthMe (login) e SkinsRestorer (skin).
+**Non installare EssentialsXSpawn:** il suo `/spawn` si scontra con quello di WestLobby.
 
 ## Prima di aprire il server
 - Metti il link vero del Discord e del sito in `plugins/WestBenvenuto/config.yml` (sezione `link`).

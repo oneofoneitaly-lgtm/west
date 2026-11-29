@@ -204,6 +204,21 @@ def lucchetto():
             rett(ORO, 8, 21, 40, 44, 5), ovale(NERO, 20, 26, 28, 34, piatto=True, contorno=False),
             rett(NERO, 22, 31, 26, 39, piatto=True, contorno=False)]
 
+def blocco_erba():
+    """Il blocco d'erba visto di spigolo."""
+    erba, terra = (112, 192, 70), (150, 100, 62)
+    return [poli(tono(terra, .72), (3, 13), (24, 24), (24, 46), (3, 35), piatto=True),
+            poli(terra, (24, 24), (45, 13), (45, 35), (24, 46), piatto=True),
+            poli(tono(erba, .74), (3, 13), (24, 24), (24, 31), (19, 27), (15, 29), (11, 22), (7, 24), (3, 19),
+                 piatto=True, contorno=False),
+            poli(tono(erba, .9), (24, 24), (45, 13), (45, 20), (40, 21), (36, 27), (31, 25), (28, 30), (24, 29),
+                 piatto=True, contorno=False),
+            poli(erba, (24, 2), (45, 13), (24, 24), (3, 13), piatto=True),
+            rett(tono(erba, 1.25), 17, 9, 21, 12, piatto=True, contorno=False),
+            rett(tono(erba, 1.25), 29, 12, 33, 15, piatto=True, contorno=False),
+            rett(tono(terra, .55), 9, 30, 13, 34, piatto=True, contorno=False),
+            rett(tono(terra, 1.2), 33, 31, 37, 35, piatto=True, contorno=False)]
+
 def casa(tetto=ROSSO, muro=(240, 218, 172), porta=LEGNO_SCURO, vetro=(112, 200, 244)):
     return [rett(tono(tetto, .7), 32, 7, 39, 22, 1),
             rett(muro, 9, 21, 39, 44, 2),

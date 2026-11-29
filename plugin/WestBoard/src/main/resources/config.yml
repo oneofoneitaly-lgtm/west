@@ -1,6 +1,7 @@
 # WestBoard - \uE1.. sono logo e icone del resource pack
 versione: 4
 # Segnaposto: <giocatore> <rango> <online> <max> <ping> <uccisioni> <morti> <tempo> <soldi> <x> <y> <z>
+#             <lobby> <smp> (giocatori nelle due zone) <versione>
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 aggiorna-ogni-tick: 20
@@ -61,6 +62,41 @@ tablist:
     - " "
   # nome nella tab con il rango di LuckPerms
   formato-nome: "<rango><white><giocatore>"
+
+# nella lobby d'ingresso (WestHub) scheda e tab sono queste
+lobby:
+  # true = nella tab si vede solo chi è nella stessa zona (lobby o SMP)
+  tab-separata: true
+  # statistiche sotto il nome anche in lobby
+  sotto-il-nome: false
+  scoreboard:
+    titolo: "<white>\uE101"
+    righe:
+      - "<dark_gray><strikethrough>                         "
+      - "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient>"
+      - " "
+      - "<white>\uE110</white> <gray>Nome: <white><giocatore>"
+      - "<white>\uE111</white> <gray>Rango: <rango>"
+      - " "
+      - "<white>\uE116</white> <gray>In lobby: <white><lobby>"
+      - "<white>\uE113</white> <gray>In SMP: <green><smp>"
+      - " "
+      - "<gray>Scegli la modalità: <#ff9a3c>/smp"
+      - "<dark_gray><strikethrough>                         "
+  tablist:
+    intestazione:
+      - "<white>\uE100"
+      - " "
+      - " "
+      - " "
+      - " "
+      - "<gradient:#ff9a3c:#ffd56b><bold>LOBBY</bold></gradient> <dark_gray>| <gray>Versione <versione>"
+      - " "
+    piede:
+      - " "
+      - "<white>\uE116</white> <gray>In lobby: <white><lobby> <dark_gray>| <gray>In SMP: <green><smp>"
+      - "<#ff9a3c>/smp <gray>per giocare · <#ff9a3c>/discord"
+      - " "
 
 messaggi:
   attivata: "<prefisso><green>Scoreboard attivata."

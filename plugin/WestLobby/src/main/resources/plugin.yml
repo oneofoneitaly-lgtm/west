@@ -2,20 +2,20 @@ name: WestLobby
 version: '${version}'
 main: it.westsmp.lobby.WestLobby
 api-version: '1.21'
-description: Lobby e mondo di gioco di WestSMP
+description: Spawn e mondo di gioco di WestSMP
 authors: [Adryh01]
 # serve caricato prima dei mondi per generare quello di gioco
 load: STARTUP
 commands:
-  lobby:
-    description: Torna in lobby
-    aliases: [hub]
+  spawn:
+    description: Torna allo spawn dell'SMP
+    aliases: [spawnsmp]
     permission: westlobby.usa
   fly:
-    description: Vola in lobby (VIP e creator)
+    description: Vola in lobby e allo spawn (VIP e creator)
     aliases: [volo]
   westlobby:
-    description: Gestisce la lobby
+    description: Gestisce lo spawn dell'SMP
     permission: westlobby.admin
 permissions:
   westlobby.usa:
@@ -27,7 +27,7 @@ permissions:
   westlobby.subito:
     default: op
   westlobby.volo:
-    description: Può usare /fly in lobby
+    description: Può usare /fly in lobby e allo spawn
     default: op
   westlobby.volo.ovunque:
     description: Può usare /fly dappertutto
