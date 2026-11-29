@@ -42,6 +42,7 @@ public final class WestRisorse extends WestPlugin implements Listener {
     private Dati dati;
     private NamespacedKey segno;
     private World mondo;
+    private EventoEnd end;
     private final Map<UUID, BukkitTask> attese = new HashMap<>();
     private final Map<UUID, Long> pause = new HashMap<>();
     private long ultimoMinuto = Long.MAX_VALUE;
@@ -54,6 +55,12 @@ public final class WestRisorse extends WestPlugin implements Listener {
         comando("risorse", this::risorse, (s, a) -> a.length == 1
                 ? s.hasPermission("westrisorse.admin") ? List.of("info", "reset") : List.of("info") : List.of());
         comando("westrisorse", new it.westsmp.common.ComandoReload(this));
+        end = new EventoEnd(this);
+        getServer().getPluginManager().registerEvents(end, this);
+        comando("end", end::comando, (s, a) -> a.length == 1
+                ? s.hasPermission("westrisorse.admin") ? List.of("info", "avvia", "chiudi") : List.of("info")
+                : List.of());
+        getServer().getScheduler().runTaskTimer(this, end::tic, 100L, 100L);
         // i mondi si possono creare solo a server avviato
         getServer().getScheduler().runTask(this, () -> {
             if (!dati.yml().contains("numero")) {
@@ -63,12 +70,16 @@ public final class WestRisorse extends WestPlugin implements Listener {
             }
             mondo = crea(numero());
             pulisci();
+            end.riprendi();
         });
         getServer().getScheduler().runTaskTimer(this, this::tic, 100L, 100L);
     }
 
     @Override
     public void onDisable() {
+        if (end != null) {
+            end.salva();
+        }
         attese.values().forEach(BukkitTask::cancel);
         attese.clear();
     }
@@ -81,7 +92,12 @@ public final class WestRisorse extends WestPlugin implements Listener {
         return dati.yml().getLong("creato") + Math.max(1, getConfig().getInt("ogni-giorni", 7)) * 86_400_000L;
     }
 
-    private World principale() {
+    @Override
+    protected void ricarica() {
+        end.programma();
+    }
+
+    World principale() {
         World scelto = getServer().getWorld(getConfig().getString("mondo-principale", "world"));
         return scelto != null ? scelto : getServer().getWorlds().get(0);
     }
@@ -142,6 +158,10 @@ public final class WestRisorse extends WestPlugin implements Listener {
     }
 
     private void evacua(Player p) {
+        evacua(p, "risorse-evacuato");
+    }
+
+    void evacua(Player p, String messaggio) {
         if (p.isDead()) {
             p.spigot().respawn();
         }
@@ -150,7 +170,7 @@ public final class WestRisorse extends WestPlugin implements Listener {
         if (p.teleport(spawn)) {
             p.setFallDistance(0f);
             p.getPersistentDataContainer().remove(segno);
-            invia(p, "risorse-evacuato");
+            invia(p, messaggio);
         }
     }
 
@@ -170,13 +190,17 @@ public final class WestRisorse extends WestPlugin implements Listener {
 
     /** Cancella le cartelle dei mondi risorse vecchi e già chiusi. */
     private void pulisci() {
+        pulisci(Cartelle.PREFISSO, numero());
+    }
+
+    void pulisci(String prefisso, int corrente) {
         File[] cartelle = getServer().getWorldContainer().listFiles(File::isDirectory);
         if (cartelle == null) {
             return;
         }
         for (File cartella : cartelle) {
             String nome = cartella.getName();
-            if (!Cartelle.cancellabile(nome, numero()) || getServer().getWorld(nome) != null) {
+            if (!Cartelle.cancellabile(prefisso, nome, corrente) || getServer().getWorld(nome) != null) {
                 continue;
             }
             getServer().getScheduler().runTaskAsynchronously(this, () -> {
@@ -289,14 +313,14 @@ public final class WestRisorse extends WestPlugin implements Listener {
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void comandoScritto(PlayerCommandPreprocessEvent event) {
         Player p = event.getPlayer();
-        if (!risorse(p.getWorld())) {
+        if (!risorse(p.getWorld()) && !end.evento(p.getWorld())) {
             return;
         }
         String comando = event.getMessage().substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
         comando = comando.substring(comando.indexOf(':') + 1);
         if (getConfig().getStringList("comandi-vietati").contains(comando)) {
             event.setCancelled(true);
-            invia(p, "risorse-comando-vietato");
+            invia(p, end.evento(p.getWorld()) ? "end-comando-vietato" : "risorse-comando-vietato");
         }
     }
 
@@ -322,7 +346,7 @@ public final class WestRisorse extends WestPlugin implements Listener {
         if (attesa != null) {
             attesa.cancel();
         }
-        if (risorse(p.getWorld())) {
+        if (risorse(p.getWorld()) || end.evento(p.getWorld())) {
             p.getPersistentDataContainer().set(segno, PersistentDataType.STRING, p.getWorld().getName());
         } else {
             p.getPersistentDataContainer().remove(segno);
@@ -338,7 +362,15 @@ public final class WestRisorse extends WestPlugin implements Listener {
             return;
         }
         getServer().getScheduler().runTaskLater(this, () -> {
-            if (p.isOnline() && (mondo == null || !era.equals(mondo.getName()))) {
+            if (!p.isOnline()) {
+                return;
+            }
+            if (Cartelle.numeroEnd(era) >= 0) {
+                // l'End a cui apparteneva è chiuso se non è più caricato
+                if (getServer().getWorld(era) == null) {
+                    evacua(p, "end-evacuato");
+                }
+            } else if (mondo == null || !era.equals(mondo.getName())) {
                 evacua(p);
             }
         }, 10L);

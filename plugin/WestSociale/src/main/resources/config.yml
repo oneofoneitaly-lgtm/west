@@ -15,6 +15,25 @@ pacchi:
 mostra:
   attesa-secondi: 15
 
+# Inviti: il nuovo giocatore scrive /invitato NOME; i premi arrivano quando ha giocato "ore-richieste".
+inviti:
+  ore-richieste: 3
+  # si può scrivere solo nei primi minuti di gioco
+  massimo-minuti-nuovo: 120
+  # quanti amici premiati al massimo per giocatore
+  massimo: 20
+  # true se due giocatori dalla stessa connessione possono invitarsi
+  # (mettilo true anche se il server sta dietro un proxy che non inoltra gli IP)
+  stesso-ip: false
+  premio-chi-invita:
+    soldi: 3000
+    comandi:
+      - "westcasse:chiave dai {player} raro 1"
+  premio-nuovo:
+    soldi: 1500
+    comandi:
+      - "westcasse:chiave dai {player} comune 2"
+
 messaggi:
   mai-visto: "<prefisso><red><giocatore> non è mai entrato sul server."
   non-connesso: "<prefisso><red><giocatore> non è connesso."
@@ -50,3 +69,17 @@ messaggi:
   pacco-nessuno: "<prefisso><gray>Non hai pacchi da ritirare."
   pacco-inventario-pieno: "<prefisso><yellow>Inventario pieno: libera spazio e ripeti il comando."
   pacco-ritirato: "<prefisso><green>Ritirato il pacco di <white><giocatore> <gray>(<quanti> oggetti)<green>."
+  invito-uso: "<prefisso><gray>Usa: <white>/invitato NOME <gray>(chi ti ha portato qui)"
+  invito-gia: "<prefisso><red>Hai già scritto chi ti ha invitato."
+  invito-troppo-tardi: "<prefisso><red>Si può fare solo nelle prime <white><tempo> <red>di gioco."
+  invito-non-online: "<prefisso><red>Il tuo amico deve essere collegato."
+  invito-non-valido: "<prefisso><red>Non puoi indicare questo giocatore."
+  invito-limite: "<prefisso><red>Ha già ricevuto tutti i premi degli inviti."
+  invito-registrato: "<prefisso><green>Ti ha invitato <white><giocatore><green>! <gray>Premi a tutti e due quando avrai giocato <tempo>."
+  invito-ricevuto: "<prefisso><white><giocatore> <green>dice che l'hai invitato tu! <gray>Premio quando avrà giocato <tempo>."
+  invito-premio-nuovo: "<prefisso><gold>Premio di benvenuto per l'invito!"
+  invito-premio: "<prefisso><gold>Un amico che hai invitato è diventato un vero cowboy: ecco il premio!"
+  inviti-titolo: "<prefisso><gold>Amici portati: <white><quanti>"
+  inviti-riga-premiato: "<green><giocatore> <gray>premio ricevuto"
+  inviti-riga-attesa: "<yellow><giocatore> <gray>sta ancora giocando le prime ore"
+  inviti-spiega: "<gray>Un amico nuovo scrive <white>/invitato TUONOME<gray>; dopo <tempo> di gioco vincete entrambi."

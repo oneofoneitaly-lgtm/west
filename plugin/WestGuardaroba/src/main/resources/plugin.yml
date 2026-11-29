@@ -1,0 +1,20 @@
+name: WestGuardaroba
+version: '${version}'
+main: it.westsmp.guardaroba.WestGuardaroba
+api-version: '1.21'
+description: Cappelli e accessori 3D da comprare
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestStaff, WestTombe]
+commands:
+  cappelli:
+    description: Il guardaroba del West
+    aliases: [cappello, guardaroba]
+    permission: westguardaroba.usa
+  westguardaroba:
+    description: Ricarica, da o toglie un cappello
+    permission: westguardaroba.admin
+permissions:
+  westguardaroba.usa:
+    default: true
+  westguardaroba.admin:
+    default: op

@@ -22,6 +22,26 @@ comandi-vietati:
   - createwarp
   - ecreatewarp
 
+# Evento End: a questi orari si apre un End nuovo con il drago (/end per entrare),
+# alla chiusura viene cancellato. L'End normale del server non viene toccato.
+end:
+  attivo: true
+  orari: ["sabato 18:00"]
+  fuso: "Europe/Rome"
+  durata-minuti: 120
+  bordo: 6000
+  # danno minimo al drago per avere il premio
+  danno-minimo: 20
+  premio:
+    soldi: 2500
+    comandi:
+      - "westcasse:chiave dai {player} raro 1"
+  # in più a chi ha fatto più danni
+  premio-primo:
+    soldi: 2500
+    comandi:
+      - "westcasse:chiave dai {player} epico 1"
+
 messaggi:
   risorse-preavviso: "<prefisso><red>Il mondo risorse si rinnova fra <white><minuti> minuti<red>! <gray>Torna con <white>/spawn <gray>e porta via le tue cose."
   risorse-rinnovato: "<prefisso><green><bold>Il mondo risorse è stato rinnovato! <gray>Vai con <white>/risorse"
@@ -36,3 +56,19 @@ messaggi:
   risorse-arrivato: "<prefisso><green>Sei nel mondo risorse! <gray>Si rinnova fra <white><tempo><gray>, non costruirci casa. Torna con <white>/spawn"
   risorse-comando-vietato: "<prefisso><red>Nel mondo risorse non si possono salvare case o warp."
   risorse-niente-portali: "<prefisso><red>Qui i portali sono spenti."
+  end-aperto: "<newline><prefisso><light_purple><bold>Il drago è tornato!</bold> <gray>Il nuovo End è aperto per <white><tempo><gray>: <yellow>/end<newline>"
+  end-preavviso: "<prefisso><red>L'End si chiude fra <white><minuti> minuti<red>! <gray>Torna con <white>/spawn <gray>e porta via le tue cose."
+  end-chiuso: "<prefisso><gray>L'evento End è finito."
+  end-evacuato: "<prefisso><gray>L'End si è chiuso: sei tornato allo spawn. <dark_gray>Tomba rimasta lì? Chiedi allo staff."
+  end-uscito: "<prefisso><gray>Sei tornato allo spawn."
+  end-gia: "<prefisso><red>L'evento è già aperto."
+  end-errore: "<prefisso><red>Non riesco a creare il mondo: guarda la console."
+  end-nessuno: "<prefisso><gray>Nessun evento End in programma."
+  end-in-corso: "<prefisso><light_purple>Evento End aperto ancora per <white><tempo><gray>: <yellow>/end"
+  end-prossimo: "<prefisso><gray>Il drago torna il <white><quando>"
+  end-gia-dentro: "<prefisso><gray>Sei già nell'End."
+  end-non-qui: "<prefisso><red>Ora non puoi andarci."
+  end-arrivato: "<prefisso><light_purple>Sei nell'End dell'evento! <gray>Chiude fra <white><tempo><gray>: attento al vuoto, quello che lasci lì va perso."
+  end-drago: "<newline><prefisso><gold><bold>Il drago è stato sconfitto!</bold> <gray>Il più forte: <white><giocatore> <dark_gray>(<premiati> premiati)<newline>"
+  end-premio: "<prefisso><gold>Ricompensa per la battaglia contro il drago!"
+  end-comando-vietato: "<prefisso><red>Nell'End dell'evento non si possono salvare case o warp."

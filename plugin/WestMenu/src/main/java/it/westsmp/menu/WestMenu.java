@@ -46,10 +46,17 @@ public final class WestMenu extends WestPlugin implements Listener, TabExecutor 
         getServer().getPluginManager().registerEvents(this, this);
         comando("menu", this);
         comando("westmenu", new ComandoReload(this));
+        Luoghi luoghi = new Luoghi(this);
+        getServer().getPluginManager().registerEvents(new it.westsmp.common.Gui.Gestore(this), this);
+        Case case_ = new Case(this);
+        getServer().getPluginManager().registerEvents(case_, this);
+        comandoGiocatore("case", (p, a) -> case_.apri(p, 0), (s, a) -> List.of());
+        comandoGiocatore("luoghi", (p, a) -> luoghi.apriWarp(p, 0), (s, a) -> List.of());
     }
 
     @Override
     public void onDisable() {
+        it.westsmp.common.Gui.chiudiTutti();
         for (Player p : getServer().getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof Menu) {
                 p.closeInventory();
@@ -136,7 +143,7 @@ public final class WestMenu extends WestPlugin implements Listener, TabExecutor 
     }
 
     /** Esegue il comando passando dall'evento, così WestCombat può bloccarlo in combattimento. */
-    private void esegui(Player p, String comando) {
+    void esegui(Player p, String comando) {
         PlayerCommandPreprocessEvent controllo = new PlayerCommandPreprocessEvent(p, "/" + comando);
         getServer().getPluginManager().callEvent(controllo);
         if (!controllo.isCancelled()) {

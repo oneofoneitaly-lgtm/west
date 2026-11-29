@@ -2,7 +2,7 @@ name: WestSociale
 version: '${version}'
 main: it.westsmp.sociale.WestSociale
 api-version: '1.21'
-description: Profili, amici, pacchi e oggetti in chat per WestSMP
+description: Profili, amici, pacchi, inviti e oggetti in chat per WestSMP
 authors: [Adryh01]
 softdepend: [Vault, Essentials, LPC]
 commands:
@@ -20,6 +20,12 @@ commands:
     permission: westsociale.usa
   mostra:
     description: Mostra in chat l'oggetto che hai in mano
+    permission: westsociale.usa
+  invitato:
+    description: Scrivi chi ti ha invitato sul server
+    permission: westsociale.usa
+  inviti:
+    description: Gli amici che hai portato
     permission: westsociale.usa
   westsociale:
     description: Ricarica il plugin

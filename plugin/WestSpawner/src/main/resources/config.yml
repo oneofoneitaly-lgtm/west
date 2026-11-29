@@ -1,0 +1,24 @@
+# WestSpawner - dopo le modifiche: /westspawner reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+# quanti spawner dello stesso mostro si possono impilare in un blocco
+pila-massima: 10
+
+descrizione-oggetto:
+  - "<gray>Mostro: <white><mostro>"
+  - "<yellow>Piazzalo, poi clicca con un altro uguale per impilarlo"
+
+messaggi:
+  nome-oggetto: "<gold><bold>Spawner</bold> <white><mostro>"
+  ricaricato: "<prefisso><green>Configurazione ricaricata!"
+  uso: "<prefisso><gray>Usa: <white>/westspawner dai NOME MOSTRO [quanti] <gray>o <white>/westspawner reload"
+  dato: "<prefisso><green>Dati <quanti> spawner (<mostro>) a <giocatore>."
+  info: "<prefisso><gray>Spawner di <white><mostro><gray>: pila <white><pila>/<massimo>"
+  niente-uova: "<prefisso><red>Non puoi cambiare il mostro di uno spawner."
+  diverso: "<prefisso><red>Qui puoi impilare solo spawner di <white><mostro><red>."
+  pila-piena: "<prefisso><red>La pila è al massimo (<massimo>)."
+  impilato: "<prefisso><green>Pila di <mostro>: <white><pila>/<massimo>"
+  serve-velluto: "<prefisso><red>Serve un piccone con <white>Tocco di velluto<red>. <gray>(Accovacciato lo distruggi lo stesso)"
+  raccolto: "<prefisso><green>Raccolti <white><quanti> <green>spawner di <mostro>. <gray>Restano: <resta>"

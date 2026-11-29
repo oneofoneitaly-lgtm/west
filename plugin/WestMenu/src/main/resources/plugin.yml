@@ -2,13 +2,19 @@ name: WestMenu
 version: '${version}'
 main: it.westsmp.menu.WestMenu
 api-version: '1.21'
-description: Menu principale di WestSMP
+description: Menu principale, case e warp di WestSMP
 authors: [Adryh01]
 softdepend: [Essentials, WestCombat]
 commands:
   menu:
     description: Apre il menu
     aliases: [west]
+  case:
+    description: Le tue case in un menu
+    aliases: [mycase, menucase]
+  luoghi:
+    description: I warp in un menu
+    aliases: [menuwarp, posti]
   westmenu:
     description: Ricarica il plugin
     permission: westmenu.admin

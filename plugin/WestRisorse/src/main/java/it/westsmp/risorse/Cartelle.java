@@ -14,7 +14,10 @@ import java.util.regex.Pattern;
 final class Cartelle {
 
     static final String PREFISSO = "westsmp_risorse_";
+    /** i mondi dell'evento End */
+    static final String END = "westsmp_end_";
     private static final Pattern NOME = Pattern.compile(PREFISSO + "(\\d{1,9})");
+    private static final Pattern NOME_END = Pattern.compile(END + "(\\d{1,9})");
 
     private Cartelle() {
     }
@@ -25,9 +28,19 @@ final class Cartelle {
         return m.matches() ? Integer.parseInt(m.group(1)) : -1;
     }
 
+    /** Il numero di un End dell'evento, oppure -1. */
+    static int numeroEnd(String nome) {
+        Matcher m = NOME_END.matcher(nome);
+        return m.matches() ? Integer.parseInt(m.group(1)) : -1;
+    }
+
     /** Si cancella solo un nostro mondo più vecchio di quello in uso. */
     static boolean cancellabile(String nome, int corrente) {
-        int n = numero(nome);
+        return cancellabile(PREFISSO, nome, corrente);
+    }
+
+    static boolean cancellabile(String prefisso, String nome, int corrente) {
+        int n = prefisso.equals(END) ? numeroEnd(nome) : numero(nome);
         return n >= 0 && n < corrente;
     }
 
@@ -36,8 +49,8 @@ final class Cartelle {
      * seguiti: si toglie il collegamento, non quello a cui punta.
      */
     static void cancella(Path cartella) throws IOException {
-        if (!Files.isDirectory(cartella, LinkOption.NOFOLLOW_LINKS) || numero(
-                cartella.getFileName().toString()) < 0) {
+        String nome = cartella.getFileName().toString();
+        if (!Files.isDirectory(cartella, LinkOption.NOFOLLOW_LINKS) || numero(nome) < 0 && numeroEnd(nome) < 0) {
             return;
         }
         Files.walkFileTree(cartella, new SimpleFileVisitor<>() {

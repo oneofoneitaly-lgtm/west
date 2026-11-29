@@ -260,5 +260,38 @@ oggetti:
       - "<yellow>Clicca per aprire"
     comando: "discord"
 
+# /home senza nome (e /case) apre il menu delle case. Quante case spettano a ogni
+# rango lo decide "sethome-multiple" nel config di Essentials.
+case:
+  menu-su-home: true
+  # chi perde il VIP tiene le case in più salvate, ma non può usarle finché non lo riprende
+  blocca-oltre-limite: true
+  # come si chiamano nel menu i gradini di "sethome-multiple"
+  nomi-gradini:
+    default: "Base"
+    vip: "VIP"
+    staff: "Infernal"
+  comando-negozio: "vip"
+  # mondi in cui dal menu non si salvano case
+  mondi-senza-case: [lobby, westsmp_arene]
+
+# /luoghi: i warp di Essentials come icone da cliccare.
+luoghi:
+  titolo-warp: "<dark_gray>Warp"
+  # icona scelta per un warp o una casa con questo nome
+  icone:
+    spawn: COMPASS
+    shop: EMERALD
+    negozio: EMERALD
+    miniera: IRON_PICKAXE
+    pvp: IRON_SWORD
+    farm: WHEAT
+    base: OAK_DOOR
+
 messaggi:
   solo-giocatori: "<prefisso><red>Solo i giocatori possono aprire il menu."
+  senza-essentials: "<prefisso><red>Il menu non è disponibile ora."
+  casa-bloccata: "<prefisso><red>Questa casa è bloccata: serve il rango <white><rango><red>. <gray>Vedi <white>/vip"
+  casa-posto-bloccato: "<prefisso><red>Per questa casa serve il rango <white><rango><red>."
+  casa-non-qui: "<prefisso><red>Qui non puoi salvare una casa."
+  nessun-warp: "<prefisso><gray>Non ci sono ancora warp."

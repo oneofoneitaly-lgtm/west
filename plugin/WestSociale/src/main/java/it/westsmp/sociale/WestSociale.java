@@ -43,6 +43,10 @@ public final class WestSociale extends WestPlugin implements Listener {
                 ? List.of("aggiungi", "accetta", "rimuovi", "lista") : a.length == 2 ? null : List.of());
         comandoGiocatore("pacco", pacchi::comando, (s, a) -> a.length == 1 ? null : List.of());
         comandoGiocatore("mostra", (p, a) -> mostra(p), (s, a) -> List.of());
+        Inviti inviti = new Inviti(this, Dati.apri(new File(getDataFolder(), "inviti.yml")));
+        comandoGiocatore("invitato", inviti::comando, (s, a) -> a.length == 1 ? null : List.of());
+        comandoGiocatore("inviti", (p, a) -> inviti.elenco(p), (s, a) -> List.of());
+        getServer().getScheduler().runTaskTimer(this, inviti::minuto, 600L, 1200L);
         comando("westsociale", new ComandoReload(this));
     }
 

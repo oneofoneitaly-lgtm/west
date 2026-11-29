@@ -2,13 +2,17 @@ name: WestRisorse
 version: '${version}'
 main: it.westsmp.risorse.WestRisorse
 api-version: '1.21'
-description: Mondo risorse che si rinnova
+description: Mondo risorse che si rinnova ed evento End
 authors: [Adryh01]
 softdepend: [Essentials]
 commands:
   risorse:
     description: Vai nel mondo risorse
     aliases: [risorsa]
+    permission: westrisorse.usa
+  end:
+    description: L'evento End della settimana
+    aliases: [evento-end, drago]
     permission: westrisorse.usa
   westrisorse:
     description: Ricarica il plugin

@@ -1,0 +1,16 @@
+name: WestSpawner
+version: '${version}'
+main: it.westsmp.spawner.WestSpawner
+api-version: '1.21'
+description: Spawner raccoglibili e impilabili per WestSMP
+authors: [Adryh01]
+softdepend: [WestClaim, WorldGuard]
+commands:
+  westspawner:
+    description: Ricarica o da spawner
+    permission: westspawner.admin
+permissions:
+  westspawner.usa:
+    default: true
+  westspawner.admin:
+    default: op

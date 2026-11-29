@@ -1,0 +1,49 @@
+# WestGuardaroba - dopo le modifiche: /westguardaroba reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+titolo-menu: "<dark_gray>Guardaroba del West"
+descrizione-in-testa:
+  - "<gray>Solo estetica: non protegge"
+  - "<yellow>Clicca per toglierlo"
+
+# Il nome della voce deve essere quello del modello nella pack.
+# Con "permesso" il cappello non si compra: lo ha chi ha quel permesso
+# (per esempio westsmp.vip, assegnato con LuckPerms).
+cappelli:
+  cowboy:
+    nome: "<#c98a4b><bold>Cappello da cowboy"
+    prezzo: 15000
+  cowboy_nero:
+    nome: "<dark_gray><bold>Cappello del bandito"
+    prezzo: 30000
+  sceriffo:
+    nome: "<gold><bold>Cappello da sceriffo"
+    prezzo: 60000
+  bandana:
+    nome: "<red><bold>Bandana"
+    prezzo: 10000
+  minatore:
+    nome: "<yellow><bold>Casco da minatore"
+    prezzo: 25000
+  cilindro:
+    nome: "<white><bold>Cilindro del banchiere"
+    prezzo: 80000
+  aureola:
+    nome: "<#fff6b0><bold>Aureola"
+    prezzo: 150000
+  corona:
+    nome: "<gradient:#ffd56b:#ff9a3c><bold>Corona d'oro</bold></gradient>"
+    prezzo: 500000
+
+messaggi:
+  ricaricato: "<prefisso><green>Configurazione ricaricata!"
+  uso-admin: "<prefisso><gray>Usa: <white>/westguardaroba dai|togli NOME CAPPELLO"
+  fatto: "<prefisso><green>Guardaroba di <giocatore> aggiornato."
+  soldi-insufficienti: "<prefisso><red>Non hai abbastanza soldi."
+  comprato: "<prefisso><green>Ora è tuo: <cappello>"
+  indossato: "<prefisso><gray>Indossi: <cappello>"
+  tolto: "<prefisso><gray>Cappello tolto. Lo ritrovi in <white>/cappelli<gray>."
+  togli-elmo: "<prefisso><yellow>Togli prima l'elmo: il cappello comparirà appena la testa è libera."
+  non-qui: "<prefisso><red>Qui non puoi cambiare cappello."
