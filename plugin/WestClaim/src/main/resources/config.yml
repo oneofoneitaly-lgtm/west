@@ -46,7 +46,7 @@ messaggi:
   non-tuo: "<prefisso><red>Questo terreno è di <white><giocatore><red>."
   info: "<prefisso><gray>Terreno di <white><giocatore> <gray>(<larghezza>x<lunghezza>). Fidati: <white><fidati>"
   lista-titolo: "<prefisso><gray>I tuoi claim: <white><numero>/<limite> <dark_gray>• <white><blocchi>/<massimo> <gray>blocchi"
-  lista-riga: "<dark_gray>▸ <white><mondo> <gray>x <x> z <z> <dark_gray>(<blocchi> blocchi)"
+  lista-riga: "<dark_gray><white><mondo> <gray>x <x> z <z> <dark_gray>(<blocchi> blocchi)"
   senza-permesso: "<prefisso><red>Non hai il permesso."
   bypass-acceso: "<prefisso><yellow>Bypass dei claim attivo."
   bypass-spento: "<prefisso><gray>Bypass dei claim spento."

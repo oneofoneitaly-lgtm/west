@@ -44,91 +44,91 @@ attivita:
       slot: 10
       materiale: IRON_SWORD
       nome: "<red><bold>Duelli"
-      descrizione: ["<gray>Sfida: /duello NOME", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Sfida: /duello NOME", " ", "<yellow>Clicca per aprire"]
       comando: "duello"
     corse:
       slot: 11
       materiale: SADDLE
       nome: "<gold><bold>Corse di cavalli"
-      descrizione: ["<gray>Due giri di pista", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Due giri di pista", " ", "<yellow>Clicca per aprire"]
       comando: "corsa"
     miniere:
       slot: 12
       materiale: IRON_PICKAXE
       nome: "<gray><bold>Miniere abbandonate"
-      descrizione: ["<gray>Mostri, un capo e un premio", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Mostri, un capo e un premio", " ", "<yellow>Clicca per aprire"]
       comando: "miniere"
     parkour:
       slot: 13
       materiale: FEATHER
       nome: "<aqua><bold>Parkour"
-      descrizione: ["<gray>Salta contro il tempo", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Salta contro il tempo", " ", "<yellow>Clicca per aprire"]
       comando: "parkour"
     boss:
       slot: 14
       materiale: CROSSBOW
       nome: "<dark_red><bold>Boss Bandito"
-      descrizione: ["<gray>Quando arriva il prossimo", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Quando arriva il prossimo", " ", "<yellow>Clicca per aprire"]
       comando: "boss"
     tesoro:
       slot: 15
       materiale: FILLED_MAP
       nome: "<yellow><bold>Caccia al tesoro"
-      descrizione: ["<gray>Una mappa e una X da trovare", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Una mappa e una X da trovare", " ", "<yellow>Clicca per aprire"]
       comando: "tesoro"
     pesca:
       slot: 16
       materiale: FISHING_ROD
       nome: "<blue><bold>Gara di pesca"
-      descrizione: ["<gray>Chi prende il pesce più grande", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Chi prende il pesce più grande", " ", "<yellow>Clicca per aprire"]
       comando: "pesca"
     mercante:
       slot: 19
       materiale: EMERALD
       nome: "<green><bold>Mercante itinerante"
-      descrizione: ["<gray>Offerte rare, a tempo", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Offerte rare, a tempo", " ", "<yellow>Clicca per aprire"]
       comando: "mercante"
     pass:
       slot: 20
       materiale: NETHER_STAR
       nome: "<light_purple><bold>Pass del West"
-      descrizione: ["<gray>30 livelli di premi", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>30 livelli di premi", " ", "<yellow>Clicca per aprire"]
       comando: "pass"
     titoli:
       slot: 21
       materiale: NAME_TAG
       nome: "<#ffd56b><bold>Obiettivi e titoli"
-      descrizione: ["<gray>Il tuo titolo in chat", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Il tuo titolo in chat", " ", "<yellow>Clicca per aprire"]
       comando: "titoli"
     abilita:
       slot: 22
       materiale: EXPERIENCE_BOTTLE
       nome: "<green><bold>Abilità"
-      descrizione: ["<gray>Miniera, combattimento, pesca", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Miniera, combattimento, pesca", " ", "<yellow>Clicca per aprire"]
       comando: "abilita"
     pet:
       slot: 23
       materiale: BONE
       nome: "<#c8864a><bold>Pet"
-      descrizione: ["<gray>Un amico che ti segue", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Un amico che ti segue", " ", "<yellow>Clicca per aprire"]
       comando: "pet"
     cavallo:
       slot: 24
       materiale: GOLDEN_HORSE_ARMOR
       nome: "<gold><bold>Il tuo cavallo"
-      descrizione: ["<gray>Chiamalo dove vuoi", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Chiamalo dove vuoi", " ", "<yellow>Clicca per aprire"]
       comando: "cavallo"
     risorse:
       slot: 25
       materiale: GRASS_BLOCK
       nome: "<dark_green><bold>Mondo risorse"
-      descrizione: ["<gray>Scava senza rovinare l'SMP", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Scava senza rovinare l'SMP", " ", "<yellow>Clicca per aprire"]
       comando: "risorse"
     vota:
       slot: 31
       materiale: PAPER
       nome: "<white><bold>Vota il server"
-      descrizione: ["<gray>Premi e vote party", " ", "<yellow>▸ Clicca"]
+      descrizione: ["<gray>Premi e vote party", " ", "<yellow>Clicca per aprire"]
       comando: "vota"
 
 messaggi:

@@ -2,6 +2,7 @@
 import json, math, os, random, shutil, zipfile
 from PIL import Image, ImageDraw
 import menu_pack
+import grafica
 
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PACK = os.path.join(RADICE, 'pack')
@@ -355,33 +356,6 @@ def inventari():
 
 SLOT_MENU = [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
 
-def sfondo_menu():
-    """Parte alta del menu /menu (5 righe): 176x107, sopra la texture della cassa."""
-    img = Image.new('RGBA', (176, 107), (0, 0, 0, 0))
-    pannello(img, 176, 107, basso=False)
-    d = ImageDraw.Draw(img)
-    # insegna in legno con il logo
-    d.rectangle([24, 3, 151, 31], fill=(122, 72, 34, 255), outline=(48, 22, 12, 255))
-    for y in (10, 17, 24):
-        d.line([(25, y), (150, y)], fill=(98, 56, 26, 255))
-    d.line([(25, 4), (150, 4)], fill=(180, 118, 62, 255))
-    for x in (27, 147):
-        for y in (6, 27):
-            d.rectangle([x, y, x+1, y+1], fill=(225, 205, 165, 255))
-    insegna = logo(27)
-    img.alpha_composite(insegna, ((176 - insegna.width)//2, 4))
-    for slot in SLOT_MENU:
-        x, y = 7 + (slot % 9)*18, 17 + (slot//9)*18
-        d.rectangle([x-1, y-1, x+18, y+18], outline=(196, 134, 36, 255))
-        casella(img, x, y)
-    verde, ombra = (74, 126, 62, 255), (46, 84, 42, 255)
-    for bx in (8, 152):  # nelle due colonne laterali, libere da oggetti
-        d.rectangle([bx+5, 40, bx+10, 98], fill=verde, outline=ombra)
-        d.rectangle([bx, 54, bx+3, 70], fill=verde, outline=ombra); d.rectangle([bx+3, 67, bx+5, 70], fill=verde)
-        d.rectangle([bx+12, 46, bx+15, 60], fill=verde, outline=ombra); d.rectangle([bx+10, 57, bx+12, 60], fill=verde)
-        d.rectangle([bx, 98, bx+15, 101], fill=(176, 126, 72, 255))
-    return img
-
 # ---------------- casse e chiavi ----------------
 # tipo: legno scuro/chiaro, metallo scuro/medio/chiaro, gemma scura/media/chiara
 CASSE = {
@@ -647,14 +621,14 @@ def principale():
     carattere('logo_piccolo', logo(96), 0xE101, 32, 31)
     for nome, codice, tavolozza, disegno in ICONE:
         carattere('icona_' + nome, icona(tavolozza, disegno), codice, 8, 7)
+    # statistiche sotto il nome (WestBoard)
+    for nome, codice, disegno in grafica.SOTTO_NOME:
+        carattere('sotto_' + nome, grafica.icona_sotto_nome(disegno), codice, 9, 8)
     scrivi_json(os.path.join(PACK, 'assets', 'minecraft', 'font', 'default.json'), {"providers": providers})
 
-    salva(sfondo_menu(), 'westsmp', 'textures', 'font', 'menu.png')
-    disegnati = menu_pack.genera(GRANDI, salva, scrivi_json, os.path.join(PACK, 'assets', 'westsmp'))
-    scrivi_json(os.path.join(PACK, 'assets', 'westsmp', 'font', 'gui.json'), {"providers": [
-        {"type": "space", "advances": {chr(0xF808): -8}},
-        {"type": "bitmap", "file": "westsmp:font/menu.png", "height": 107, "ascent": 13, "chars": [chr(0xE200)]}]
-        + disegnati})
+    disegnati = menu_pack.genera(GRANDI, salva, scrivi_json, os.path.join(PACK, 'assets', 'westsmp'),
+                                 SLOT_MENU, logo)
+    scrivi_json(os.path.join(PACK, 'assets', 'westsmp', 'font', 'gui.json'), {"providers": disegnati})
 
     for nome, img in inventari().items():
         salva(img, 'minecraft', 'textures', 'gui', 'container', nome + '.png')

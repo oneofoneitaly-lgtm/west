@@ -1,11 +1,29 @@
 # WestBoard - \uE1.. sono logo e icone del resource pack
-versione: 3
+versione: 4
 # Segnaposto: <giocatore> <rango> <online> <max> <ping> <uccisioni> <morti> <tempo> <soldi> <x> <y> <z>
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 aggiorna-ogni-tick: 20
 # rango sopra la testa e tab ordinata per importanza
 taghette-sopra-la-testa: true
+
+# il nome dello staff prende il colore della sua taghetta. Per cambiarne uno aggiungi ad esempio:
+#   helper:
+#     nome: "#3ebc46"   (chat e tab: qualsiasi colore)
+#     testa: green      (sopra la testa: solo i 16 colori di Minecraft)
+colori-staff:
+  attivi: true
+
+# statistiche sotto il nome di ogni giocatore (il gioco le mostra entro circa 10 blocchi)
+sotto-il-nome:
+  attiva: true
+  # ogni quanti secondi si passa alla pagina successiva
+  secondi: 7
+  # una riga per pagina. Segnaposto: <vita> <soldi> <ore> <uccisioni> <morti> <clan>
+  pagine:
+    - "<white>\uE120</white> <#ff5555><vita> <dark_gray>| <white>\uE121</white> <#55ff55><soldi> <dark_gray>| <white>\uE122</white> <#ffaa00><ore>"
+    - "<white>\uE123</white> <#ff5555><uccisioni> <dark_gray>| <white>\uE124</white> <#ffaa00><morti> <dark_gray>| <white>\uE125</white> <gray><clan>"
+  nessun-clan: "[N/A]"
 
 scoreboard:
   attiva: true

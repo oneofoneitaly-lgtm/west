@@ -148,7 +148,7 @@ public final class WestClassifiche extends WestPlugin implements Listener {
         Material[] icone = {Material.GOLD_INGOT, Material.IRON_SWORD, Material.SKELETON_SKULL, Material.CLOCK};
         for (int i = 0; i < TIPI.size(); i++) {
             String altro = TIPI.get(i);
-            gui.metti(28 + i * 2, Oggetti.crea(this, icone[i], "<bold>" + titolo(altro), "<yellow>▸ Clicca"),
+            gui.metti(28 + i * 2, Oggetti.crea(this, icone[i], "<bold>" + titolo(altro), "<yellow>Clicca per aprire"),
                     clic -> apri(clic.giocatore(), altro));
         }
         gui.apri(p);

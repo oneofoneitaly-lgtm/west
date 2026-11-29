@@ -89,7 +89,7 @@ public abstract class WestPlugin extends JavaPlugin {
 
     /** Trasforma un testo del config in componente, applicando il font. */
     public Component testo(String grezzo, TagResolver... segnaposto) {
-        String s = grezzo == null ? "" : grezzo;
+        String s = grezzo == null ? "" : senzaFregi(grezzo);
         String prefisso = getConfig().getString("prefisso", "");
         if (getConfig().getBoolean("piccole-maiuscole", true)) {
             s = Font.piccolo(s);
@@ -99,6 +99,14 @@ public abstract class WestPlugin extends JavaPlugin {
                 TagResolver.resolver(segnaposto),
                 Placeholder.component("prefisso", MINI.deserialize(prefisso)));
         return MINI.deserialize(s, tutti);
+    }
+
+    /** Toglie freccette e spunte rimaste nelle configurazioni create dalle versioni precedenti. */
+    static String senzaFregi(String s) {
+        for (String fregio : new String[]{"\u25B8 ", " \u25B8", "\u2714 ", "\u2716 "}) {
+            s = s.replace(fregio, "");
+        }
+        return s;
     }
 
     /** Come {@link #testo} ma senza il font piccolo: per cartelli e scritte fluttuanti. */

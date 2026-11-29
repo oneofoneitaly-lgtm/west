@@ -203,7 +203,7 @@ final class Aste implements Listener {
                     WestEconomia.val("nome", a.nome()))));
             righe.add(Oggetti.dritto(plugin.testo("<gray>Scade tra: <white>"
                     + Cifre.durata(a.scade() - System.currentTimeMillis()))));
-            righe.add(Oggetti.dritto(plugin.testo(mio ? "<red>▸ Clicca per ritirare" : "<yellow>▸ Clicca per comprare")));
+            righe.add(Oggetti.dritto(plugin.testo(mio ? "<red>Clicca per ritirare" : "<yellow>Clicca per comprare")));
             ItemStack mostra = a.oggetto().clone();
             var meta = mostra.getItemMeta();
             if (meta != null) {
@@ -227,7 +227,7 @@ final class Aste implements Listener {
                     clic -> elenco(clic.giocatore(), corrente - 1, soloMiei));
         }
         if (corrente < ultima) {
-            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva ▸"),
+            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva"),
                     clic -> elenco(clic.giocatore(), corrente + 1, soloMiei));
         }
         gui.metti(48, Oggetti.crea(plugin, Material.WRITABLE_BOOK,
@@ -236,7 +236,7 @@ final class Aste implements Listener {
         gui.metti(49, Oggetti.crea(plugin, Material.GOLD_INGOT, "<gold><bold>Come vendere",
                 "<gray>Prendi l'oggetto in mano e scrivi", "<white>/ah vendi PREZZO"));
         gui.metti(50, Oggetti.crea(plugin, Material.CHEST, "<green><bold>Da ritirare",
-                "<gray>Oggetti: <white>" + daRitirare(p.getUniqueId()).size(), "<yellow>▸ Clicca"),
+                "<gray>Oggetti: <white>" + daRitirare(p.getUniqueId()).size(), "<yellow>Clicca per aprire"),
                 clic -> {
                     ritira(clic.giocatore());
                     elenco(clic.giocatore(), corrente, soloMiei);

@@ -151,7 +151,7 @@ final class Titoli implements Listener {
             long serve = titoli.getLong(id + ".serve");
             long ho = Math.min(serve, valore(p, titoli.getString(id + ".tipo", "")));
             Material icona = id.equals(scelto) ? Material.EMERALD : mio ? Material.NAME_TAG : Material.GRAY_DYE;
-            String stato = id.equals(scelto) ? "<green>In uso" : mio ? "<yellow>▸ Clicca per usarlo"
+            String stato = id.equals(scelto) ? "<green>In uso" : mio ? "<yellow>Clicca per usarlo"
                     : "<red>Progresso: <white>" + ho + "<gray>/<white>" + serve;
             gui.metti(i, Oggetti.crea(plugin, icona,
                     (mio ? "<gold>" : "<gray>") + titoli.getString(id + ".nome", id),

@@ -96,7 +96,7 @@ public final class WestComfort extends WestPlugin implements Listener {
 
     private void voce(Gui gui, Player p, int slot, String funzione, Material icona, String nome, String come) {
         gui.metti(slot, Oggetti.crea(this, icona, nome, come, " ",
-                attiva(p, funzione) ? "<green>✔ Attivo" : "<red>✖ Spento", "<yellow>▸ Clicca per cambiare"), clic -> {
+                attiva(p, funzione) ? "<green>Attivo" : "<red>Spento", "<yellow>Clicca per cambiare"), clic -> {
             var dati = clic.giocatore().getPersistentDataContainer();
             if (dati.has(spento(funzione), PersistentDataType.BYTE)) {
                 dati.remove(spento(funzione));

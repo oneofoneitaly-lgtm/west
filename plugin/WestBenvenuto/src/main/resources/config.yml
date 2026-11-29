@@ -12,7 +12,7 @@ link:
 # Testo mostrato nella lista server (2 righe)
 motd:
   attivo: true
-  riga1: "      <gradient:#ff7a18:#ffd56b><bold>✦ WestSMP ✦</bold></gradient> <dark_gray>| <white>Survival 1.21.11"
+  riga1: "      <gradient:#ff7a18:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>| <white>Survival 1.21.11"
   riga2: "        <gray>Entra e conquista il <#ff9a3c>selvaggio west<gray>!"
 
 titolo:
@@ -41,9 +41,9 @@ benvenuto-privato:
   - "  <gradient:#ff7a18:#ffd56b><bold>BENVENUTO SU WestSMP</bold></gradient>"
   - " "
   - "  <gray>Ciao <white><giocatore><gray>, buona avventura!"
-  - "  <#ff9a3c>▸ <click:run_command:'/menu'><white>/menu</click> <gray>per aprire il menu"
-  - "  <#ff9a3c>▸ <click:run_command:'/rtp'><white>/rtp</click> <gray>per esplorare il mondo"
-  - "  <#ff9a3c>▸ <click:run_command:'/regole'><white>/regole</click> <gray>per leggere le regole"
+  - "  <#ff9a3c><click:run_command:'/menu'><white>/menu</click> <gray>per aprire il menu"
+  - "  <#ff9a3c><click:run_command:'/rtp'><white>/rtp</click> <gray>per esplorare il mondo"
+  - "  <#ff9a3c><click:run_command:'/regole'><white>/regole</click> <gray>per leggere le regole"
   - " "
 
 regole:

@@ -30,6 +30,7 @@ final class Pass {
     private static final List<String> CONTATORI = List.of("boss", "duelli", "corse", "miniere", "parkour",
             "tesori", "pesca", "voti", "affari");
     private static final int PER_PAGINA = 9;
+    private static final int NUMERI_DISEGNATI = 60;
 
     private final WestCarriera plugin;
     private final Dati dati;
@@ -195,14 +196,14 @@ final class Pass {
         List<String> stato = stato(p);
         List<String> pass = new ArrayList<>(stato);
         pass.add(" ");
-        pass.add("<yellow>▸ Clicca per vedere i livelli");
+        pass.add("<yellow>Clicca per vedere i livelli");
         Sfondo.area(gui, 0, 0, 4, 4, Sfondo.invisibile(plugin, "<gold><bold>Pass del West", pass),
                 clic -> livelli(clic.giocatore()));
         double prezzo = plugin.getConfig().getDouble("pass.prezzo-premium", 100000);
-        List<String> premium = premium(p) ? List.of("<green>✔ Premium attivo in questa stagione")
-                : prezzo <= 0 ? List.of("<gray>Incluso nei ranghi VIP", " ", "<yellow>▸ Clicca per vedere i VIP")
+        List<String> premium = premium(p) ? List.of("<green>Premium attivo in questa stagione")
+                : prezzo <= 0 ? List.of("<gray>Incluso nei ranghi VIP", " ", "<yellow>Clicca per vedere i VIP")
                 : List.of("<gray>Premi extra a ogni livello", "<gray>Costa <gold>" + Cifre.soldi(prezzo)
-                        + " <gray>oppure è incluso nel VIP", " ", "<yellow>▸ Clicca per comprarlo");
+                        + " <gray>oppure è incluso nel VIP", " ", "<yellow>Clicca per comprarlo");
         Sfondo.area(gui, 0, 4, 4, 2, Sfondo.invisibile(plugin, "<green><bold>Premium", premium), clic -> {
             Player chi = clic.giocatore();
             chi.closeInventory();
@@ -213,10 +214,10 @@ final class Pass {
             }
         });
         Sfondo.area(gui, 4, 0, 5, 3, Sfondo.invisibile(plugin, "<light_purple><bold>Missioni",
-                List.of("<gray>Obiettivi di oggi e della settimana", " ", "<yellow>▸ Clicca")),
+                List.of("<gray>Obiettivi di oggi e della settimana", " ", "<yellow>Clicca per aprire")),
                 clic -> clic.giocatore().performCommand("missioni"));
         Sfondo.area(gui, 4, 3, 5, 3, Sfondo.invisibile(plugin, "<gold><bold>Premi",
-                List.of("<gray>Premio giornaliero, casse e kit", " ", "<yellow>▸ Clicca")),
+                List.of("<gray>Premio giornaliero, casse e kit", " ", "<yellow>Clicca per aprire")),
                 clic -> clic.giocatore().performCommand("premi"));
         gui.apri(p);
     }
@@ -282,7 +283,7 @@ final class Pass {
         List<String> info = new ArrayList<>(stato(p));
         info.add(" ");
         info.add(premium(p) ? "<light_purple>Premium attivo" : "<gray>Premium: <white>/pass premium");
-        gui.metti(4, Oggetti.crea(plugin, new ItemStack(Material.NETHER_STAR),
+        gui.metti(4, Sfondo.icona(plugin, "icona_stella",
                 "<gold><bold>Pagina " + (mostra + 1) + "/" + pagine, info));
         List<Integer> gratis = dati.yml().getIntegerList(base + ".presi-gratis");
         List<Integer> pagati = dati.yml().getIntegerList(base + ".presi-premium");
@@ -291,20 +292,23 @@ final class Pass {
             if (n > massimo()) {
                 break;
             }
-            gui.metti(9 + i, Oggetti.crea(plugin,
-                    n <= livello ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE,
-                    (n <= livello ? "<green>" : "<gray>") + "Livello " + n));
+            String nome = (n <= livello ? "<green>" : "<gray>") + "Livello " + n;
+            // la pack ha il numero disegnato fino al livello 60
+            gui.metti(9 + i, n <= NUMERI_DISEGNATI
+                    ? Sfondo.icona(plugin, "livello_" + n + (n <= livello ? "_si" : "_no"), nome, List.of())
+                    : Oggetti.crea(plugin, n <= livello ? Material.LIME_STAINED_GLASS_PANE
+                            : Material.GRAY_STAINED_GLASS_PANE, nome));
             casella(gui, 18 + i, p, n, livello, "gratis", gratis.contains(n), true, mostra);
             casella(gui, 36 + i, p, n, livello, "premium", pagati.contains(n), premium(p), mostra);
         }
         if (mostra > 0) {
-            gui.metti(45, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina precedente"),
+            gui.metti(45, Sfondo.icona(plugin, "icona_prima", "<yellow>Pagina precedente", List.of()),
                     clic -> apri(clic.giocatore(), mostra - 1));
         }
         Sfondo.area(gui, 3, 5, 3, 1, Sfondo.invisibile(plugin, "<yellow><bold>Indietro", List.of()),
                 clic -> principale(clic.giocatore()));
         if (mostra < pagine - 1) {
-            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva"),
+            gui.metti(53, Sfondo.icona(plugin, "icona_avanti", "<yellow>Pagina successiva", List.of()),
                     clic -> apri(clic.giocatore(), mostra + 1));
         }
         gui.apri(p);
@@ -318,12 +322,12 @@ final class Pass {
             return;
         }
         boolean su = fila.equals("premium");
-        Material icona = preso ? Material.MINECART : !permesso || n > livello
-                ? (su ? Material.ENDER_CHEST : Material.CHEST) : Material.CHEST_MINECART;
+        String icona = preso ? "icona_spunta" : !permesso ? "icona_lucchetto"
+                : n > livello ? "icona_regalo_chiuso" : su ? "icona_regalo_premium" : "icona_regalo";
         String stato = preso ? "<green>Già ritirato" : !permesso ? "<red>Serve il premium"
-                : n > livello ? "<red>Livello non raggiunto" : "<yellow>▸ Clicca per ritirare";
-        gui.metti(slot, Oggetti.crea(plugin, icona, (su ? "<light_purple>Premium " : "<gold>Gratis ") + n,
-                "<white>" + nome, " ", stato), clic -> ritira(clic.giocatore(), n, fila, pagina));
+                : n > livello ? "<red>Livello non raggiunto" : "<yellow>Clicca per ritirare";
+        gui.metti(slot, Sfondo.icona(plugin, icona, (su ? "<light_purple>Premium " : "<gold>Gratis ") + n,
+                List.of("<white>" + nome, " ", stato)), clic -> ritira(clic.giocatore(), n, fila, pagina));
     }
 
     private void ritira(Player p, int n, String fila, int pagina) {

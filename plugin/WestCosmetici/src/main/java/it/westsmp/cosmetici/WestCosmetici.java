@@ -96,12 +96,12 @@ public final class WestCosmetici extends WestPlugin implements Listener {
             gui.metti(i, Gui.vuoto(this));
         }
         gui.metti(11, Oggetti.crea(this, Material.BLAZE_POWDER, "<gold><bold>Scie", "<gray>Particelle mentre cammini",
-                "<yellow>▸ Clicca"), c -> categoria(c.giocatore(), "scie", "<gold><bold>Scie"));
+                "<yellow>Clicca per aprire"), c -> categoria(c.giocatore(), "scie", "<gold><bold>Scie"));
         gui.metti(13, Oggetti.crea(this, Material.NAME_TAG, "<aqua><bold>Colore del nome",
-                "<gray>In chat, tab e sopra la testa", "<yellow>▸ Clicca"),
+                "<gray>In chat, tab e sopra la testa", "<yellow>Clicca per aprire"),
                 c -> categoria(c.giocatore(), "colori", "<aqua><bold>Colore del nome"));
         gui.metti(15, Oggetti.crea(this, Material.BELL, "<yellow><bold>Messaggio di entrata",
-                "<gray>Annuncia il tuo arrivo", "<yellow>▸ Clicca"),
+                "<gray>Annuncia il tuo arrivo", "<yellow>Clicca per aprire"),
                 c -> categoria(c.giocatore(), "entrate", "<yellow><bold>Messaggio di entrata"));
         gui.apri(p);
     }
@@ -127,8 +127,8 @@ public final class WestCosmetici extends WestPlugin implements Listener {
                 }
                 boolean permesso = p.hasPermission(s.getString(id + ".permesso", "westcosmetici.admin"));
                 Material icona = Material.matchMaterial(s.getString(id + ".icona", "PAPER"));
-                String stato = id.equals(attuale) ? "<green>✔ In uso"
-                        : permesso ? "<yellow>▸ Clicca per usare"
+                String stato = id.equals(attuale) ? "<green>In uso"
+                        : permesso ? "<yellow>Clicca per usare"
                         : "<red>Serve il rango " + s.getString(id + ".rango", "superiore");
                 gui.metti(slot++, Oggetti.crea(this, icona == null ? Material.PAPER : icona,
                         s.getString(id + ".nome", id), stato), clic -> {
@@ -196,7 +196,8 @@ public final class WestCosmetici extends WestPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void chat(AsyncPlayerChatEvent event) {
         String codice = colori.get(event.getPlayer().getUniqueId());
-        if (codice == null) {
+        // allo staff il nome lo colora WestBoard, come la taghetta
+        if (codice == null || event.getPlayer().hasMetadata("westsmp_staffcolore")) {
             return;
         }
         String formato = event.getFormat();

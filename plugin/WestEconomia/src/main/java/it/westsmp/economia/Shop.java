@@ -86,7 +86,7 @@ final class Shop {
             String base = "shop." + categoria + ".";
             Material icona = Material.matchMaterial(plugin.getConfig().getString(base + "icona", "CHEST"));
             gui.metti(posti[i++], Oggetti.crea(plugin, icona == null ? Material.CHEST : icona,
-                    plugin.getConfig().getString(base + "nome", categoria), "<yellow>▸ Clicca"),
+                    plugin.getConfig().getString(base + "nome", categoria), "<yellow>Clicca per aprire"),
                     clic -> categoria(clic.giocatore(), categoria, 0));
         }
         gui.metti(4, saldo(p));
@@ -142,7 +142,7 @@ final class Shop {
                     clic -> disegna(gui, clic.giocatore(), categoria, pagina - 1));
         }
         if ((pagina + 1) * PER_PAGINA < lista.size()) {
-            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva ▸"),
+            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva"),
                     clic -> disegna(gui, clic.giocatore(), categoria, pagina + 1));
         }
         gui.metti(48, Oggetti.crea(plugin, Material.BARRIER, "<red>Torna alle categorie"),

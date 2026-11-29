@@ -4,7 +4,7 @@ rootProject.name = 'westsmp'
 ['WestBenvenuto', 'WestChat', 'WestBoard', 'WestMenu', 'WestRTP', 'WestTombe', 'WestCombat', 'WestRanghi',
  'WestEconomia', 'WestLavori', 'WestClaim', 'WestClan', 'WestCasse', 'WestPremi', 'WestEventi',
  'WestComfort', 'WestClassifiche', 'WestCosmetici', 'WestStaff', 'WestLobby', 'WestKit', 'WestNPC', 'WestAC',
- 'WestArene', 'WestFrontiera', 'WestCarriera', 'WestPet', 'WestRisorse'].each { nome ->
+ 'WestArene', 'WestFrontiera', 'WestCarriera', 'WestPet', 'WestRisorse', 'WestSociale', 'WestExtra'].each { nome ->
     include ":${nome}"
     project(":${nome}").projectDir = file("plugin/${nome}")
 }

@@ -1,5 +1,5 @@
 # WestCombat
-versione: 4
+versione: 5
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -11,6 +11,13 @@ punisci-timeout: false
 # blocca ogni teletrasporto da comando o plugin (home, tpa, warp, rtp...)
 blocca-teletrasporti: true
 comandi-bloccati:
+  - pacco
+  - pacchi
+  - bottiglia
+  - xpbottle
+  - siediti
+  - sit
+  - siedi
   - home
   - homes
   - ehome

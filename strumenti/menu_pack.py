@@ -1,9 +1,12 @@
-"""I menu disegnati (pass, premi, missioni, VIP) e il cartellone VIP dello spawn.
-Usato da genera_pack.py."""
-import os, re
-from PIL import Image, ImageDraw
+"""I menu disegnati (menu principale, pass, premi, missioni, VIP), le icone dei loro oggetti
+e il tabellone VIP della lobby. Usato da genera_pack.py.
 
-RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+I menu sono disegnati al doppio dei pixel di Minecraft: ogni disegno è diviso in tessere
+(un carattere non può superare 256 pixel) che il titolo del menu rimette una accanto all'altra.
+"""
+import os
+import cartellone, grafica
+from PIL import Image, ImageDraw
 
 # lettere e segni che mancano alle taghette
 ALTRE = {
@@ -30,365 +33,407 @@ ALTRE = {
  ' ':".../.../.../.../.../.../...",
 }
 LETTERE = {}
-
-BIANCO = (255, 255, 255, 255)
-OMBRA = (30, 20, 28, 255)
-ORO = (255, 200, 52, 255)
-
-def larghezza(testo, sx=1):
-    return sum(len(LETTERE[c].split('/')[0]) * sx + sx for c in testo) - sx
-
-def scrivi(d, testo, x, y, colore=BIANCO, sx=1, sy=1, ombra=OMBRA, centro=True):
-    """Scritta a pixel con contorno scuro; x è il centro (o il bordo sinistro)."""
-    if centro:
-        x -= larghezza(testo, sx) // 2
-    punti = []
-    for ch in testo:
-        righe = LETTERE[ch].split('/')
-        for r, riga in enumerate(righe):
-            for c, p in enumerate(riga):
-                if p == '#':
-                    punti.append((x + c * sx, y + r * sy))
-        x += len(righe[0]) * sx + sx
-    if ombra:
-        for px, py in punti:
-            d.rectangle([px - 1, py - 1, px + sx, py + sy], fill=ombra)
-    for px, py in punti:
-        d.rectangle([px, py, px + sx - 1, py + sy - 1], fill=colore)
-
-def scuro(c, f):
-    return tuple(max(0, min(255, round(v * f))) for v in c[:3]) + (255,)
-
-def pixel(d, righe, x, y, tavolozza, scala=1):
-    """Disegnino a pixel: ogni lettera è un colore della tavolozza, il punto è vuoto."""
-    for r, riga in enumerate(righe):
-        for c, ch in enumerate(riga):
-            if ch != '.':
-                d.rectangle([x + c*scala, y + r*scala, x + (c+1)*scala - 1, y + (r+1)*scala - 1],
-                            fill=tavolozza[ch])
-
-def con_contorno(img, righe, x, y, tavolozza, scala=1):
-    d = ImageDraw.Draw(img)
-    for r, riga in enumerate(righe):
-        for c, ch in enumerate(riga):
-            if ch != '.':
-                d.rectangle([x + c*scala - 1, y + r*scala - 1, x + (c+1)*scala, y + (r+1)*scala], fill=OMBRA)
-    pixel(d, righe, x, y, tavolozza, scala)
-
-# ---------------- disegnini ----------------
-
-TAV = {'o': (255, 200, 52, 255), 'O': (200, 130, 20, 255), 'w': (255, 255, 255, 255), 'g': (196, 200, 214, 255),
-       'r': (226, 48, 52, 255), 'R': (150, 20, 30, 255), 'b': (60, 120, 220, 255), 'B': (30, 70, 150, 255),
-       'm': (130, 76, 36, 255), 'M': (86, 48, 22, 255), 'c': (176, 112, 58, 255), 'y': (255, 240, 150, 255),
-       'v': (90, 200, 80, 255), 'p': (170, 90, 220, 255), 'n': (40, 26, 30, 255)}
-
-CORONA = ["o...y...o", "oo.ooo.oo", "ooooooooo", "oorooorOo", "ooooooooo", "OOOOOOOOO"]
-STELLA = ["......y......", ".....yoy.....", ".....yoo.....", "....yoooo....", "yyyyyooooooOO",
-          ".ooooooooooO.", "..ooooooooO..", "...ooooooO...", "...oooooOO...", "..oooo.oOOO..",
-          "..ooo...OOO..", ".oo.......OO.", "............."]
-NASTRO = ["rrrr...bbbb", "rrrr...bbbb", ".rrrr.bbbb.", "..rrrrbbb..", "...rrrbb..."]
-LIBRO = [
-    "..MMMMMMMMM.MMMMMMMMM..",
-    ".MwwwwwwwwwMwwwwwwwwwM.",
-    ".MwggggggwwMwwggggggwM.",
-    ".MwwwwwwwwwMwwwwwwwwwM.",
-    ".MwgggggwwwMwwgggggwwM.",
-    ".MwwwwwwwwwMwwwwwwwwwM.",
-    ".MwggggggwwMwwggggwwwM.",
-    ".MwwwwwwwwwMwwwwwwrrwM.",
-    ".MwggggwwwwMwwgggwrrwM.",
-    ".MwwwwwwwwwMwwwwwwrrwM.",
-    ".MMMMMMMMMMMMMMMMMMrMM.",
-    "..........MMM.....r....",
-    "..........oOO..........",
-    "..........oOO..........",
-    "........ooooOOO........",
-    "......OOOOOOOOOOO......",
-]
-BANDIERA = ["Mrrrrrrr...", "MrrrrrrrRR.", "MrrrrrrrrRR", "MrrrrrrrrRR", "Mrr.rrrrRR.", "M.....rrR..",
-            "M..........", "M..........", "M..........", "MM........."]
-BAULE = [
-    "..cccccccccccccc..",
-    ".cmmmmmmommmmmmmc.",
-    "cmmmmmmmommmmmmmmc",
-    "cmmmmmmmommmmmmmmc",
-    "OOOOOOOyyyOOOOOOOO",
-    "cmmmmmmyoymmmmmmmc",
-    "cmmmmmmyyymmmmmmmc",
-    "cmmmmmmmommmmmmmmc",
-    "cmmmmmmmommmmmmmmc",
-    "cMMMMMMMOMMMMMMMMc",
-    "cccccccccccccccccc",
-]
-REGALO = ["...rr..rr...", "..r..rr..r..", "...rr..rr...", "ooooorrooooo", "oooooRRooooo",
-          ".ooo.rr.ooo.", ".ooo.rr.ooo.", ".ooo.rr.ooo.", ".OOO.RR.OOO."]
-SPADA = [".......ggw", "......gwg.", ".....gwg..", "....gwg...", ".m.gwg....", ".mmwg.....", "..mm......",
-         ".mMmm.....", "mM........", "M........."]
-
-# ---------------- cornici dei menu ----------------
-
-# il menu è largo 176 e alto 222; il disegno sporge 8 ai lati e 24 sopra
-OX, OY = 8, 24
-
-class Foglio:
-    def __init__(self):
-        self.img = Image.new('RGBA', (192, 246), (0, 0, 0, 0))
-        self.d = ImageDraw.Draw(self.img)
-
-    def riquadro(self, x, y, w, h, colore, rilievo=True, bordo=True):
-        """Pannello in coordinate del menu, con il rilievo di Minecraft."""
-        x += OX; y += OY
-        d = self.d
-        if bordo:
-            d.rectangle([x, y, x + w - 1, y + h - 1], fill=OMBRA)
-            x += 1; y += 1; w -= 2; h -= 2
-        d.rectangle([x, y, x + w - 1, y + h - 1], fill=scuro(colore, 1))
-        if rilievo:
-            d.rectangle([x, y, x + w - 1, y + 1], fill=scuro(colore, 1.3))
-            d.rectangle([x, y, x + 1, y + h - 1], fill=scuro(colore, 1.3))
-            d.rectangle([x, y + h - 2, x + w - 1, y + h - 1], fill=scuro(colore, .65))
-            d.rectangle([x + w - 2, y + 1, x + w - 1, y + h - 1], fill=scuro(colore, .65))
-
-    def casella(self, colonna, riga, fondo=(139, 139, 139)):
-        x, y = OX + 7 + colonna * 18, OY + 17 + riga * 18
-        self.casella_a(x - OX, y - OY, fondo)
-
-    def casella_a(self, x, y, fondo=(139, 139, 139)):
-        x += OX; y += OY
-        d = self.d
-        d.rectangle([x, y, x + 17, y + 17], fill=scuro(fondo, 1))
-        d.line([(x, y), (x + 16, y)], fill=scuro(fondo, .42))
-        d.line([(x, y), (x, y + 16)], fill=scuro(fondo, .42))
-        d.line([(x + 1, y + 17), (x + 17, y + 17)], fill=scuro(fondo, 1.8))
-        d.line([(x + 17, y + 1), (x + 17, y + 17)], fill=scuro(fondo, 1.8))
-
-    def testo(self, testo, x, y, colore=BIANCO, sx=1, sy=1, centro=True):
-        scrivi(self.d, testo, x + OX, y + OY, colore, sx, sy, centro=centro)
-
-    def disegno(self, righe, x, y, scala=1):
-        con_contorno(self.img, righe, x + OX, y + OY, TAV, scala)
-
-def base(titolo):
-    """Il menu grigio con l'inventario sotto e il titolo in una targhetta sopra."""
-    f = Foglio()
-    f.riquadro(0, 0, 176, 222, (198, 198, 198))
-    d = f.d
-    for x, y in [(OX, OY), (OX + 175, OY), (OX, OY + 221), (OX + 175, OY + 221)]:
-        d.point((x, y), fill=(0, 0, 0, 0))
-    for r in range(3):
-        for c in range(9):
-            f.casella_a(7 + c * 18, 139 + r * 18)
-    for c in range(9):
-        f.casella_a(7 + c * 18, 197)
-    largo = max(96, larghezza(titolo, 1) + 26)
-    f.riquadro(88 - largo // 2, -19, largo, 22, (150, 150, 158))
-    f.testo(titolo, 88, -12)
-    return f
-
-def pass_principale():
-    f = base('BATTLE PASS')
-    # pannello del pass: libro aperto sul leggio d'oro
-    f.riquadro(7, 17, 72, 72, (52, 50, 66))
-    for r in range(5):
-        f.d.rectangle([OX + 11 + r, OY + 36 + r * 8, OX + 74 - r, OY + 36 + r * 8], fill=(66, 62, 84, 255))
-    f.testo('PASS', 43, 21, BIANCO, 2, 2)
-    f.disegno(LIBRO, 20, 44, 2)
-    # premium
-    f.riquadro(7, 89, 72, 36, (66, 168, 64))
-    f.disegno(CORONA, 34, 93, 2)
-    f.testo('PREMIUM', 43, 111, BIANCO, 1, 1)
-    # missioni
-    f.riquadro(79, 17, 90, 54, (190, 62, 168))
-    f.disegno(BANDIERA, 113, 22, 2)
-    f.testo('MISSIONI', 124, 50, BIANCO, 1, 2)
-    # premi
-    f.riquadro(79, 71, 90, 54, (230, 128, 36))
-    f.disegno(BAULE, 106, 77, 2)
-    f.testo('PREMI', 124, 107, BIANCO, 2, 2)
-    # medaglia con il palo d'oro che sporge in alto a sinistra
-    f.riquadro(-5, -22, 5, 64, (232, 178, 44))
-    f.riquadro(-7, -24, 9, 6, (255, 214, 90))
-    f.disegno(NASTRO, 3, 5, 2)
-    f.disegno(STELLA, 1, -18, 2)
-    return f.img
-
-def pass_livelli():
-    f = base('LIVELLI')
-    f.riquadro(7, 17, 162, 108, (52, 50, 66))
-    f.testo('GRATIS', 38, 23, (150, 240, 130, 255))
-    f.disegno(REGALO, 129, 21)
-    f.casella(4, 0, (200, 160, 60))
-    f.riquadro(8, 52, 160, 20, (66, 132, 62), bordo=False)
-    f.riquadro(8, 71, 160, 18, (110, 70, 30), bordo=False)
-    f.disegno(CORONA, 46, 77)
-    f.disegno(CORONA, 121, 77)
-    f.testo('PREMIUM', 88, 77, ORO)
-    f.riquadro(8, 88, 160, 20, (206, 150, 36), bordo=False)
-    for c in range(9):
-        f.casella(c, 1, (110, 108, 128))
-        f.casella(c, 2, (96, 160, 90))
-        f.casella(c, 4, (220, 178, 80))
-    f.casella(0, 5, (110, 108, 128))
-    f.casella(8, 5, (110, 108, 128))
-    f.riquadro(61, 107, 54, 18, (200, 70, 60))
-    f.testo('INDIETRO', 88, 113)
-    return f.img
-
-def indietro(f):
-    """La casella della freccia in basso al centro."""
-    f.riquadro(70, 105, 36, 20, (120, 118, 136))
-    f.casella(4, 5)
-
-def giornaliero():
-    f = base('PREMIO GIORNALIERO')
-    f.riquadro(7, 17, 162, 108, (52, 50, 66))
-    f.disegno(REGALO, 14, 21)
-    f.disegno(REGALO, 150, 21)
-    f.testo('UN REGALO AL GIORNO', 88, 24, ORO)
-    for i in range(7):
-        x = 25 + i * 18
-        colore = (236, 150, 40) if i == 6 else (76, 130, 214)
-        f.riquadro(x, 35, 18, 54, colore)
-        f.testo(str(i + 1), x + 9, 39, BIANCO, 2, 2)
-        f.casella(1 + i, 2)
-    f.casella(4, 4, (200, 160, 60))
-    indietro(f)
-    return f.img
-
-def missioni():
-    f = base('MISSIONI')
-    f.riquadro(7, 17, 162, 108, (52, 50, 66))
-    for y, nome, colore in [(17, 'GIORNALIERE', (230, 160, 36)), (71, 'SETTIMANALI', (160, 74, 200))]:
-        f.riquadro(7, y, 162, 18, colore)
-        f.testo(nome, 88, y + 5)
-        f.disegno(BANDIERA, 14, y + 4)
-        f.disegno(SPADA, 150, y + 4)
-        for colonna in (0, 2, 5, 7):
-            x = 7 + colonna * 18
-            f.riquadro(x + 1, y + 19, 34, 34 if y == 17 else 33, (96, 92, 116))
-            f.casella(colonna, 1 if y == 17 else 4)
-    indietro(f)
-    return f.img
-
-def premi():
-    f = base('PREMI')
-    f.riquadro(7, 17, 162, 108, (52, 50, 66))
-    f.riquadro(7, 17, 72, 54, (230, 150, 36))
-    f.disegno(REGALO, 31, 22, 2)
-    f.testo('OGNI GIORNO', 43, 55)
-    f.riquadro(97, 17, 72, 54, (150, 80, 200))
-    f.disegno(BAULE, 115, 22, 2)
-    f.testo('CASSE', 133, 51, BIANCO, 2, 2)
-    f.riquadro(7, 71, 72, 36, (50, 150, 190))
-    f.disegno(SPADA, 12, 76, 2)
-    f.testo('KIT', 54, 81, BIANCO, 2, 2)
-    f.riquadro(97, 71, 72, 36, (206, 160, 30))
-    f.disegno(CORONA, 103, 82, 2)
-    f.testo('VIP', 145, 81, BIANCO, 2, 2)
-    indietro(f)
-    return f.img
-
-# ---------------- VIP ----------------
-
-# colori: scuro, medio, chiaro
-TINTE_VIP = {'vip': ((120, 84, 14), (228, 172, 28), (255, 226, 110)),
-             'westside': ((74, 40, 22), (160, 96, 52), (222, 164, 104)),
-             'infernal': ((96, 20, 10), (214, 66, 22), (255, 160, 56))}
-
-def prezzi():
-    """I prezzi scritti nel config di WestRanghi (quelli stampati sul menu)."""
-    percorso = os.path.join(RADICE, 'plugin', 'WestRanghi', 'src', 'main', 'resources', 'config.yml')
-    valori = {'vip': '5€', 'westside': '10€', 'infernal': '15€'}
-    if os.path.exists(percorso):
-        testo = open(percorso, encoding='utf-8').read()
-        for nome in valori:
-            trovato = re.search(r'\n    %s:\n(?:      .*\n)*?      prezzo: "([^"]*)"' % nome, testo)
-            if trovato and all(c in LETTERE for c in trovato.group(1).upper()):
-                valori[nome] = trovato.group(1).upper()
-    return valori
-
-def scrigno(img, cx, y, tipo, grado, scala):
-    """Il baule di un pacchetto: più alto il grado, più ricco (monete, gemme, corone)."""
-    d = ImageDraw.Draw(img)
-    s, m, c = [v + (255,) for v in TINTE_VIP[tipo]]
-    tav = dict(TAV, m=m, M=s, c=c)
-    largo = len(BAULE[0]) * scala
-    # raggi di luce dietro
-    for dx, alto in [(-largo//2 - 2, 8), (-largo//4, 14), (largo//4, 12), (largo//2 + 1, 6)]:
-        d.rectangle([cx + dx, y + 8 - alto, cx + dx + 1, y + 8], fill=c)
-    con_contorno(img, BAULE, cx - largo // 2, y + 8, tav, scala)
-    con_contorno(img, CORONA, cx - len(CORONA[0]) * scala // 2, y - 7 * scala + 7, TAV, scala)
-    monete = [(-largo//2 - 5, 8 + 8*scala), (largo//2 - 1, 8 + 9*scala), (-largo//2 + 2, 8 + 10*scala),
-              (largo//2 - 8, 8 + 10*scala), (-largo//2 - 7, 8 + 5*scala), (largo//2 + 2, 8 + 6*scala)]
-    for dx, dy in monete[:2 * grado]:
-        con_contorno(img, [".oo.", "oyoO", "oooO", ".OO."], cx + dx, y + dy, TAV, 1)
-
-def menu_vip():
-    f = base('NEGOZIO VIP')
-    costo = prezzi()
-    for i, tipo in enumerate(('vip', 'westside', 'infernal')):
-        s, m, c = TINTE_VIP[tipo]
-        x = 7 + i * 54
-        f.riquadro(x, 17, 54, 108, s)
-        f.d.rectangle([OX + x + 4, OY + 21, OX + x + 49, OY + 66], fill=scuro(s, .62))
-        scrigno(f.img, OX + x + 27, OY + 36, tipo, i + 1, 2)
-        f.testo(tipo.upper(), x + 27, 72, c + (255,))
-        f.testo(costo[tipo], x + 27, 84, BIANCO, 2, 2)
-        f.riquadro(x + 5, 103, 44, 18, (66, 168, 64))
-        f.testo('COMPRA', x + 27, 109)
-    return f.img
-
-def cartellone():
-    """Lo sfondo 256x160 del cartellone allo spawn; nomi e vantaggi li scrive il plugin."""
-    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 255, 159], fill=(40, 22, 14, 255))
-    d.rectangle([2, 2, 253, 157], fill=(122, 74, 36, 255))
-    d.rectangle([4, 4, 251, 155], fill=(24, 18, 24, 255))
-    for i, tipo in enumerate(('vip', 'westside', 'infernal')):
-        s, m, c = TINTE_VIP[tipo]
-        a = 6 + i * 83 + (i > 0)
-        b = a + 77
-        for y in range(6, 137):
-            t = max(0.0, 1 - (y - 6) / 70)
-            colore = tuple(round(26 + (s[k] - 26) * t) for k in range(3))
-            d.line([(a, y), (b, y)], fill=colore + (255,))
-        d.rectangle([a, 6, b, 136], outline=m + (255,))
-        scrigno(img, (a + b) // 2 + 1, 21, tipo, i + 1, 3)
-        d.rectangle([a, 66, b, 67], fill=m + (255,))
-    for x, y in [(3, 3), (250, 3), (3, 154), (250, 154)]:
-        d.rectangle([x - 1, y - 1, x + 3, y + 3], fill=(232, 200, 120, 255))
-    d.rectangle([6, 139, 249, 153], fill=(66, 168, 64, 255), outline=(30, 80, 30, 255))
-    scrivi(d, 'SCRIVI /VIP PER COMPRARE', 128, 143)
-    return img
-
-MENU = [('menu_pass', 0xE210, pass_principale), ('menu_livelli', 0xE211, pass_livelli),
-        ('menu_giornaliero', 0xE212, giornaliero), ('menu_missioni', 0xE213, missioni),
-        ('menu_premi', 0xE214, premi), ('menu_vip', 0xE215, menu_vip)]
+# livelli del pass che hanno il numero disegnato
+NUMERI = 60
 
 def prepara(grandi):
     LETTERE.clear()
     LETTERE.update(grandi)
     LETTERE.update(ALTRE)
 
-def genera(grandi, salva, scrivi_json, risorse):
+# ---------------- colori ----------------
+
+NERO = (22, 18, 28, 255)
+BIANCO = (255, 255, 255)
+GRIGIO = (110, 108, 118)
+SCURO = (34, 31, 41)
+CELLA = (58, 54, 70)
+VERDE = (112, 204, 56)
+MAGENTA = (226, 62, 190)
+ARANCIO = (255, 160, 28)
+VIOLA = (150, 82, 220)
+BLU = (62, 142, 236)
+ORO = (246, 190, 36)
+ROSSO = (222, 62, 58)
+
+def tinta(c, f):
+    return grafica.tono(c, f) + (255,)
+
+# ---------------- il foglio ----------------
+
+# il menu è largo 176; il disegno sporge 8 ai lati e sopra quanto serve al simbolo
+OX, K = 8, 2
+
+class Foglio:
+    """Si disegna in pixel di Minecraft (anche mezzi): il foglio è grande il doppio."""
+    def __init__(self, alto, sopra):
+        self.sopra = sopra
+        self.img = Image.new('RGBA', (192 * K, (alto + sopra) * K), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.img)
+
+    def p(self, x, y):
+        return round((x + OX) * K), round((y + self.sopra) * K)
+
+    def box(self, x, y, w, h):
+        x0, y0 = self.p(x, y)
+        x1, y1 = self.p(x + w, y + h)
+        return [x0, y0, x1 - 1, y1 - 1]
+
+    def pieno(self, x, y, w, h, colore, raggio=0):
+        if raggio:
+            self.d.rounded_rectangle(self.box(x, y, w, h), raggio * K, fill=colore)
+        else:
+            self.d.rectangle(self.box(x, y, w, h), fill=colore)
+
+    def pannello(self, x, y, w, h, colore, raggio=2, spessore=3, luce=1.28):
+        """Bordo scuro, luce in alto e un gradino d'ombra in basso: un tasto in rilievo."""
+        self.pieno(x, y, w, h, NERO, raggio)
+        x, y, w, h = x + 1, y + 1, w - 2, h - 2
+        r = max(0, raggio - 1)
+        self.pieno(x, y, w, h, tinta(colore, .62), r)
+        self.pieno(x, y, w, h - spessore / 2, tinta(colore, luce), r)
+        self.pieno(x, y + 1, w, h - spessore / 2 - 1, tinta(colore, 1), r)
+        # metà alta un poco più chiara
+        self.pieno(x + 1, y + 1, w - 2, max(1, (h - spessore) * .42), tinta(colore, 1.08), r)
+
+    def cella(self, x, y, colore=CELLA, w=18, h=18):
+        """La casella di uno slot: un incavo con gli angoli smussati."""
+        self.pieno(x + .5, y + .5, w - 1, h - 1, tinta(colore, .55), 2)
+        self.pieno(x + 1, y + 1.5, w - 2, h - 2, tinta(colore, 1.2), 2)
+        self.pieno(x + 1, y + 1.5, w - 2, h - 3, tinta(colore, 1), 2)
+
+    def larghezza(self, testo, k=2):
+        return (sum(len(LETTERE[c].split('/')[0]) + 1 for c in testo) - 1) * k / K
+
+    def testo(self, testo, x, y, k=2, colore=BIANCO, centro=True, ombra=(0, 0, 0, 120)):
+        """Scritta a pixel; k = pixel del foglio per ogni punto della lettera (2 = come il gioco)."""
+        if centro:
+            x -= self.larghezza(testo, k) / 2
+        px, py = self.p(x, y)
+        punti = []
+        for ch in testo:
+            righe = LETTERE[ch].split('/')
+            for r, riga in enumerate(righe):
+                for c, v in enumerate(riga):
+                    if v == '#':
+                        punti.append((px + c * k, py + r * k))
+            px += (len(righe[0]) + 1) * k
+        for dx, colore_ in ((max(2, k - 1), ombra), (0, colore + (255,))):
+            if colore_:
+                strato = Image.new('RGBA', self.img.size, (0, 0, 0, 0))
+                g = ImageDraw.Draw(strato)
+                for a, b in punti:
+                    g.rectangle([a + dx, b + dx, a + dx + k - 1, b + dx + k - 1], fill=colore_)
+                self.img.alpha_composite(strato)
+
+    def icona(self, forme, cx, cy, lato, alto=None):
+        """Un'icona di grafica.py centrata in (cx, cy); lato in pixel di Minecraft."""
+        img = grafica.disegna(forme, round(lato * K), alto=alto and round(alto * K))
+        x, y = self.p(cx, cy)
+        self.img.alpha_composite(img, (x - img.width // 2, y - img.height // 2))
+
+    def immagine(self, img, x, y):
+        self.img.alpha_composite(img, self.p(x, y))
+
+# ---------------- cornici dei menu ----------------
+
+def inventario(f, y):
+    """La parte bassa chiara, come nel gioco, con le caselle del giocatore (y = bordo alto)."""
+    f.pieno(0, y, 176, 222 - y, NERO, 3)
+    f.pieno(1, y, 174, 221 - y, (255, 255, 255, 255), 2)
+    f.pieno(2, y + 1, 173, 220 - y, (96, 96, 102, 255), 2)
+    f.pieno(2, y + 1, 172, 219 - y, (198, 198, 198, 255), 1)
+    for riga in (139, 157, 175, 197):
+        for c in range(9):
+            x = 7 + c * 18
+            f.pieno(x, riga, 18, 18, (255, 255, 255, 255))
+            f.pieno(x, riga, 17, 17, (60, 60, 64, 255))
+            f.pieno(x + 1, riga + 1, 16, 16, (142, 142, 146, 255))
+
+def insegna(f, titolo, simbolo, alto_corpo):
+    """La targa col titolo e il simbolo in cima a un'asta dorata, in alto a sinistra."""
+    largo = max(92, f.larghezza(titolo) + 12)
+    x = max(31, 90 - largo / 2)
+    f.pannello(x, -13, largo, 18, (126, 124, 136), raggio=6)
+    f.testo(titolo, x + largo / 2, -8)
+    # l'asta scende lungo il bordo
+    f.pieno(-4, 6, 4, alto_corpo, NERO, 1)
+    f.pieno(-3, 6, 2, alto_corpo - 1, tinta(ORO, 1))
+    f.pieno(-3, 6, 1, alto_corpo - 1, tinta(ORO, 1.45))
+    f.pannello(-5, alto_corpo + 3, 6, 6, ORO, raggio=3, spessore=2)
+    if isinstance(simbolo, Image.Image):
+        f.immagine(simbolo, 8 - simbolo.width / (2 * K), -4 - simbolo.height / (2 * K))
+    else:
+        f.icona(simbolo, 8, -4, 31)
+
+def base(titolo, simbolo):
+    f = Foglio(222, 24)
+    # corpo grigio con la cornice scura dove stanno le sei righe
+    f.pieno(0, 0, 176, 130, NERO, 3)
+    f.pieno(1, 1, 174, 128, tinta(GRIGIO, 1.3), 2)
+    f.pieno(2, 2, 173, 127, tinta(GRIGIO, .72), 2)
+    f.pieno(2, 2, 172, 126, tinta(GRIGIO, 1), 2)
+    f.pieno(5, 15, 166, 112, NERO, 3)
+    f.pieno(6, 16, 164, 110, tinta(SCURO, 1), 2)
+    inventario(f, 126)
+    insegna(f, titolo, simbolo, 108)
+    return f
+
+def freccia_tasto(f, x, y, w, h, testo=None):
+    f.pannello(x, y, w, h, (122, 118, 138), raggio=3)
+    if testo:
+        largo = 11 + 3 + f.larghezza(testo)
+        sx = x + (w - largo) / 2
+        f.icona(grafica.freccia(), sx + 5, y + h / 2 - .5, 9)
+        f.testo(testo, sx + 14, y + h / 2 - 4, centro=False)
+    else:
+        f.icona(grafica.freccia(), x + w / 2, y + h / 2 - .5, 10)
+
+def tasto(f, x, y, w, h, colore, simbolo, testo, lato, k=2):
+    """Tasto largo: simbolo a sinistra e nome al centro dello spazio che resta."""
+    f.pannello(x, y, w, h, colore, raggio=3, spessore=4)
+    largo = lato + 4 + f.larghezza(testo, k)
+    sx = x + max(3, (w - largo) / 2)
+    f.icona(simbolo, sx + lato / 2, y + h / 2 - 1, lato)
+    f.testo(testo, sx + lato + 4, y + h / 2 - 3.5 * k / K - .5, k, centro=False)
+
+# ---------------- i menu ----------------
+
+def pass_principale():
+    f = base('BATTLE PASS', grafica.medaglia())
+    # il pass: il libro sul leggio
+    f.pannello(7, 17, 72, 71, (50, 45, 60), raggio=3, spessore=4, luce=1.2)
+    f.testo('PASS', 43, 22, 3)
+    f.icona(grafica.libro(), 43, 59, 50)
+    tasto(f, 7, 89, 72, 36, VERDE, grafica.corona(), 'PREMIUM', 20)
+    tasto(f, 80, 17, 89, 54, MAGENTA, grafica.bandiera(), 'MISSIONI', 27)
+    tasto(f, 80, 72, 89, 53, ARANCIO, grafica.baule(), 'PREMI', 31, 3)
+    return f.img
+
+def pass_livelli():
+    f = base('LIVELLI', grafica.stellina())
+    # righe 1-2: premi gratis; righe 3-4: premium; riga 0 e 5: informazioni e tasti
+    f.pannello(7, 18, 54, 16, VERDE, raggio=3)
+    f.testo('GRATIS', 34, 22)
+    f.cella(79, 17, (120, 92, 40))
+    f.pannello(7, 72, 162, 16, ORO, raggio=3)
+    f.testo('PREMIUM', 88, 76)
+    f.icona(grafica.corona(), 45, 79.5, 11)
+    f.icona(grafica.corona(), 131, 79.5, 11)
+    f.pieno(7, 35, 162, 36, tinta((46, 74, 44), 1), 3)
+    f.pieno(7, 89, 162, 18, tinta((92, 70, 34), 1), 3)
+    for c in range(9):
+        x = 7 + c * 18
+        f.cella(x, 35, (62, 66, 66))
+        f.cella(x, 53, (78, 122, 64))
+        f.cella(x, 89, (150, 112, 46))
+    freccia_tasto(f, 53, 108, 70, 17, 'INDIETRO')
+    f.cella(7, 107)
+    f.cella(151, 107)
+    return f.img
+
+def giornaliero():
+    f = base('PREMIO GIORNALIERO', grafica.calendario())
+    f.pannello(7, 17, 162, 17, (70, 64, 90), raggio=3)
+    f.testo('UN REGALO AL GIORNO', 88, 22, colore=(255, 214, 80))
+    for i in range(7):
+        x = 25 + i * 18
+        ultimo = i == 6
+        f.pannello(x, 35, 18, 54, ARANCIO if ultimo else BLU, raggio=3, spessore=4)
+        f.testo(str(i + 1), x + 9, 40, 3)
+        f.cella(x, 53, (150, 92, 30) if ultimo else (34, 74, 140))
+        f.icona(grafica.stellina() if ultimo else grafica.moneta(), x + 9, 79, 10)
+    # prima del giorno 1 e dopo il 7
+    for x in (7, 151):
+        f.pannello(x, 35, 18, 54, (74, 68, 92), raggio=3, spessore=4)
+        f.icona(grafica.regalo(), x + 9, 62, 14)
+    f.pannello(25, 90, 126, 17, (196, 82, 34), raggio=3)
+    f.testo('SERIE', 55, 94)
+    f.testo('GIORNI', 121, 94)
+    f.cella(79, 89, (110, 44, 24))
+    freccia_tasto(f, 53, 108, 70, 17, 'INDIETRO')
+    return f.img
+
+def missioni():
+    f = base('MISSIONI', grafica.bandiera(MAGENTA))
+    for y, nome, colore, simbolo in [(17, 'GIORNALIERE', ARANCIO, grafica.fiamma()),
+                                     (71, 'SETTIMANALI', VIOLA, grafica.calendario())]:
+        f.pannello(7, y, 162, 17, colore, raggio=3)
+        f.testo(nome, 88, y + 5)
+        f.icona(simbolo, 17, y + 8, 12)
+        f.icona(simbolo, 159, y + 8, 12)
+    for y in (35, 89):
+        for colonna in (0, 2, 5, 7):
+            f.pannello(7 + colonna * 18 + .5, y, 35, 36 if y == 35 else 35.5, (92, 86, 112),
+                       raggio=4, spessore=4)
+    f.pieno(81, 37, 14, 32, tinta(CELLA, 1), 3)
+    f.icona(grafica.stellina(), 88, 53, 12)
+    freccia_tasto(f, 79, 107, 18, 18)
+    return f.img
+
+def premi():
+    f = base('PREMI', grafica.baule())
+    tasto(f, 7, 17, 90, 54, ARANCIO, grafica.regalo(), 'REGALO', 30)
+    tasto(f, 98, 17, 71, 54, VIOLA, grafica.baule((110, 70, 160)), 'CASSE', 27)
+    tasto(f, 7, 72, 90, 35, BLU, grafica.zaino(), 'KIT', 25, 3)
+    tasto(f, 98, 72, 71, 35, ORO, grafica.corona(), 'VIP', 25, 3)
+    freccia_tasto(f, 53, 108, 70, 17, 'INDIETRO')
+    return f.img
+
+def menu_vip():
+    f = base('NEGOZIO VIP', grafica.corona())
+    pacchetti = cartellone.leggi_pacchetti()
+    for i, chiave in enumerate(cartellone.PACCHETTI):
+        sopra, _, richiamo = cartellone.TINTE[chiave]
+        x = 7 + i * 54
+        f.pannello(x, 17, 54, 108, (50, 45, 60), raggio=4, spessore=4, luce=1.2)
+        # il ritratto sul colore del rango, tagliato sotto il petto
+        w, h = 50 * K, 49 * K
+        ritratto = cartellone.testata(chiave, 100, 180).crop((0, 6, 200, 202)).resize((w, h), Image.LANCZOS)
+        sagoma = Image.new('L', (w, h), 0)
+        ImageDraw.Draw(sagoma).rounded_rectangle([0, 0, w - 1, h + 12], 6, fill=255)
+        f.img.paste(ritratto, f.p(x + 2, 19), sagoma)
+        f.testo(chiave.upper(), x + 27, 73, colore=richiamo)
+        prezzo = pacchetti[chiave]['prezzo'].upper()
+        if all(c in LETTERE for c in prezzo):
+            f.testo(prezzo, x + 27, 85, 4 if f.larghezza(prezzo, 4) <= 48 else 2)
+        f.pannello(x + 4, 104, 46, 18, VERDE, raggio=3, spessore=4)
+        f.testo('COMPRA', x + 27, 109)
+    return f.img
+
+def principale(slot, logo):
+    """Il menu /menu (cinque righe): si disegna solo la parte della cassa."""
+    f = Foglio(108, 20)
+    f.pieno(0, 0, 176, 112, NERO, 3)
+    f.pieno(1, 1, 174, 112, tinta(GRIGIO, 1.3), 2)
+    f.pieno(2, 2, 173, 112, tinta(GRIGIO, .72), 2)
+    f.pieno(2, 2, 172, 112, tinta(GRIGIO, 1), 2)
+    f.pieno(5, 15, 166, 93, NERO, 3)
+    f.pieno(6, 16, 164, 91, tinta(SCURO, 1), 2)
+    for s in slot:
+        f.cella(7 + s % 9 * 18, 17 + s // 9 * 18, (74, 68, 90))
+    # le colonne ai lati restano libere: due fasce lisce
+    for x in (9, 153):
+        f.pannello(x, 35, 14, 72, (58, 52, 72), raggio=4, spessore=3, luce=1.15)
+    f.pannello(44, -9, 88, 22, (126, 124, 136), raggio=6)
+    f.testo('MENU', 88, -3.5, 3)
+    f.pieno(-4, 8, 4, 94, NERO, 1)
+    f.pieno(-3, 8, 2, 93, tinta(ORO, 1))
+    stemma = logo(56)
+    f.immagine(stemma, 12 - stemma.width / (2 * K), -4)
+    # sotto l'ultima riga comincia l'inventario del gioco
+    return f.img.crop((0, 0, f.img.width, f.p(0, 107)[1]))
+
+MENU = [('menu_pass', 0xE210, pass_principale), ('menu_livelli', 0xE214, pass_livelli),
+        ('menu_giornaliero', 0xE218, giornaliero), ('menu_missioni', 0xE21C, missioni),
+        ('menu_premi', 0xE220, premi), ('menu_vip', 0xE224, menu_vip)]
+CODICE_PRINCIPALE = 0xE230
+
+def tessere(img, righe):
+    """Divide il disegno in due colonne (e una o due righe), nell'ordine di lettura."""
+    meta = img.height // righe
+    for r in range(righe):
+        for c in range(2):
+            pezzo = img.crop((c * 192, r * meta, c * 192 + 192, (r + 1) * meta))
+            # un punto quasi invisibile nell'ultima colonna: il gioco misura la larghezza da lì
+            if pezzo.getpixel((191, 0))[3] == 0:
+                pezzo.putpixel((191, 0), (0, 0, 0, 1))
+            yield pezzo
+
+# ---------------- le icone degli oggetti ----------------
+
+def piccone():
+    return [grafica.poli(grafica.LEGNO, (9, 43), (5, 39), (28, 16), (32, 20)),
+            grafica.poli((110, 226, 222), (8, 12), (20, 6), (34, 8), (42, 16), (43, 28), (37, 40), (34, 27),
+                         (30, 20), (21, 15))]
+
+def spiga():
+    forme = [grafica.poli(grafica.VERDE, (20, 46), (23, 20), (27, 20), (28, 46))]
+    for x, y in ((24, 6), (15, 13), (33, 13), (15, 24), (33, 24)):
+        forme.append(grafica.ovale(grafica.ORO, x - 7, y - 4, x + 7, y + 10))
+    return forme
+
+def pesce():
+    return [grafica.poli((255, 150, 60), (30, 24), (46, 10), (42, 24), (46, 38)),
+            grafica.ovale((82, 176, 236), 3, 11, 37, 37),
+            grafica.ovale(grafica.BIANCO, 9, 17, 18, 26), grafica.ovale((20, 20, 30), 11, 19, 15, 23, contorno=False)]
+
+def regalo_pronto(carta, nastro):
+    return grafica.regalo(carta, nastro) + [grafica.stella((255, 244, 150), 37, 12, 11, 4.5)]
+
+ICONE = {
+    'spunta': grafica.spunta(), 'lucchetto': grafica.lucchetto(),
+    'regalo': regalo_pronto(grafica.ROSSO, grafica.ORO),
+    'regalo_premium': regalo_pronto(grafica.VIOLA, grafica.ORO),
+    'regalo_chiuso': grafica.regalo((118, 114, 130), (170, 168, 184)),
+    'fiamma': grafica.fiamma(), 'stella': grafica.stellina(),
+    'avanti': grafica.freccia(destra=True), 'prima': grafica.freccia(),
+}
+MISSIONI = {'rompi': piccone(), 'raccogli': spiga(), 'uccidi': grafica.spada(), 'pesca': pesce(),
+            'minuti': grafica.orologio(), 'fatta': grafica.spunta()}
+
+def numero(n, raggiunto):
+    """La casella di un livello del pass: verde se raggiunto."""
+    f = Foglio(16, 0)
+    f.img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    f.d = ImageDraw.Draw(f.img)
+    f.pannello(-OX, 0, 16, 16, VERDE if raggiunto else (112, 108, 126), raggio=4, spessore=3)
+    testo = str(n)
+    f.testo(testo, 8 - OX + .5, 4, 2 if len(testo) > 1 else 3 if raggiunto else 3)
+    return f.img
+
+def oggetti(salva, scrivi_json, risorse):
+    def scrivi(nome, img, grande=False):
+        salva(img, 'westsmp', 'textures', 'item', nome + '.png')
+        modello = {"parent": "minecraft:item/generated", "textures": {"layer0": f"westsmp:item/{nome}"}}
+        voce = {"model": {"type": "minecraft:model", "model": f"westsmp:item/{nome}"}}
+        if grande:
+            # sta sullo slot in alto a sinistra di una scheda 2x2 e arriva al suo centro
+            modello["display"] = {"gui": {"translation": [9, -9, 0], "scale": [1.75, 1.75, 1]}}
+            voce["oversized_in_gui"] = True
+        scrivi_json(os.path.join(risorse, 'models', 'item', nome + '.json'), modello)
+        scrivi_json(os.path.join(risorse, 'items', nome + '.json'), voce)
+
+    def quadrata(forme, lato):
+        img = Image.new('RGBA', (lato, lato), (0, 0, 0, 0))
+        disegno = grafica.disegna(forme, lato - 2, bordo=1)
+        img.alpha_composite(disegno, ((lato - disegno.width) // 2, (lato - disegno.height) // 2))
+        return img
+
+    for nome, forme in ICONE.items():
+        scrivi('icona_' + nome, quadrata(forme, 32))
+    for nome, forme in MISSIONI.items():
+        scrivi('missione_' + nome, quadrata(forme, 56), grande=True)
+    for n in range(1, NUMERI + 1):
+        scrivi(f'livello_{n}_si', numero(n, True))
+        scrivi(f'livello_{n}_no', numero(n, False))
+
+# ---------------- tutto ----------------
+
+def genera(grandi, salva, scrivi_json, risorse, slot_menu, logo):
     """Salva texture e modelli; restituisce i caratteri da aggiungere al font westsmp:gui."""
     prepara(grandi)
-    caratteri = [{"type": "space", "advances": {chr(0xF810): -16}}]
+    caratteri = [{"type": "space", "advances": {
+        # a sinistra fino al bordo del disegno; tessera accanto; capo riga
+        chr(0xF810): -16, chr(0xF801): -1, chr(0xF8C1): -193}}]
+
+    def aggiungi(nome, img, codice, righe, ascesa):
+        alto = img.height // righe // K
+        for i, pezzo in enumerate(tessere(img, righe)):
+            salva(pezzo, 'westsmp', 'textures', 'font', f'{nome}_{i}.png')
+            caratteri.append({"type": "bitmap", "file": f"westsmp:font/{nome}_{i}.png", "height": alto,
+                              "ascent": ascesa - i // 2 * alto, "chars": [chr(codice + i)]})
+
     for nome, codice, disegno in MENU:
-        img = disegno()
-        salva(img, 'westsmp', 'textures', 'font', nome + '.png')
-        # ascent 37: il bordo alto del menu più i 24 pixel che sporgono
-        caratteri.append({"type": "bitmap", "file": f"westsmp:font/{nome}.png",
-                          "height": img.height, "ascent": 13 + OY, "chars": [chr(codice)]})
+        # il titolo sta a y 6 e la sua linea di base 7 pixel sotto: 13, più quanto sporge sopra
+        aggiungi(nome, disegno(), codice, 2, 13 + 24)
+    aggiungi('menu_principale', principale(slot_menu, logo), CODICE_PRINCIPALE, 1, 13 + 20)
+
     # l'oggetto invisibile dei pulsanti grandi
     scrivi_json(os.path.join(risorse, 'items', 'vuoto.json'), {"model": {"type": "minecraft:empty"}})
-    salva(cartellone(), 'westsmp', 'textures', 'item', 'cartellone_vip.png')
-    faccia = {"uv": [0, 0, 16, 10], "texture": "#disegno"}
-    scrivi_json(os.path.join(risorse, 'models', 'item', 'cartellone_vip.json'), {
-        "textures": {"disegno": "westsmp:item/cartellone_vip", "particle": "westsmp:item/cartellone_vip"},
-        "elements": [{"from": [0, 3, 7.9], "to": [16, 13, 8.1], "shade": False,
-                      "faces": {"north": faccia, "south": faccia}}]})
+    oggetti(salva, scrivi_json, risorse)
+    salva(cartellone.texture(), 'westsmp', 'textures', 'item', 'cartellone_vip.png')
+    scrivi_json(os.path.join(risorse, 'models', 'item', 'cartellone_vip.json'), cartellone.modello())
     scrivi_json(os.path.join(risorse, 'items', 'cartellone_vip.json'),
                 {"model": {"type": "minecraft:model", "model": "westsmp:item/cartellone_vip"}})
     return caratteri

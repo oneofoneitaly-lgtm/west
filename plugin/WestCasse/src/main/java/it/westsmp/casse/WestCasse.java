@@ -189,7 +189,7 @@ public final class WestCasse extends WestPlugin implements Listener {
                     + String.format(java.util.Locale.ITALY, "%.1f%%", premio.peso() * 100.0 / totale));
         }
         if (premio.kit() != null && totale > 0) {
-            righe.add("<yellow>▸ Clicca per vedere cosa contiene");
+            righe.add("<yellow>Clicca per vedere cosa contiene");
         }
         ItemStack base = new ItemStack(premio.icona(),
                 Math.max(1, Math.min(premio.quantita(), premio.icona().getMaxStackSize())));
@@ -260,7 +260,7 @@ public final class WestCasse extends WestPlugin implements Listener {
             Location l = new Location(mondo, x + 0.5, y + (aspetto == null ? 1.3 : 1.75), z + 0.5);
             l.setYaw(verso(pos, blocco));
             scritte.put(pos, Ologrammi.crea(l, 1f, scritta("<bold>" + nome(tipo)
-                    + "<reset><newline><#ff9a3c>▪ <white>Serve una chiave <#ff9a3c>▪")));
+                    + "<reset><newline><white>Serve una chiave")));
         });
         scritte.entrySet().removeIf(e -> {
             if (casse.containsKey(e.getKey())) {
@@ -445,7 +445,7 @@ public final class WestCasse extends WestPlugin implements Listener {
             }
             Material icona = Material.matchMaterial(getConfig().getString("casse." + tipo + ".icona", "CHEST"));
             ItemStack cassa = Oggetti.crea(this, icona == null ? Material.CHEST : icona, "<bold>" + nome(tipo),
-                    "<yellow>▸ Clicca per vedere i premi");
+                    "<yellow>Clicca per vedere i premi");
             gui.metti(slot, vesti(cassa, modello("cassa", tipo)), clic -> anteprima(clic.giocatore(), tipo));
             slot += 2;
         }

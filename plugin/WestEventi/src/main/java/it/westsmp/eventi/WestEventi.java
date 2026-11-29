@@ -205,7 +205,7 @@ public final class WestEventi extends WestPlugin implements Listener {
             d.setGlowing(true);
         }));
         parti.addAll(Ologrammi.fronteRetro(punto.clone().add(0, 1.5, 0), 1f,
-                scritta("<#ff9a3c><bold>Cassa del cielo<reset><newline><#ff9a3c>▪ <white>Clic destro <#ff9a3c>▪"),
+                scritta("<#ff9a3c><bold>Cassa del cielo<reset><newline><white>Clic destro"),
                 t -> {
                 }));
         cassa = mondo.spawn(punto, Interaction.class, i -> {

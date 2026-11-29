@@ -44,7 +44,7 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestComfort | zaino, taglio alberi, vene di minerali, ripianta raccolti | `/zaino` `/comodita` |
 | WestClassifiche | classifiche e ologrammi | `/classifica`, staff: `/ologramma` |
 | WestCosmetici | scie, colore del nome, messaggi di entrata | `/cosmetici` |
-| WestLobby | spawn medievale su isole volanti, portale, mondo West, `/fly` allo spawn | `/lobby` `/fly`, staff: `/westlobby` |
+| WestLobby | spawn medievale su isole volanti, portale, mondo West, `/fly` in lobby | `/lobby` `/fly`, staff: `/westlobby` |
 | WestKit | kit VIP a tempo e kit delle casse | `/kit`, staff: `/kit dai NOME KIT` |
 | WestNPC | personaggi cliccabili: negozio, aste, vendita, lavori, kit, premi, casse, regole, guida | staff: `/npc` |
 | WestAC | anticheat: fly, speed, reach, autoclick, killaura, nuker, piazzamento troppo rapido, avvisi x-ray | staff: `/ac` |
@@ -54,10 +54,34 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestCarriera | pass stagionale, titoli in chat, abilità, voti e vote party | `/pass` `/titoli` `/abilita` `/vota` |
 | WestPet | pet che ti seguono e cavallo personale | `/pet` `/cavallo` |
 | WestRisorse | mondo risorse che si rinnova ogni 7 giorni | `/risorse` |
+| WestSociale | profili, amici, pacchi e oggetti mostrati in chat | `/profilo` `/amico` `/pacco` `/mostra` |
+| WestExtra | banca, sedie, teste, vita dei mostri, bottiglie di XP, booster | `/banca` `/siediti` `/danni` `/bottiglia` `/booster` |
 
 Ogni plugin si ricarica con `/west<nome> reload` (es. `/westchat reload`).
 I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene applicato da solo
 (`piccole-maiuscole: false` lo disattiva). Le lettere accentate restano normali.
+
+## Statistiche sotto il nome
+Sotto il nome di ogni giocatore girano due righe, una ogni 7 secondi: **vita · soldi · ore giocate**
+e **uccisioni · morti · clan**. Le icone sono nel resource pack. Tempo, colori e righe si cambiano
+in `plugins/WestBoard/config.yml` (`sotto-il-nome`). Minecraft mostra la riga sotto il nome solo
+entro circa 10 blocchi: è un limite del gioco.
+
+## Le 10 funzioni nuove
+| Funzione | Come si usa |
+|---|---|
+| Profilo | `/profilo NOME`, oppure Shift + clic destro su un giocatore |
+| Amici | `/amico aggiungi NOME`, `accetta`, `rimuovi`, `lista`; avviso quando un amico entra o esce |
+| Pacchi | `/pacco NOME` spedisce l'oggetto in mano (anche a chi è offline), `/pacco ritira` |
+| Mostra oggetto | `/mostra` lo scrive in chat; passandoci sopra si vede la scheda |
+| Banca | `/banca deposita 5k`, `preleva tutto`; 1% al giorno sui primi 100.000 |
+| Sedersi | clic destro a mani vuote su scale e mezzi blocchi, o `/siediti` |
+| Teste PvP | chi viene ucciso da un giocatore lascia la testa (una all'ora per coppia) |
+| Danni e vita | numeri sopra il bersaglio e vita dei mostri in basso; `/danni` li spegne |
+| Bottiglie di XP | `/bottiglia 10` mette 10 livelli in una bottiglia (serve una bottiglia vuota) |
+| Booster | `/booster compra si`: esperienza doppia per tutti per 30 minuti; staff `/booster avvia 60` |
+
+Cifre, tempi e percentuali sono in `plugins/WestExtra/config.yml` e `plugins/WestSociale/config.yml`.
 
 ## Lobby e mondo West
 La lobby (mondo `lobby`) è un regno medievale su isole volanti: castello, borgo con la fontana,
@@ -90,12 +114,15 @@ guarda dove deve guardare lui e scrivi `/npc crea negozio` (`/npc lista` per i t
 Nomi e comandi in `plugins/WestNPC/config.yml`.
 
 ## Negozio VIP
-`/vip` apre il menu con VIP (5€), Westside (10€) e Infernal (15€); in lobby c'è il cartellone con
-gli stessi pacchetti. In `plugins/WestRanghi/config.yml`:
+`/vip` apre il menu con VIP (5€), Westside (10€) e Infernal (15€); in lobby tutta la parete del
+padiglione VIP è un tabellone (15×9 blocchi) con personaggi, prezzi e vantaggi.
+Se la lobby era già costruita, scrivi `/westlobby ricostruisci si` per allargare la parete e
+installa la nuova pack. In `plugins/WestRanghi/config.yml`:
 - `vip.store`: il link `https://` del tuo store. Finché è vuoto, il giocatore viene mandato su Discord.
 - `vip.pacchetti`: nomi, prezzi e vantaggi mostrati. Cambiare il testo **non** cambia i permessi.
-  I prezzi disegnati dentro il menu stanno nella pack: dopo averli cambiati lancia
-  `python strumenti/genera_pack.py` e carica la nuova pack.
+  Tabellone e menu sono disegnati nella pack: dopo aver cambiato testi o prezzi in
+  `plugin/WestRanghi/src/main/resources/config.yml` lancia `python strumenti/genera_pack.py`
+  e carica la nuova pack.
 
 Il pagamento non avviene nel gioco: dopo l'acquisto dai il rango con `rango NOME vip` (o fallo fare
 allo store, tipo Tebex). Cartellone altrove: `/westvip cartellone crea` (e `rimuovi`).
@@ -105,9 +132,10 @@ controlla i pacchetti prima di mettere in vendita
 (https://www.minecraft.net/article/commercial-usage-guidelines-updated).
 
 ## Menu disegnati
-Battle Pass (`/pass`), livelli, premi (`/premi`), premio giornaliero (`/daily`), missioni
-(`/missioni`) e negozio VIP hanno la grafica nella resource pack. Senza pack si vedono quadratini
-nel titolo e i pulsanti grandi restano vuoti.
+Menu principale (`/menu`), Battle Pass (`/pass`), livelli, premi (`/premi`), premio giornaliero
+(`/daily`), missioni (`/missioni`) e negozio VIP hanno grafica e icone nella resource pack.
+Senza pack si vedono quadratini nel titolo e i pulsanti grandi restano vuoti: **dopo ogni
+aggiornamento ricarica la nuova pack** insieme ai plugin.
 
 ## Kit
 - **A tempo** (`/kit`): VIP ogni 12 ore, Westside ogni 24, Infernal ogni 48. Chi ha un rango più
@@ -116,10 +144,14 @@ nel titolo e i pulsanti grandi restano vuoti.
   Fuorilegge, Pistolero, Re del West, Leggenda. Se l'inventario è pieno restano in `/kit`.
 - Contenuto e tempi in `plugins/WestKit/config.yml`; probabilità in `plugins/WestCasse/config.yml`.
 
-## Fly allo spawn
-VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` in tutta la lobby e
-entro 60 blocchi dallo spawn dell'SMP. Uscendo dalla zona (o in PvP) si spegne, senza danni da
-caduta. Admin e superiori volano ovunque. Per spostare la zona: `/westlobby spawnvolo 60`.
+## Fly in lobby
+VIP, Westside, Infernal, Media, YouTuber, Partner e staff possono usare `/fly` **solo in lobby**:
+nel mondo SMP si spegne da solo, senza danni da caduta. Admin e superiori volano ovunque.
+
+## Portale e /rtp
+Il portale della lobby porta sempre nel mondo SMP, nel punto in cui eri rimasto (se venivi dal
+mondo risorse o dalle arene, torni all'ultimo punto nell'SMP o allo spawn). `/rtp` scritto in
+lobby parte subito e ti porta in un punto a caso dell'SMP; funziona anche nel mondo risorse.
 
 ## Attività
 Arene, pista, miniere e parkour si costruiscono da sole al primo avvio: non c'è niente da
@@ -187,7 +219,7 @@ A 50 ore di gioco WestPremi regala il rango VIP: per toglierlo modifica
 - Ognuno può spegnerle con `/comodita`.
 
 ## Vantaggi dei ranghi
-| Rango | Zaino | Claim / blocchi | Lavori | Aste | Kit | Fly spawn |
+| Rango | Zaino | Claim / blocchi | Lavori | Aste | Kit | Fly lobby |
 |---|---|---|---|---|---|---|
 | membro | 1 riga | 3 / 10.000 | 2 | 5 | — | no |
 | vip, media | 2 righe | 5 / 20.000 | 3 | 10 | VIP | sì |
