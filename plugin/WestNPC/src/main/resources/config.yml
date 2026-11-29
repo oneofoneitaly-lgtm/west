@@ -1,96 +1,108 @@
 # WestNPC - dopo le modifiche: /westnpc reload
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
 # comando = quello che il giocatore esegue cliccando (senza /)
 # professione = vestito: TOOLSMITH, LIBRARIAN, BUTCHER, MASON, CLERIC, FARMER...
 # Puoi aggiungerne altri. Posizionali con: /npc crea TIPO (nel tuo punto, guarda dove guardi tu)
+# il cartello fermo sopra ogni personaggio; <nome> è il suo nome
+cartello:
+  altezza: 2.15
+  grandezza: 1.0
+  righe:
+    - "<#ff9a3c><bold><nome>"
+    - "<#ff9a3c>▪ <white>Clicca npc <#ff9a3c>▪"
+
 npc:
   negozio:
-    nome: "<gold><bold>Mercante"
+    nome: "Mercante"
     comando: "shop"
     professione: TOOLSMITH
   aste:
-    nome: "<yellow><bold>Banditore"
+    nome: "Banditore"
     comando: "ah"
     professione: LIBRARIAN
   vendi:
-    nome: "<green><bold>Compratore"
+    nome: "Compratore"
     comando: "vendi"
     professione: BUTCHER
   lavori:
-    nome: "<#c8864a><bold>Capomastro"
+    nome: "Capomastro"
     comando: "lavori"
     professione: MASON
   kit:
-    nome: "<aqua><bold>Armaiolo"
+    nome: "Armaiolo"
     comando: "kit"
     professione: WEAPONSMITH
   premi:
-    nome: "<light_purple><bold>Postino"
+    nome: "Postino"
     comando: "daily"
     professione: CARTOGRAPHER
   casse:
-    nome: "<light_purple><bold>Custode delle casse"
+    nome: "Custode delle casse"
     comando: "casse"
     professione: CLERIC
   regole:
-    nome: "<red><bold>Sceriffo"
+    nome: "Capitano delle guardie"
     comando: "regole"
     professione: ARMORER
   guida:
-    nome: "<white><bold>Guida"
+    nome: "Tutorial"
     comando: "menu"
     professione: SHEPHERD
   attivita:
-    nome: "<gold><bold>Capo spedizioni"
+    nome: "Capo spedizioni"
     comando: "attivita"
     professione: CARTOGRAPHER
   duelli:
-    nome: "<red><bold>Pistolero"
+    nome: "Maestro d'armi"
     comando: "duello classifica"
     professione: WEAPONSMITH
   corse:
-    nome: "<yellow><bold>Fantino"
+    nome: "Fantino"
     comando: "corsa"
     professione: LEATHERWORKER
   miniere:
-    nome: "<gray><bold>Vecchio minatore"
+    nome: "Vecchio minatore"
     comando: "miniere"
     professione: MASON
   pass:
-    nome: "<gold><bold>Cronista del West"
+    nome: "Cronista del regno"
     comando: "pass"
     professione: LIBRARIAN
   titoli:
-    nome: "<yellow><bold>Sindaco"
+    nome: "Sindaco"
     comando: "titoli"
     professione: LIBRARIAN
   abilita:
-    nome: "<aqua><bold>Maestro"
+    nome: "Maestro"
     comando: "abilita"
     professione: TOOLSMITH
   pet:
-    nome: "<light_purple><bold>Allevatore"
+    nome: "Allevatore"
     comando: "pet"
     professione: SHEPHERD
   stalla:
-    nome: "<#c8864a><bold>Stalliere"
+    nome: "Stalliere"
     comando: "cavallo menu"
     professione: LEATHERWORKER
   tesoro:
-    nome: "<gold><bold>Cartografo"
+    nome: "Cartografo"
     comando: "tesoro"
     professione: CARTOGRAPHER
   risorse:
-    nome: "<green><bold>Esploratore"
+    nome: "Esploratore"
     comando: "risorse"
     professione: FLETCHER
   voto:
-    nome: "<aqua><bold>Messaggero"
+    nome: "Messaggero"
     comando: "vota"
     professione: FARMER
+  vip:
+    nome: "Negozio VIP"
+    comando: "vip"
+    professione: LIBRARIAN
 
 messaggi:
   uso: "<prefisso><gray>Usa: <white>/npc crea TIPO<gray>, <white>/npc rimuovi <gray>o <white>/npc lista"

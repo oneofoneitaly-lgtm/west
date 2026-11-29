@@ -36,8 +36,8 @@ public final class WestCarriera extends WestPlugin implements Listener {
             } else {
                 invia(s, "uso-pass-dai");
             }
-        }, (s, a) -> a.length == 1 ? s.hasPermission("westcarriera.admin") ? List.of("premium", "dai")
-                : List.of("premium") : a.length == 2 && a[0].equalsIgnoreCase("dai") ? null : List.of());
+        }, (s, a) -> a.length == 1 ? s.hasPermission("westcarriera.admin") ? List.of("livelli", "premium", "dai")
+                : List.of("livelli", "premium") : a.length == 2 && a[0].equalsIgnoreCase("dai") ? null : List.of());
         comandoGiocatore("titoli", (p, a) -> titoli.apri(p, 0), (s, a) -> List.of());
         comandoGiocatore("abilita", abilita::comando, (s, a) -> a.length == 1 ? List.of("top")
                 : a.length == 2 ? Abilita.NOMI : List.of());

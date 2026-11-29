@@ -101,6 +101,11 @@ public abstract class WestPlugin extends JavaPlugin {
         return MINI.deserialize(s, tutti);
     }
 
+    /** Come {@link #testo} ma senza il font piccolo: per cartelli e scritte fluttuanti. */
+    public Component scritta(String grezzo, TagResolver... segnaposto) {
+        return MINI.deserialize(grezzo == null ? "" : grezzo, segnaposto);
+    }
+
     /** Messaggio preso da "messaggi.chiave" nel config. */
     public Component messaggio(String chiave, TagResolver... segnaposto) {
         return testo(getConfig().getString("messaggi." + chiave, "<red>Messaggio mancante: " + chiave), segnaposto);

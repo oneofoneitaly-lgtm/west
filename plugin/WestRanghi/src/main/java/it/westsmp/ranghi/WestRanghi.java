@@ -1,6 +1,7 @@
 package it.westsmp.ranghi;
 
 import it.westsmp.common.Font;
+import it.westsmp.common.Gui;
 import it.westsmp.common.WestPlugin;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -32,6 +33,7 @@ public final class WestRanghi extends WestPlugin implements Listener, TabExecuto
     private Pack pack;
     private boolean setupInCorso;
     private int richiestaPack;
+    private Vip vip;
 
     @Override
     protected void avvia() {
@@ -39,7 +41,28 @@ public final class WestRanghi extends WestPlugin implements Listener, TabExecuto
         comando("westsetup", this);
         comando("rango", this);
         comando("westranghi", this);
+        vip = new Vip(this);
+        getServer().getPluginManager().registerEvents(new Gui.Gestore(this), this);
+        comandoGiocatore("vip", (p, a) -> vip.apri(p), (s, a) -> List.of());
+        comando("westvip", vip::comando, (s, a) -> a.length == 1 ? List.of("cartellone")
+                : a.length == 2 ? List.of("crea", "rimuovi") : List.of());
+        getServer().getScheduler().runTaskTimer(this, vip::cura, 60L, 100L);
         controllaPack(getServer().getConsoleSender());
+    }
+
+    @Override
+    public void onDisable() {
+        if (vip != null) {
+            vip.spegni();
+        }
+        Gui.chiudiTutti();
+    }
+
+    @Override
+    protected void ricarica() {
+        // il cartellone si ridisegna con i testi nuovi
+        vip.spegni();
+        vip.cura();
     }
 
     // ---------------- resource pack ----------------

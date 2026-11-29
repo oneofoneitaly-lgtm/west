@@ -3,6 +3,7 @@ package it.westsmp.eventi;
 import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
+import it.westsmp.common.Ologrammi;
 import it.westsmp.common.WestPlugin;
 import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.GameMode;
@@ -13,12 +14,10 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -205,11 +204,10 @@ public final class WestEventi extends WestPlugin implements Listener {
             d.setItemStack(new ItemStack(Material.CHEST));
             d.setGlowing(true);
         }));
-        parti.add(mondo.spawn(punto.clone().add(0, 1.5, 0), TextDisplay.class, t -> {
-            t.setPersistent(false);
-            t.setBillboard(Display.Billboard.CENTER);
-            t.text(testo("<gold><bold>Cassa del cielo<reset><newline><yellow>Clic destro!"));
-        }));
+        parti.addAll(Ologrammi.fronteRetro(punto.clone().add(0, 1.5, 0), 1f,
+                scritta("<#ff9a3c><bold>Cassa del cielo<reset><newline><#ff9a3c>▪ <white>Clic destro <#ff9a3c>▪"),
+                t -> {
+                }));
         cassa = mondo.spawn(punto, Interaction.class, i -> {
             i.setPersistent(false);
             i.setInteractionWidth(1.2f);

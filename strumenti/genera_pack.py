@@ -1,6 +1,7 @@
 """Genera il resource pack WestSMP. Uso: python genera_pack.py (richiede Pillow)."""
 import json, math, os, random, shutil, zipfile
 from PIL import Image, ImageDraw
+import menu_pack
 
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PACK = os.path.join(RADICE, 'pack')
@@ -649,9 +650,11 @@ def principale():
     scrivi_json(os.path.join(PACK, 'assets', 'minecraft', 'font', 'default.json'), {"providers": providers})
 
     salva(sfondo_menu(), 'westsmp', 'textures', 'font', 'menu.png')
+    disegnati = menu_pack.genera(GRANDI, salva, scrivi_json, os.path.join(PACK, 'assets', 'westsmp'))
     scrivi_json(os.path.join(PACK, 'assets', 'westsmp', 'font', 'gui.json'), {"providers": [
         {"type": "space", "advances": {chr(0xF808): -8}},
-        {"type": "bitmap", "file": "westsmp:font/menu.png", "height": 107, "ascent": 13, "chars": [chr(0xE200)]}]})
+        {"type": "bitmap", "file": "westsmp:font/menu.png", "height": 107, "ascent": 13, "chars": [chr(0xE200)]}]
+        + disegnati})
 
     for nome, img in inventari().items():
         salva(img, 'minecraft', 'textures', 'gui', 'container', nome + '.png')

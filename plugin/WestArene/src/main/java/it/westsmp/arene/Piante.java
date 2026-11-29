@@ -188,8 +188,10 @@ final class Piante {
 
     static final int SALTI = 36;
     static final int[] CHECKPOINT = {0, 9, 18, 27};
-    private static final int CENTRO_X = 85;
-    private static final int RAGGIO = 14;
+    /** centro della spirale: quello di partenza (accanto alla vecchia isola) */
+    static final int CENTRO_X = 85;
+    static final int CENTRO_Z = 0;
+    static final int RAGGIO = 14;
 
     /** Una piattaforma: centro, mezzo lato (0 = un blocco) e materiale. */
     record Piattaforma(int x, int y, int z, int meta, String blocco) {
@@ -197,13 +199,17 @@ final class Piante {
 
     /** Una spirale accanto all'isola: coordinate riferite alla quota della lobby. */
     static List<Piattaforma> parkour() {
+        return parkour(CENTRO_X, CENTRO_Z);
+    }
+
+    static List<Piattaforma> parkour(int cx, int cz) {
         List<Piattaforma> lista = new ArrayList<>();
         double angolo = Math.PI;
         double passo = 2 * Math.asin(3.2 / (2 * RAGGIO));
         String[] colori = {"orange_terracotta", "red_sandstone", "acacia_planks", "yellow_terracotta"};
         for (int i = 0; i <= SALTI; i++) {
-            int x = (int) Math.round(CENTRO_X + RAGGIO * Math.cos(angolo));
-            int z = (int) Math.round(RAGGIO * Math.sin(angolo));
+            int x = (int) Math.round(cx + RAGGIO * Math.cos(angolo));
+            int z = (int) Math.round(cz + RAGGIO * Math.sin(angolo));
             boolean estremo = i == 0 || i == SALTI;
             String blocco = i == 0 ? "emerald_block" : i == SALTI ? "diamond_block"
                     : checkpoint(i) ? "gold_block" : colori[i % colori.length];

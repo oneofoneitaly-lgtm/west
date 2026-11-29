@@ -3,6 +3,7 @@ package it.westsmp.premi;
 import it.westsmp.common.Gui;
 import it.westsmp.common.Oggetti;
 import it.westsmp.common.Piazzati;
+import it.westsmp.common.Sfondo;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -19,6 +20,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.inventory.ItemStack;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -86,31 +88,35 @@ final class Missioni implements Listener {
     }
 
     void apri(Player p) {
-        Gui gui = new Gui(4, plugin.testo("<gold><bold>Missioni"));
-        for (int i = 0; i < 36; i++) {
-            gui.metti(i, Gui.vuoto(plugin));
-        }
-        riga(gui, p, "giornaliere", 10, "<yellow><bold>Giornaliere");
-        riga(gui, p, "settimanali", 19, "<light_purple><bold>Settimanali");
+        Gui gui = Sfondo.menu(plugin, Sfondo.MISSIONI);
+        // le fasce disegnate stanno sulle righe 0 e 3, le schede sulle righe 1 e 4
+        riga(gui, p, "giornaliere", 9);
+        riga(gui, p, "settimanali", 36);
+        gui.metti(49, Oggetti.crea(plugin, Material.ARROW, "<yellow>Torna al pass"),
+                clic -> clic.giocatore().performCommand("pass"));
         gui.apri(p);
     }
 
-    private void riga(Gui gui, Player p, String tipo, int slot, String titolo) {
-        gui.metti(slot, Oggetti.crea(plugin, Material.CLOCK, titolo));
-        int posto = slot + 2;
-        for (String id : attive(p, tipo)) {
-            if (posto > slot + 6) {
-                break;
-            }
+    /** Fino a quattro missioni per periodo, ognuna in una scheda larga due slot. */
+    private void riga(Gui gui, Player p, String tipo, int inizio) {
+        List<String> missioni = attive(p, tipo);
+        for (int i = 0; i < Math.min(4, missioni.size()); i++) {
+            String id = missioni.get(i);
             String config = "missioni." + tipo + ".elenco." + id + ".";
             int richiesto = Math.max(1, plugin.getConfig().getInt(config + "quantita", 1));
             int fatto = plugin.dati.yml().getInt(p.getUniqueId() + ".missioni." + tipo + ".progresso." + id);
             boolean finita = fatto >= richiesto;
-            gui.metti(posto++, Oggetti.crea(plugin, finita ? Material.LIME_DYE : Material.PAPER,
-                    plugin.getConfig().getString(config + "nome", id),
-                    "<gray>Progresso: <white>" + fatto + "/" + richiesto,
+            String nome = plugin.getConfig().getString(config + "nome", id);
+            List<String> righe = List.of("<gray>Progresso: <white>" + fatto + "/" + richiesto,
                     "<gray>Premio: " + plugin.getConfig().getString(config + "premio", "-"),
-                    " ", finita ? "<green>✔ Completata" : "<yellow>In corso"));
+                    " ", finita ? "<green>✔ Completata" : "<yellow>In corso");
+            int posto = inizio + i * 2 + (i > 1 ? 1 : 0);
+            ItemStack scheda = Sfondo.invisibile(plugin, nome, righe);
+            for (int slot : new int[]{posto, posto + 1, posto + 9, posto + 10}) {
+                gui.metti(slot, scheda);
+            }
+            gui.metti(posto, Oggetti.crea(plugin, new ItemStack(finita ? Material.LIME_DYE : Material.PAPER),
+                    nome, righe));
         }
     }
 

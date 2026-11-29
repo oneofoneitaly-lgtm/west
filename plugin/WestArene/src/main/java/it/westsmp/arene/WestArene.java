@@ -162,6 +162,16 @@ public final class WestArene extends WestPlugin {
     }
 
     private void amministra(CommandSender sender, String[] args) {
+        // /westarene parkour X Z: sposta il percorso (usata da WestLobby)
+        if (args.length == 3 && args[0].equalsIgnoreCase("parkour")) {
+            int x = it.westsmp.common.Cifre.intero(args[1], Integer.MIN_VALUE);
+            int z = it.westsmp.common.Cifre.intero(args[2], Integer.MIN_VALUE);
+            if (x != Integer.MIN_VALUE && z != Integer.MIN_VALUE) {
+                parkour.sposta(x, z);
+                invia(sender, "ricostruito");
+                return;
+            }
+        }
         String azione = args.length == 1 ? args[0].toLowerCase(java.util.Locale.ROOT) : "";
         if (azione.equals("reload")) {
             ricaricaTutto();

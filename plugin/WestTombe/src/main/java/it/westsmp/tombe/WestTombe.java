@@ -1,6 +1,7 @@
 package it.westsmp.tombe;
 
 import it.westsmp.common.ComandoReload;
+import it.westsmp.common.Ologrammi;
 import it.westsmp.common.WestPlugin;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -10,12 +11,10 @@ import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -144,11 +143,9 @@ public final class WestTombe extends WestPlugin implements Listener, TabExecutor
                 e.setItemStack(testa);
                 segna(e, id);
             });
-            posto.getWorld().spawn(posto.clone().add(0, 1.4, 0), TextDisplay.class, e -> {
-                e.text(testo(getConfig().getString("nome-tomba"), val("giocatore", tomba.nome())));
-                e.setBillboard(Display.Billboard.CENTER);
-                segna(e, id);
-            });
+            Ologrammi.fronteRetro(posto.clone().add(0, 1.4, 0), 1f,
+                    scritta(getConfig().getString("nome-tomba"), val("giocatore", tomba.nome())),
+                    e -> segna(e, id));
             return area.isValid();
         } catch (RuntimeException e) {
             getLogger().log(Level.SEVERE, "Impossibile creare la tomba", e);

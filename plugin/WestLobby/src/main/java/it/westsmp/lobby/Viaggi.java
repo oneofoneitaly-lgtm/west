@@ -201,8 +201,8 @@ final class Viaggi implements Listener {
         if (lobby == null || !a.getWorld().equals(lobby)) {
             return;
         }
-        if (a.getY() < Vuoto.QUOTA - 45 && p.getGameMode() != GameMode.SPECTATOR) {
-            // caduto dall'isola
+        if (a.getY() < Vuoto.QUOTA + plugin.disegno().caduta() && p.getGameMode() != GameMode.SPECTATOR) {
+            // caduto fuori dallo spawn
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 if (p.isOnline() && p.getWorld().equals(lobby)) {
                     inLobby(p);
@@ -210,7 +210,7 @@ final class Viaggi implements Listener {
             });
             return;
         }
-        double[] z = Isola.PORTALE;
+        double[] z = plugin.disegno().portale();
         double y = a.getY() - Vuoto.QUOTA;
         if (a.getX() >= z[0] && a.getX() < z[3] && y >= z[1] && y < z[4] && a.getZ() >= z[2] && a.getZ() < z[5]
                 && System.currentTimeMillis() >= portale.getOrDefault(p.getUniqueId(), 0L)) {

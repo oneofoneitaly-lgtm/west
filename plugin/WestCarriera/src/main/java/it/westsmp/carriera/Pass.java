@@ -5,6 +5,7 @@ import it.westsmp.common.Contatori;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
 import it.westsmp.common.Oggetti;
+import it.westsmp.common.Sfondo;
 import it.westsmp.common.Soldi;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -13,6 +14,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -170,9 +172,64 @@ final class Pass {
             return;
         }
         leggiContatori(p);
-        int livello = Progressi.livelloPass(dati.yml().getLong(base(p.getUniqueId()) + ".esperienza"),
+        if (args.length > 0 && args[0].equalsIgnoreCase("livelli")) {
+            livelli(p);
+        } else {
+            principale(p);
+        }
+    }
+
+    private int livelloDi(Player p) {
+        return Progressi.livelloPass(dati.yml().getLong(base(p.getUniqueId()) + ".esperienza"),
                 perLivello(), massimo());
-        apri(p, Math.max(0, Math.min(livello, massimo() - 1)) / PER_PAGINA);
+    }
+
+    /** I livelli, aperti sulla pagina di quello raggiunto. */
+    private void livelli(Player p) {
+        apri(p, Math.max(0, Math.min(livelloDi(p), massimo() - 1)) / PER_PAGINA);
+    }
+
+    /** La prima pagina del pass: i pulsanti grandi disegnati nella resource pack. */
+    private void principale(Player p) {
+        Gui gui = Sfondo.menu(plugin, Sfondo.PASS);
+        List<String> stato = stato(p);
+        List<String> pass = new ArrayList<>(stato);
+        pass.add(" ");
+        pass.add("<yellow>▸ Clicca per vedere i livelli");
+        Sfondo.area(gui, 0, 0, 4, 4, Sfondo.invisibile(plugin, "<gold><bold>Pass del West", pass),
+                clic -> livelli(clic.giocatore()));
+        double prezzo = plugin.getConfig().getDouble("pass.prezzo-premium", 100000);
+        List<String> premium = premium(p) ? List.of("<green>✔ Premium attivo in questa stagione")
+                : prezzo <= 0 ? List.of("<gray>Incluso nei ranghi VIP", " ", "<yellow>▸ Clicca per vedere i VIP")
+                : List.of("<gray>Premi extra a ogni livello", "<gray>Costa <gold>" + Cifre.soldi(prezzo)
+                        + " <gray>oppure è incluso nel VIP", " ", "<yellow>▸ Clicca per comprarlo");
+        Sfondo.area(gui, 0, 4, 4, 2, Sfondo.invisibile(plugin, "<green><bold>Premium", premium), clic -> {
+            Player chi = clic.giocatore();
+            chi.closeInventory();
+            if (!premium(chi) && prezzo <= 0) {
+                chi.performCommand("vip");
+            } else {
+                compra(chi, false);
+            }
+        });
+        Sfondo.area(gui, 4, 0, 5, 3, Sfondo.invisibile(plugin, "<light_purple><bold>Missioni",
+                List.of("<gray>Obiettivi di oggi e della settimana", " ", "<yellow>▸ Clicca")),
+                clic -> clic.giocatore().performCommand("missioni"));
+        Sfondo.area(gui, 4, 3, 5, 3, Sfondo.invisibile(plugin, "<gold><bold>Premi",
+                List.of("<gray>Premio giornaliero, casse e kit", " ", "<yellow>▸ Clicca")),
+                clic -> clic.giocatore().performCommand("premi"));
+        gui.apri(p);
+    }
+
+    private List<String> stato(Player p) {
+        long xp = dati.yml().getLong(base(p.getUniqueId()) + ".esperienza");
+        int livello = livelloDi(p);
+        long fine = dati.yml().getLong("stagione.inizio") + durata();
+        return List.of("<gray>Stagione <white>" + stagione(),
+                "<gray>Livello <white>" + livello + "<gray>/" + massimo(),
+                livello >= massimo() ? "<green>Pass completato!"
+                        : "<gray>Prossimo: <white>" + xp % perLivello() + "<gray>/<white>" + perLivello(),
+                "<gray>Finisce fra <white>" + Cifre.durata(fine - System.currentTimeMillis()));
     }
 
     /** Staff: /pass dai NOME regala il premium della stagione in corso. */
@@ -218,18 +275,15 @@ final class Pass {
 
     private void apri(Player p, int pagina) {
         String base = base(p.getUniqueId());
-        long xp = dati.yml().getLong(base + ".esperienza");
-        int livello = Progressi.livelloPass(xp, perLivello(), massimo());
+        int livello = livelloDi(p);
         int pagine = (massimo() + PER_PAGINA - 1) / PER_PAGINA;
         int mostra = Math.max(0, Math.min(pagina, pagine - 1));
-        Gui gui = new Gui(5, plugin.testo("<gold><bold>Pass del West <dark_gray>" + (mostra + 1) + "/" + pagine));
-        long fine = dati.yml().getLong("stagione.inizio") + durata();
-        gui.metti(4, Oggetti.crea(plugin, Material.NETHER_STAR, "<gold><bold>Stagione " + stagione(),
-                "<gray>Livello <white>" + livello + "<gray>/" + massimo(),
-                livello >= massimo() ? "<green>Pass completato!"
-                        : "<gray>Prossimo: <white>" + xp % perLivello() + "<gray>/<white>" + perLivello(),
-                "<gray>Finisce fra <white>" + Cifre.durata(fine - System.currentTimeMillis()), " ",
-                premium(p) ? "<light_purple>Premium attivo" : "<gray>Premium: <white>/pass premium"));
+        Gui gui = Sfondo.menu(plugin, Sfondo.LIVELLI);
+        List<String> info = new ArrayList<>(stato(p));
+        info.add(" ");
+        info.add(premium(p) ? "<light_purple>Premium attivo" : "<gray>Premium: <white>/pass premium");
+        gui.metti(4, Oggetti.crea(plugin, new ItemStack(Material.NETHER_STAR),
+                "<gold><bold>Pagina " + (mostra + 1) + "/" + pagine, info));
         List<Integer> gratis = dati.yml().getIntegerList(base + ".presi-gratis");
         List<Integer> pagati = dati.yml().getIntegerList(base + ".presi-premium");
         for (int i = 0; i < PER_PAGINA; i++) {
@@ -241,14 +295,16 @@ final class Pass {
                     n <= livello ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE,
                     (n <= livello ? "<green>" : "<gray>") + "Livello " + n));
             casella(gui, 18 + i, p, n, livello, "gratis", gratis.contains(n), true, mostra);
-            casella(gui, 27 + i, p, n, livello, "premium", pagati.contains(n), premium(p), mostra);
+            casella(gui, 36 + i, p, n, livello, "premium", pagati.contains(n), premium(p), mostra);
         }
         if (mostra > 0) {
-            gui.metti(36, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina precedente"),
+            gui.metti(45, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina precedente"),
                     clic -> apri(clic.giocatore(), mostra - 1));
         }
+        Sfondo.area(gui, 3, 5, 3, 1, Sfondo.invisibile(plugin, "<yellow><bold>Indietro", List.of()),
+                clic -> principale(clic.giocatore()));
         if (mostra < pagine - 1) {
-            gui.metti(44, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva"),
+            gui.metti(53, Oggetti.crea(plugin, Material.ARROW, "<yellow>Pagina successiva"),
                     clic -> apri(clic.giocatore(), mostra + 1));
         }
         gui.apri(p);

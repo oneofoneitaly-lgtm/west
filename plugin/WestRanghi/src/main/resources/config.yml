@@ -1,5 +1,5 @@
 # WestRanghi - dopo le modifiche: /westranghi reload e poi /westsetup
-versione: 4
+versione: 5
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -248,6 +248,53 @@ ranghi:
       - "*"
       - "weststaff.livello.9"
 
+# ---------------- negozio VIP: /vip e cartellone allo spawn ----------------
+# Qui cambi testi e prezzi del cartellone. Il disegno del menu /vip ha i prezzi
+# stampati: se li cambi, rigenera la pack con python strumenti/genera_pack.py
+vip:
+  # link del tuo negozio (https://...). Vuoto = si compra aprendo un ticket sul Discord
+  store: ""
+  pacchetti:
+    vip:
+      nome: "VIP"
+      colore: "#f6c224"
+      prezzo: "5€"
+      vantaggi:
+        - "Taghetta VIP"
+        - "Kit VIP ogni 12h"
+        - "Zaino da 2 righe"
+        - "5 case con /sethome"
+        - "5 claim, 20.000 blocchi"
+        - "3 lavori e 10 aste"
+        - "Fly nello spawn"
+        - "/enderchest /back /hat"
+        - "Pass premium incluso"
+    westside:
+      nome: "WESTSIDE"
+      colore: "#ba7440"
+      prezzo: "10€"
+      vantaggi:
+        - "Tutto del VIP"
+        - "Kit Westside ogni 24h"
+        - "Zaino da 3 righe"
+        - "10 claim, 40.000 blocchi"
+        - "15 aste"
+        - "Banco da lavoro /wb"
+        - "Effetti Westside"
+    infernal:
+      nome: "INFERNAL"
+      colore: "#e8581a"
+      prezzo: "15€"
+      vantaggi:
+        - "Tutto del Westside"
+        - "Kit Infernal ogni 48h"
+        - "Zaino da 4 righe"
+        - "15 claim, 80.000 blocchi"
+        - "4 lavori e 20 aste"
+        - "/anvil e /feed"
+        - "10 case con /sethome"
+        - "Effetti Infernal"
+
 # comandi in più eseguiti alla fine del setup
 comandi-extra:
   - "lp group admin permission unset *"
@@ -263,4 +310,10 @@ messaggi:
   nome-non-valido: "<prefisso><red>Nome giocatore non valido."
   rango-assegnato: "<prefisso><green>Assegno a <white><giocatore> <green>il rango <white><rango><green>."
   pack-pronta: "<prefisso><green>Resource pack caricata correttamente."
+  vip-scelto: "<prefisso><white>Hai scelto <gold><bold><rango></bold> <white>(<prezzo>). Grazie di sostenere il server!"
+  vip-senza-store: "<prefisso><gray>Per comprarlo apri un ticket sul nostro Discord: <white>/discord"
+  vip-cartellone-creato: "<prefisso><green>Cartellone VIP creato."
+  vip-cartellone-rimosso: "<prefisso><gray>Cartellone VIP rimosso."
+  vip-nessun-cartellone: "<prefisso><red>Nessun cartellone entro 10 blocchi."
+  vip-uso: "<prefisso><gray>Usa: <white>/westvip cartellone crea <gray>o <white>rimuovi"
   pack-errore: "<prefisso><red>Non riesco a scaricare la resource pack, controlla il link in config.yml."

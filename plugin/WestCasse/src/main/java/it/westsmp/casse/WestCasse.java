@@ -6,6 +6,7 @@ import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
 import it.westsmp.common.Oggetti;
 import it.westsmp.common.Soldi;
+import it.westsmp.common.Ologrammi;
 import it.westsmp.common.WestPlugin;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -257,11 +258,9 @@ public final class WestCasse extends WestPlugin implements Listener {
             }
             // con il modello la scritta sta più in alto, sopra la decorazione
             Location l = new Location(mondo, x + 0.5, y + (aspetto == null ? 1.3 : 1.75), z + 0.5);
-            scritte.put(pos, mondo.spawn(l, TextDisplay.class, t -> {
-                t.setPersistent(false);
-                t.setBillboard(Display.Billboard.CENTER);
-                t.text(testo("<bold>" + nome(tipo) + "<reset><newline><gray>Serve una chiave"));
-            }));
+            l.setYaw(verso(pos, blocco));
+            scritte.put(pos, Ologrammi.crea(l, 1f, scritta("<bold>" + nome(tipo)
+                    + "<reset><newline><#ff9a3c>▪ <white>Serve una chiave <#ff9a3c>▪")));
         });
         scritte.entrySet().removeIf(e -> {
             if (casse.containsKey(e.getKey())) {
@@ -277,6 +276,25 @@ public final class WestCasse extends WestPlugin implements Listener {
             e.getValue().remove();
             return true;
         });
+    }
+
+    /** Da che parte è girata la scritta: quella salvata, altrimenti il davanti del blocco. */
+    private float verso(String pos, Block b) {
+        if (dati.yml().contains("versi." + pos)) {
+            return (float) dati.yml().getDouble("versi." + pos);
+        }
+        if (b.getBlockData() instanceof Directional d) {
+            if (d.getFacing() == BlockFace.NORTH) {
+                return 180f;
+            }
+            if (d.getFacing() == BlockFace.EAST) {
+                return -90f;
+            }
+            if (d.getFacing() == BlockFace.WEST) {
+                return 90f;
+            }
+        }
+        return 0f;
     }
 
     /** Un oggetto fluttuante grande quanto il blocco, che lo ricopre. Non intercetta i clic. */
@@ -297,8 +315,21 @@ public final class WestCasse extends WestPlugin implements Listener {
     }
 
     private void cassa(CommandSender sender, String[] args) {
-        // /cassa crea TIPO MONDO X Y Z: usata anche da WestLobby
-        if (args.length == 6 && args[0].equalsIgnoreCase("crea")) {
+        // /cassa pulisci MONDO: usata da WestLobby quando ricostruisce lo spawn
+        if (args.length == 2 && args[0].equalsIgnoreCase("pulisci") && !(sender instanceof Player)) {
+            for (String pos : new ArrayList<>(casse.keySet())) {
+                if (pos.startsWith(args[1] + ";")) {
+                    casse.remove(pos);
+                    dati.yml().set("posizioni." + pos, null);
+                    dati.yml().set("versi." + pos, null);
+                }
+            }
+            dati.salva();
+            scritte();
+            return;
+        }
+        // /cassa crea TIPO MONDO X Y Z [YAW]: usata anche da WestLobby
+        if ((args.length == 6 || args.length == 7) && args[0].equalsIgnoreCase("crea")) {
             World mondo = getServer().getWorld(args[2]);
             if (!tipi().contains(args[1]) || mondo == null) {
                 invia(sender, "tipo-sconosciuto", val("tipi", String.join(", ", tipi())));
@@ -306,7 +337,7 @@ public final class WestCasse extends WestPlugin implements Listener {
             }
             Block scelto = mondo.getBlockAt(Cifre.intero(args[3], 0), Cifre.intero(args[4], 0),
                     Cifre.intero(args[5], 0));
-            registra(scelto, args[1]);
+            registra(scelto, args[1], args.length == 7 ? (float) Cifre.intero(args[6], 0) : null);
             invia(sender, "cassa-creata", val("tipo", args[1]));
             return;
         }
@@ -321,7 +352,8 @@ public final class WestCasse extends WestPlugin implements Listener {
             } else if (b == null) {
                 invia(p, "guarda-blocco");
             } else {
-                registra(b, args[1]);
+                // la scritta resta girata verso chi crea la cassa
+                registra(b, args[1], (float) Math.floorMod(Math.round((p.getLocation().getYaw() + 180f) / 90f) * 90, 360));
                 invia(p, "cassa-creata", val("tipo", args[1]));
             }
         } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
@@ -329,6 +361,7 @@ public final class WestCasse extends WestPlugin implements Listener {
                 invia(p, "guarda-blocco");
             } else {
                 dati.yml().set("posizioni." + posizione(b), null);
+                dati.yml().set("versi." + posizione(b), null);
                 dati.salva();
                 scritte();
                 invia(p, "cassa-rimossa");
@@ -338,9 +371,10 @@ public final class WestCasse extends WestPlugin implements Listener {
         }
     }
 
-    private void registra(Block b, String tipo) {
+    private void registra(Block b, String tipo, Float verso) {
         casse.put(posizione(b), tipo);
         dati.yml().set("posizioni." + posizione(b), tipo);
+        dati.yml().set("versi." + posizione(b), verso == null ? null : (double) verso);
         dati.salva();
         TextDisplay vecchia = scritte.remove(posizione(b));
         if (vecchia != null) {

@@ -1,24 +1,12 @@
 package it.westsmp.lobby;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 /**
- * Il progetto dell'isola nel cielo: solo coordinate e nomi dei blocchi.
- * Le coordinate sono relative al centro; y = 0 è il terreno.
- * Nord (verso il portale) è la z negativa.
+ * La vecchia lobby sull'isola nel cielo, per i server che l'hanno già costruita.
+ * Con /westlobby ricostruisci si si passa allo spawn nuovo ({@link Citta}).
  */
-final class Isola {
-
-    record Punto(int x, int y, int z) {
-    }
-
-    /** Una scritta fluttuante; "chiave" indica il testo nel config. */
-    record Scritta(String chiave, double x, double y, double z) {
-    }
+final class Isola extends Disegno {
 
     static final int RAGGIO = 33;
     /** area che contiene tutto, usata per ripulire prima di ricostruire */
@@ -33,20 +21,11 @@ final class Isola {
     static final int[] AFK = {-17, 1, -17};
     static final int AFK_RAGGIO = 5;
 
-    private final Map<Punto, String> blocchi = new LinkedHashMap<>();
-    private final Random caso = new Random(1887);
-
-    final Map<String, Punto> casse = new LinkedHashMap<>();
-    final Map<String, double[]> classifiche = new LinkedHashMap<>();
-    /** personaggio di WestNPC -> x, y, z, direzione dello sguardo */
-    final Map<String, double[]> npc = new LinkedHashMap<>();
-    final List<Scritta> scritte = new ArrayList<>();
-
     static Isola progetta() {
         Isola i = new Isola();
         i.terreno();
         i.strade();
-        i.portale();
+        i.arco();
         i.saloon();
         i.banca();
         i.sceriffo();
@@ -59,68 +38,33 @@ final class Isola {
         i.scritte();
         i.personaggi();
         i.collega();
+        i.versoCasse = 180f;
         return i;
     }
 
-    Map<Punto, String> blocchi() {
-        return blocchi;
+    @Override
+    double[] arrivo() {
+        return ARRIVO;
     }
 
-    // ---------------- strumenti ----------------
-
-    private void metti(int x, int y, int z, String blocco) {
-        blocchi.put(new Punto(x, y, z), blocco);
+    @Override
+    float arrivoGuarda() {
+        return ARRIVO_GUARDA;
     }
 
-    private void togli(int x, int y, int z) {
-        blocchi.remove(new Punto(x, y, z));
+    @Override
+    double[] portale() {
+        return PORTALE;
     }
 
-    private String in(int x, int y, int z) {
-        return blocchi.get(new Punto(x, y, z));
+    @Override
+    int[] afk() {
+        return AFK;
     }
 
-    private void riempi(int x1, int y1, int z1, int x2, int y2, int z2, String blocco) {
-        for (int x = x1; x <= x2; x++) {
-            for (int y = y1; y <= y2; y++) {
-                for (int z = z1; z <= z2; z++) {
-                    metti(x, y, z, blocco);
-                }
-            }
-        }
-    }
-
-    private void svuota(int x1, int y1, int z1, int x2, int y2, int z2) {
-        for (int x = x1; x <= x2; x++) {
-            for (int y = y1; y <= y2; y++) {
-                for (int z = z1; z <= z2; z++) {
-                    togli(x, y, z);
-                }
-            }
-        }
-    }
-
-    /** Solo i muri di un rettangolo. */
-    private void muri(int x1, int y1, int z1, int x2, int y2, int z2, String blocco) {
-        riempi(x1, y1, z1, x2, y2, z1, blocco);
-        riempi(x1, y1, z2, x2, y2, z2, blocco);
-        riempi(x1, y1, z1, x1, y2, z2, blocco);
-        riempi(x2, y1, z1, x2, y2, z2, blocco);
-    }
-
-    private void angoli(int x1, int y1, int z1, int x2, int y2, int z2, String blocco) {
-        for (int x : new int[]{x1, x2}) {
-            for (int z : new int[]{z1, z2}) {
-                riempi(x, y1, z, x, y2, z, blocco);
-            }
-        }
-    }
-
-    private static String strato(int y) {
-        String[] strati = {"terracotta", "orange_terracotta", "orange_terracotta", "red_terracotta",
-                "terracotta", "white_terracotta", "brown_terracotta", "terracotta", "yellow_terracotta",
-                "red_terracotta", "light_gray_terracotta", "orange_terracotta", "brown_terracotta"};
-        return strati[Math.floorMod(-y, strati.length)];
+    @Override
+    int afkRaggio() {
+        return AFK_RAGGIO;
     }
 
     // ---------------- terreno ----------------
@@ -198,7 +142,7 @@ final class Isola {
 
     // ---------------- portale ----------------
 
-    private void portale() {
+    private void arco() {
         riempi(-5, 0, -26, 5, 0, -23, "dark_oak_planks");
         for (int lato : new int[]{-1, 1}) {
             riempi(3 * lato, 1, -25, 3 * lato, 7, -25, "stripped_dark_oak_log[axis=y]");
@@ -504,15 +448,15 @@ final class Isola {
     }
 
     private void scritte() {
-        scritte.add(new Scritta("benvenuto", 0.5, 4.2, 12.5));
-        scritte.add(new Scritta("portale", 0.5, 10.6, -23.5));
-        scritte.add(new Scritta("saloon", -11.4, 9.6, -0.5));
-        scritte.add(new Scritta("banca", 11.4, 7.4, -9.5));
-        scritte.add(new Scritta("sceriffo", 11.4, 7.4, 10.5));
-        scritte.add(new Scritta("casse", -16, 7.5, 14.5));
-        scritte.add(new Scritta("afk", AFK[0] + 0.5, 3.2, AFK[2] + 0.5));
-        classifiche.put("soldi", new double[]{-6.5, 1.6, 16.5});
-        classifiche.put("tempo", new double[]{7.5, 1.6, 16.5});
+        scritte.add(new Scritta("benvenuto", 0.5, 4.2, 12.5, 0f, 1f));
+        scritte.add(new Scritta("portale", 0.5, 10.6, -23.5, 0f, 1f));
+        scritte.add(new Scritta("saloon", -11.4, 9.6, -0.5, -90f, 1f));
+        scritte.add(new Scritta("banca", 11.4, 7.4, -9.5, 90f, 1f));
+        scritte.add(new Scritta("sceriffo", 11.4, 7.4, 10.5, 90f, 1f));
+        scritte.add(new Scritta("casse", -16, 7.5, 14.5, 180f, 1f));
+        scritte.add(new Scritta("afk", AFK[0] + 0.5, 3.2, AFK[2] + 0.5, 0f, 1f));
+        classifiche.put("soldi", new double[]{-6.5, 1.6, 16.5, 0});
+        classifiche.put("tempo", new double[]{7.5, 1.6, 16.5, 0});
     }
 
     /** Direzione dello sguardo: 0 = sud, 90 = ovest, 180 = nord, -90 = est. */
@@ -534,44 +478,4 @@ final class Isola {
     }
 
     // ---------------- collegamenti di staccionate e vetri ----------------
-
-    private static String base(String blocco) {
-        int quadra = blocco.indexOf('[');
-        return quadra < 0 ? blocco : blocco.substring(0, quadra);
-    }
-
-    private static boolean sbarra(String b) {
-        return b.equals("iron_bars") || b.endsWith("glass_pane");
-    }
-
-    private static boolean pieno(String b) {
-        return !(b.endsWith("_fence") || sbarra(b) || b.endsWith("_slab") || b.endsWith("_door")
-                || b.endsWith("_stairs") || b.endsWith("_plate") || b.equals("lantern") || b.equals("cactus")
-                || b.equals("dead_bush") || b.equals("campfire") || b.equals("chest"));
-    }
-
-    /** I blocchi vengono posati senza fisica: le unioni vanno calcolate qui. */
-    private void collega() {
-        Map<Punto, String> nuovi = new LinkedHashMap<>();
-        String[] nomi = {"north", "south", "west", "east"};
-        int[][] versi = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
-        blocchi.forEach((p, blocco) -> {
-            boolean staccionata = blocco.endsWith("_fence");
-            if (!staccionata && !sbarra(blocco)) {
-                return;
-            }
-            StringBuilder stato = new StringBuilder(blocco).append('[');
-            for (int i = 0; i < 4; i++) {
-                String vicino = in(p.x() + versi[i][0], p.y(), p.z() + versi[i][1]);
-                boolean unito = false;
-                if (vicino != null) {
-                    String v = base(vicino);
-                    unito = pieno(v) || (staccionata ? v.endsWith("_fence") : sbarra(v));
-                }
-                stato.append(i == 0 ? "" : ",").append(nomi[i]).append('=').append(unito);
-            }
-            nuovi.put(p, stato.append(']').toString());
-        });
-        blocchi.putAll(nuovi);
-    }
 }

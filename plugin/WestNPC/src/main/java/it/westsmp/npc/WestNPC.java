@@ -1,15 +1,18 @@
 package it.westsmp.npc;
 
 import it.westsmp.common.Dati;
+import it.westsmp.common.Ologrammi;
 import it.westsmp.common.WestPlugin;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
+import net.kyori.adventure.text.Component;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.entity.Villager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -41,6 +44,8 @@ public final class WestNPC extends WestPlugin implements Listener {
 
     /** "id" -> personaggio presente nel mondo */
     private final Map<String, Villager> presenti = new HashMap<>();
+    /** "id" -> cartello sopra il personaggio (davanti e dietro) */
+    private final Map<String, List<TextDisplay>> cartelli = new HashMap<>();
     private final Map<UUID, Long> ultimiClic = new HashMap<>();
     private NamespacedKey segno;
     private Dati dati;
@@ -80,6 +85,43 @@ public final class WestNPC extends WestPlugin implements Listener {
     private void togliTutti() {
         presenti.values().forEach(Villager::remove);
         presenti.clear();
+        cartelli.values().forEach(lista -> lista.forEach(TextDisplay::remove));
+        cartelli.clear();
+    }
+
+    /** Toglie un personaggio dal mondo insieme al suo cartello. */
+    private void togli(String id) {
+        Villager vecchio = presenti.remove(id);
+        if (vecchio != null) {
+            vecchio.remove();
+        }
+        List<TextDisplay> cartello = cartelli.remove(id);
+        if (cartello != null) {
+            cartello.forEach(TextDisplay::remove);
+        }
+    }
+
+    /** "Nome" sopra e "Clicca npc" sotto, fermi come un'insegna. */
+    private void cartello(String id, String tipo, Location l) {
+        List<TextDisplay> vecchio = cartelli.get(id);
+        if (vecchio != null && vecchio.stream().allMatch(TextDisplay::isValid)) {
+            return;
+        }
+        if (vecchio != null) {
+            vecchio.forEach(TextDisplay::remove);
+        }
+        Component testo = null;
+        for (String riga : getConfig().getStringList("cartello.righe")) {
+            Component c = scritta(riga, val("nome", getConfig().getString("npc." + tipo + ".nome", tipo)));
+            testo = testo == null ? c : testo.append(Component.newline()).append(c);
+        }
+        if (testo == null) {
+            return;
+        }
+        Location sopra = l.clone().add(0, getConfig().getDouble("cartello.altezza", 2.15), 0);
+        cartelli.put(id, Ologrammi.fronteRetro(sopra, (float) getConfig().getDouble("cartello.grandezza", 1.0),
+                testo, t -> {
+                }));
     }
 
     private List<String> tipi() {
@@ -110,6 +152,7 @@ public final class WestNPC extends WestPlugin implements Listener {
                     || !l.getWorld().isChunkLoaded(l.getBlockX() >> 4, l.getBlockZ() >> 4)) {
                 continue;
             }
+            cartello(id, tipo, l);
             Villager presente = presenti.get(id);
             if (presente != null && presente.isValid()) {
                 if (!presente.getWorld().equals(l.getWorld())
@@ -136,8 +179,8 @@ public final class WestNPC extends WestPlugin implements Listener {
             v.setProfession(Mestiere.leggi(getConfig().getString(base + "professione")));
             // con esperienza il mestiere non si perde
             v.setVillagerExperience(1);
-            v.customName(testo(getConfig().getString(base + "nome", tipo)));
-            v.setCustomNameVisible(true);
+            // il nome sta nel cartello fermo, non sopra la testa
+            v.setCustomNameVisible(false);
             v.setRotation(l.getYaw(), 0f);
             v.getPersistentDataContainer().set(segno, PersistentDataType.STRING, tipo);
         });
@@ -156,10 +199,7 @@ public final class WestNPC extends WestPlugin implements Listener {
         dati.yml().set(base + "z", l.getZ());
         dati.yml().set(base + "yaw", (double) yaw);
         dati.salva();
-        Villager vecchio = presenti.remove(id);
-        if (vecchio != null) {
-            vecchio.remove();
-        }
+        togli(id);
         cura();
     }
 
@@ -195,6 +235,18 @@ public final class WestNPC extends WestPlugin implements Listener {
             } else {
                 invia(sender, "uso");
             }
+        } else if (azione.equals("pulisci") && args.length == 2 && !(sender instanceof Player)) {
+            // usata da WestLobby quando ricostruisce lo spawn
+            ConfigurationSection s = dati.yml().getConfigurationSection("npc");
+            if (s != null) {
+                for (String id : new ArrayList<>(s.getKeys(false))) {
+                    if (args[1].equals(dati.yml().getString("npc." + id + ".mondo"))) {
+                        dati.yml().set("npc." + id, null);
+                        togli(id);
+                    }
+                }
+                dati.salva();
+            }
         } else if (azione.equals("rimuovi") && sender instanceof Player p) {
             String vicino = null;
             double migliore = 16;
@@ -215,10 +267,7 @@ public final class WestNPC extends WestPlugin implements Listener {
             }
             dati.yml().set("npc." + vicino, null);
             dati.salva();
-            Villager vecchio = presenti.remove(vicino);
-            if (vecchio != null) {
-                vecchio.remove();
-            }
+            togli(vicino);
             invia(p, "rimosso");
         } else {
             invia(sender, "uso");

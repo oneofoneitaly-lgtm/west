@@ -16,6 +16,15 @@ commands:
   westranghi:
     description: Ricarica ranghi e resource pack
     permission: westranghi.admin
+  vip:
+    description: I ranghi VIP in vendita
+    aliases: [negoziovip, ranghi]
+    permission: westranghi.vip
+  westvip:
+    description: Mette o toglie il cartellone VIP
+    permission: westranghi.admin
 permissions:
   westranghi.admin:
     default: op
+  westranghi.vip:
+    default: true

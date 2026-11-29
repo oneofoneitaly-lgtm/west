@@ -14,6 +14,10 @@ commands:
     description: Missioni
     aliases: [quest, missione]
     permission: westpremi.usa
+  premi:
+    description: Tutti i premi
+    aliases: [ricompense]
+    permission: westpremi.usa
   afkzona:
     description: Imposta la zona AFK
     permission: westpremi.admin

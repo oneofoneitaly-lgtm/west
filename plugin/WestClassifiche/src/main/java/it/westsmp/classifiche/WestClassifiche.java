@@ -5,6 +5,7 @@ import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
 import it.westsmp.common.Oggetti;
+import it.westsmp.common.Ologrammi;
 import it.westsmp.common.Soldi;
 import it.westsmp.common.WestPlugin;
 import net.kyori.adventure.text.Component;
@@ -14,7 +15,6 @@ import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
@@ -180,7 +180,8 @@ public final class WestClassifiche extends WestPlugin implements Listener {
         String nome = dati.yml().getString(base + "mondo");
         World mondo = nome == null ? null : getServer().getWorld(nome);
         return mondo == null ? null : new Location(mondo, dati.yml().getDouble(base + "x"),
-                dati.yml().getDouble(base + "y"), dati.yml().getDouble(base + "z"));
+                dati.yml().getDouble(base + "y"), dati.yml().getDouble(base + "z"),
+                (float) dati.yml().getDouble(base + "yaw"), 0f);
     }
 
     private void disegnaOlogrammi() {
@@ -198,11 +199,8 @@ public final class WestClassifiche extends WestPlugin implements Listener {
                 continue;
             }
             String tipo = s.getString(id + ".tipo", "soldi");
-            ologrammi.put(id, l.getWorld().spawn(l, TextDisplay.class, t -> {
-                t.setPersistent(false);
-                t.setBillboard(Display.Billboard.CENTER);
-                t.text(testoOlogramma(tipo));
-            }));
+            ologrammi.put(id, Ologrammi.crea(l, (float) getConfig().getDouble("grandezza-ologrammi", 1.0),
+                    testoOlogramma(tipo)));
         }
     }
 
@@ -213,6 +211,7 @@ public final class WestClassifiche extends WestPlugin implements Listener {
         dati.yml().set(base + "x", l.getX());
         dati.yml().set(base + "y", l.getY());
         dati.yml().set(base + "z", l.getZ());
+        dati.yml().set(base + "yaw", (double) l.getYaw());
         dati.salva();
         TextDisplay vecchio = ologrammi.remove(id);
         if (vecchio != null) {
@@ -222,12 +221,28 @@ public final class WestClassifiche extends WestPlugin implements Listener {
     }
 
     private void ologramma(CommandSender sender, String[] args) {
-        // /ologramma crea TIPO MONDO X Y Z: usata anche da WestLobby
-        if (args.length == 6 && args[0].equalsIgnoreCase("crea") && TIPI.contains(args[1])) {
+        // /ologramma crea TIPO MONDO X Y Z [YAW]: usata anche da WestLobby
+        if (args.length == 2 && args[0].equalsIgnoreCase("pulisci") && !(sender instanceof Player)) {
+            ConfigurationSection s = dati.yml().getConfigurationSection("ologrammi");
+            if (s != null) {
+                for (String id : new ArrayList<>(s.getKeys(false))) {
+                    if (args[1].equals(dati.yml().getString("ologrammi." + id + ".mondo"))) {
+                        dati.yml().set("ologrammi." + id, null);
+                        TextDisplay display = ologrammi.remove(id);
+                        if (display != null) {
+                            display.remove();
+                        }
+                    }
+                }
+                dati.salva();
+            }
+        } else if ((args.length == 6 || args.length == 7) && args[0].equalsIgnoreCase("crea")
+                && TIPI.contains(args[1])) {
             World mondo = getServer().getWorld(args[2]);
             try {
                 Location punto = new Location(mondo, Double.parseDouble(args[3]),
-                        Double.parseDouble(args[4]), Double.parseDouble(args[5]));
+                        Double.parseDouble(args[4]), Double.parseDouble(args[5]),
+                        args.length == 7 ? Float.parseFloat(args[6]) : 0f, 0f);
                 if (mondo != null) {
                     // stesso nome per lo stesso punto: rifarlo non crea doppioni
                     crea("f_" + args[1] + "_" + args[2], args[1], punto);
@@ -241,7 +256,10 @@ public final class WestClassifiche extends WestPlugin implements Listener {
         } else if (!(sender instanceof Player p)) {
             invia(sender, "uso-ologramma");
         } else if (args.length == 2 && args[0].equalsIgnoreCase("crea") && TIPI.contains(args[1])) {
-            crea("o" + System.currentTimeMillis(), args[1], p.getLocation().add(0, 1, 0));
+            // la scritta resta girata verso chi la crea
+            Location qui = p.getLocation().add(0, 1, 0);
+            qui.setYaw(qui.getYaw() + 180f);
+            crea("o" + System.currentTimeMillis(), args[1], qui);
             invia(p, "ologramma-creato");
         } else if (args.length == 1 && args[0].equalsIgnoreCase("rimuovi")) {
             ConfigurationSection s = dati.yml().getConfigurationSection("ologrammi");

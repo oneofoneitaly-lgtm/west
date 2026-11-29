@@ -1,5 +1,5 @@
 # WestMenu - slot da 0 a (righe*9 - 1)
-versione: 4
+versione: 5
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -166,15 +166,15 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "casse"
-  missioni:
+  pass:
     slot: 31
-    materiale: WRITABLE_BOOK
-    nome: "<green><bold>Missioni"
+    materiale: NETHER_STAR
+    nome: "<gold><bold>Battle Pass"
     descrizione:
-      - "<gray>Giornaliere e settimanali"
+      - "<gray>Livelli, missioni e premi"
       - " "
       - "<yellow>▸ Clicca"
-    comando: "missioni"
+    comando: "pass"
   daily:
     slot: 32
     materiale: CLOCK
@@ -211,15 +211,15 @@ oggetti:
       - " "
       - "<yellow>▸ Clicca"
     comando: "tombe"
-  scoreboard:
+  vip:
     slot: 39
-    materiale: OAK_SIGN
-    nome: "<yellow><bold>Scoreboard"
+    materiale: GOLD_NUGGET
+    nome: "<yellow><bold>Negozio VIP"
     descrizione:
-      - "<gray>Mostra o nascondi"
+      - "<gray>I ranghi e cosa danno"
       - " "
       - "<yellow>▸ Clicca"
-    comando: "sb"
+    comando: "vip"
   segnala:
     slot: 40
     materiale: BELL

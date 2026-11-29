@@ -1,5 +1,5 @@
 # WestLobby - dopo le modifiche: /westlobby reload
-versione: 2
+versione: 3
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
@@ -16,16 +16,28 @@ bordo-mondo: 10000
 # con /westlobby spawnvolo RAGGIO
 volo:
   raggio-spawn: 60
-# scritte fluttuanti ("" per toglierne una)
+# scritte fisse in lobby ("" per toglierne una); in "benvenuto" <giocatore> è chi legge
 # per spostarle: /westlobby scritta NOME su|giu [blocchi] | qui | reset
 scritte:
-  benvenuto: "<gold><bold>WestSMP<reset><newline><white>Benvenuto, cowboy!<newline><gray>Segui la strada fino al portale"
-  portale: "<yellow><bold>ENTRA NELL'SMP"
-  saloon: "<#c8864a><bold>SALOON<reset><newline><gray>Lavori e kit al bancone"
-  banca: "<gold><bold>BANCA<reset><newline><gray>Parla con mercante e banditore"
-  sceriffo: "<red><bold>SCERIFFO<reset><newline><gray>Regole  •  /segnala"
-  casse: "<light_purple><bold>CASSE<reset><newline><gray>Apri con la chiave"
-  afk: "<aqua><bold>ZONA AFK<reset><newline><gray>Riposa e guadagna"
+  benvenuto: "<white>Benvenuto <#ff9a3c><bold><giocatore></bold><newline><white>nella <#ff9a3c><bold>SURVIVAL</bold> <white>di <#ff9a3c><bold>WestSMP</bold><white>!<newline><newline><white>Entra nel <#ff9a3c><bold>portale</bold> <white>per iniziare l'avventura<newline><white>e usa <green><bold>/rtp</bold> <white>per esplorare il mondo!<newline><white>Resta nella <#ff9a3c><bold>zona AFK</bold> <white>per guadagnare<newline><newline><aqua><bold>Hai bisogno di aiuto?</bold><newline><white>Unisciti al nostro <aqua><bold>/discord</bold><white>!"
+  portale: "<#ff9a3c><bold>ENTRA NELL'SMP</bold><newline><#ff9a3c>▪ <white>Attraversa il portale <#ff9a3c>▪"
+  castello: "<#ff9a3c><bold>CASTELLO REALE</bold><newline><#ff9a3c>▪ <white>Regole, pass, titoli e voti <#ff9a3c>▪"
+  taverna: "<#ff9a3c><bold>TAVERNA</bold><newline><#ff9a3c>▪ <white>Lavori e kit <#ff9a3c>▪"
+  mercato: "<#ff9a3c><bold>MERCATO</bold><newline><#ff9a3c>▪ <white>Shop, aste e vendite <#ff9a3c>▪"
+  casse: "<#ff9a3c><bold>CASSE</bold><newline><#ff9a3c>▪ <white>Aprile con la chiave <#ff9a3c>▪"
+  vip: "<#ff9a3c><bold>NEGOZIO VIP</bold><newline><#ff9a3c>▪ <white>Scrivi /vip <#ff9a3c>▪"
+  miniera: "<#ff9a3c><bold>MINIERA</bold><newline><#ff9a3c>▪ <white>Miniere, tesori e risorse <#ff9a3c>▪"
+  fattoria: "<#ff9a3c><bold>FATTORIA</bold><newline><#ff9a3c>▪ <white>Il grano del regno <#ff9a3c>▪"
+  scuderie: "<#ff9a3c><bold>SCUDERIE</bold><newline><#ff9a3c>▪ <white>Cavalli, corse e pet <#ff9a3c>▪"
+  arena: "<#ff9a3c><bold>ARENA</bold><newline><#ff9a3c>▪ <white>Sfida con /duello <#ff9a3c>▪"
+  parkour: "<#ff9a3c><bold>PARKOUR</bold><newline><#ff9a3c>▪ <white>Batti il record <#ff9a3c>▪"
+  afk: "<#ff9a3c><bold>ZONA AFK</bold><newline><#ff9a3c>▪ <white>Riposa e guadagna <#ff9a3c>▪"
+  # queste servono solo a chi tiene ancora la vecchia isola
+  saloon: "<#ff9a3c><bold>SALOON</bold><newline><#ff9a3c>▪ <white>Lavori e kit <#ff9a3c>▪"
+  banca: "<#ff9a3c><bold>BANCA</bold><newline><#ff9a3c>▪ <white>Shop, aste e vendite <#ff9a3c>▪"
+  sceriffo: "<#ff9a3c><bold>SCERIFFO</bold><newline><#ff9a3c>▪ <white>Regole e /segnala <#ff9a3c>▪"
+  municipio: "<#ff9a3c><bold>MUNICIPIO</bold><newline><#ff9a3c>▪ <white>Pass, titoli e voti <#ff9a3c>▪"
+  stalle: "<#ff9a3c><bold>STALLE</bold><newline><#ff9a3c>▪ <white>Cavalli e pet <#ff9a3c>▪"
 
 messaggi:
   uso: "<prefisso><gray>Usa: <white>/westlobby reload<gray>, <white>ricostruisci si<gray>, <white>scritta <gray>o <white>spawnvolo RAGGIO"
@@ -37,7 +49,7 @@ messaggi:
   attesa: "<prefisso><gray>Vai in lobby tra <#ff9a3c><secondi>s<gray>, non muoverti!"
   annullato: "<prefisso><red>Teletrasporto annullato!"
   nel-gioco: "<prefisso><green>Bentornato nell'SMP! <gray>Per la lobby: <white>/lobby"
-  ricostruisci-conferma: "<prefisso><red>Cancella e rifà tutta l'isola. <gray>Conferma con <white>/westlobby ricostruisci si"
+  ricostruisci-conferma: "<prefisso><red>Cancella e rifà tutto lo spawn. <gray>Conferma con <white>/westlobby ricostruisci si"
   ricostruita: "<prefisso><green>Lobby ricostruita <gray>(<blocchi> blocchi)."
   volo-acceso: "<prefisso><green>Volo attivato! <gray>Premi due volte spazio."
   volo-spento: "<prefisso><gray>Volo disattivato."

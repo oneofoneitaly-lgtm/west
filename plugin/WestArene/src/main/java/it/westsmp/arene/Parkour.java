@@ -2,6 +2,7 @@ package it.westsmp.arene;
 
 import it.westsmp.common.Contatori;
 import it.westsmp.common.Dati;
+import it.westsmp.common.Ologrammi;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -9,7 +10,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
@@ -38,14 +38,51 @@ final class Parkour implements Listener {
 
     private final WestArene plugin;
     private final Dati dati;
-    private final List<Piante.Piattaforma> percorso = Piante.parkour();
+    private List<Piante.Piattaforma> percorso;
     private final Map<UUID, Prova> prove = new HashMap<>();
     private final List<UUID> riportati = new ArrayList<>();
-    private TextDisplay classifica;
+    private final List<TextDisplay> classifica = new ArrayList<>();
 
     Parkour(WestArene plugin, Dati dati) {
         this.plugin = plugin;
         this.dati = dati;
+        this.percorso = Piante.parkour(centroX(), centroZ());
+    }
+
+    private int centroX() {
+        return dati.yml().getInt("parkour-centro.x", Piante.CENTRO_X);
+    }
+
+    private int centroZ() {
+        return dati.yml().getInt("parkour-centro.z", Piante.CENTRO_Z);
+    }
+
+    /** Sposta il percorso (lo chiede la lobby quando ricostruisce lo spawn) e lo rifà. */
+    void sposta(int x, int z) {
+        World mondo = lobby();
+        if (mondo == null) {
+            return;
+        }
+        if (costruito() && (x != centroX() || z != centroZ())) {
+            // via le piattaforme vecchie, ma solo se sono ancora le sue
+            for (Piante.Piattaforma p : percorso) {
+                for (int dx = -p.meta(); dx <= p.meta(); dx++) {
+                    for (int dz = -p.meta(); dz <= p.meta(); dz++) {
+                        org.bukkit.block.Block b = mondo.getBlockAt(p.x() + dx, Piante.QUOTA + p.y(), p.z() + dz);
+                        if (b.getType() == Material.matchMaterial(p.blocco())) {
+                            b.setType(Material.AIR, false);
+                        }
+                    }
+                }
+            }
+        }
+        dati.yml().set("parkour-centro.x", x);
+        dati.yml().set("parkour-centro.z", z);
+        dati.salva();
+        percorso = Piante.parkour(x, z);
+        prove.clear();
+        spegni();
+        costruisci(true);
     }
 
     private World lobby() {
@@ -137,8 +174,9 @@ final class Parkour implements Listener {
         double z = a.getZ();
         Player p = event.getPlayer();
         Prova prova = prove.get(p.getUniqueId());
-        // controllo veloce: il parkour sta tutto fra x 68 e 103
-        if (prova == null && (x < 68 || x > 103 || Math.abs(z) > 18)) {
+        // controllo veloce: lontano dalla spirale non serve guardare altro
+        if (prova == null && (Math.abs(x - centroX()) > Piante.RAGGIO + 4
+                || Math.abs(z - centroZ()) > Piante.RAGGIO + 4)) {
             return;
         }
         if (!a.getWorld().equals(lobby()) || !costruito()) {
@@ -249,20 +287,19 @@ final class Parkour implements Listener {
                     WestArene.val("giocatore", dati.yml().getString("parkour." + id + ".nome", "?")),
                     WestArene.val("tempo", secondi(dati.yml().getLong("parkour." + id + ".tempo")))));
         }
-        if (classifica == null || !classifica.isValid()) {
-            classifica = mondo.spawn(l, TextDisplay.class, t -> {
-                t.setPersistent(false);
-                t.setBillboard(Display.Billboard.CENTER);
-            });
+        if (classifica.isEmpty() || !classifica.stream().allMatch(TextDisplay::isValid)) {
+            spegni();
+            l.setYaw(90f);
+            classifica.addAll(Ologrammi.fronteRetro(l, 1f, testo, t -> {
+            }));
         }
-        classifica.text(testo);
+        Component scritto = testo;
+        classifica.forEach(t -> t.text(scritto));
     }
 
     void spegni() {
-        if (classifica != null) {
-            classifica.remove();
-        }
-        prove.clear();
+        classifica.forEach(TextDisplay::remove);
+        classifica.clear();
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
