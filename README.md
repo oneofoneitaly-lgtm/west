@@ -29,7 +29,7 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestBenvenuto | entrata/uscita, titolo, kit al primo ingresso, MOTD, regole | `/regole` `/discord` `/sito` |
 | WestChat | chat in piccole maiuscole, menzioni, antispam, antipubblicità, annunci | `/pulisci` `/mutochat` |
 | WestBoard | scoreboard, tablist e taghette sopra la testa | `/sb` |
-| WestRanghi | 16 ranghi e invio del resource pack | `/westsetup` `/rango NOME RANGO` |
+| WestRanghi | 16 ranghi, negozio VIP e invio del resource pack | `/vip` `/westsetup` `/rango NOME RANGO` `/westvip` |
 | WestMenu | menu grafico (anche Shift + F) | `/menu` |
 | WestRTP | teletrasporto casuale sicuro | `/rtp` |
 | WestTombe | gli oggetti restano in una tomba | `/tombe`, staff: `/tombe recupera NOME` |
@@ -39,12 +39,12 @@ Se la build è rossa, copia l'errore dal log di Actions.
 | WestClaim | protezione dei terreni con la pala d'oro | `/claim` |
 | WestClan | clan con tag, chat e casa comune | `/clan` `/cc` |
 | WestCasse | 4 casse con chiavi, animazione e anteprima | `/casse`, staff: `/cassa` `/chiave` |
-| WestPremi | premio giornaliero, missioni, premi per ore giocate, zona AFK | `/daily` `/missioni`, staff: `/afkzona` |
+| WestPremi | menu premi, premio giornaliero, missioni, premi per ore giocate, zona AFK | `/premi` `/daily` `/missioni`, staff: `/afkzona` |
 | WestEventi | taglie, quiz, casse dal cielo, re della collina | `/taglia` `/taglie`, staff: `/evento` |
 | WestComfort | zaino, taglio alberi, vene di minerali, ripianta raccolti | `/zaino` `/comodita` |
 | WestClassifiche | classifiche e ologrammi | `/classifica`, staff: `/ologramma` |
 | WestCosmetici | scie, colore del nome, messaggi di entrata | `/cosmetici` |
-| WestLobby | lobby sull'isola nel cielo, portale, mondo West, `/fly` allo spawn | `/lobby` `/fly`, staff: `/westlobby` |
+| WestLobby | spawn medievale su isole volanti, portale, mondo West, `/fly` allo spawn | `/lobby` `/fly`, staff: `/westlobby` |
 | WestKit | kit VIP a tempo e kit delle casse | `/kit`, staff: `/kit dai NOME KIT` |
 | WestNPC | personaggi cliccabili: negozio, aste, vendita, lavori, kit, premi, casse, regole, guida | staff: `/npc` |
 | WestAC | anticheat: fly, speed, reach, autoclick, killaura, nuker, piazzamento troppo rapido, avvisi x-ray | staff: `/ac` |
@@ -60,11 +60,19 @@ I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene
 (`piccole-maiuscole: false` lo disattiva). Le lettere accentate restano normali.
 
 ## Lobby e mondo West
-La lobby (mondo `lobby`) si costruisce da sola al primo avvio, con le 4 casse, due classifiche e
-la zona AFK. Chi entra arriva in lobby; il portale lo riporta dov'era nell'SMP.
-Se modifichi l'isola con la creativa e vuoi rifarla: `/westlobby ricostruisci si`.
+La lobby (mondo `lobby`) è un regno medievale su isole volanti: castello, borgo con la fontana,
+taverna, mercato, miniera, fattoria, scuderie, arena, portale, parkour tra le rovine, giardino AFK,
+velieri volanti e un drago. Si costruisce da sola al primo avvio (circa 200.000 blocchi: il server
+si ferma qualche secondo) e piazza anche personaggi, classifiche, casse e cartellone VIP. Chi entra
+arriva in lobby; il portale lo riporta dov'era nell'SMP. Chi cade dalle isole torna all'arrivo.
+
+**Se avevi già la vecchia isola:** resta finché non scrivi `/westlobby ricostruisci si`.
+Attenzione: cancella le modifiche fatte a mano in lobby. Fallo a server vuoto. Dopo, rifai
+`/setspawn` di Essentials (se lo avevi messo in lobby) nel punto di arrivo.
+
+Scritte fisse: testi in `plugins/WestLobby/config.yml`; per spostarle
+`/westlobby scritta NOME su|giu [blocchi]`, `qui` o `reset` (`tutte` per muoverle insieme).
 Casse e chiavi hanno modelli propri nella resource pack (`modelli: false` in WestCasse per i blocchi normali).
-Scritte fluttuanti: `/westlobby scritta NOME su|giu [blocchi]`, `qui` o `reset` (`tutte` per muoverle insieme).
 
 Il mondo di gioco (`world`) ha deserti, mesa e savane, fiumi, mari e qualche foresta. Lo attiva
 `server/bukkit.yml`. **Vale solo per i pezzi di mondo nuovi:** se il server ha già un `world`,
@@ -77,9 +85,29 @@ le righe `worlds:` di quello nuovo.
 Il bordo del mondo è di 10.000 blocchi (`bordo-mondo` in `plugins/WestLobby/config.yml`).
 
 ## Personaggi (NPC)
-In lobby ci sono già tutti. Per metterne uno altrove (es. allo spawn SMP) mettiti nel punto e
+In lobby ci sono già tutti, con il cartello fermo sopra la testa. Per metterne uno altrove (es. allo spawn SMP) mettiti nel punto e
 guarda dove deve guardare lui e scrivi `/npc crea negozio` (`/npc lista` per i tipi, `/npc rimuovi` toglie il più vicino).
 Nomi e comandi in `plugins/WestNPC/config.yml`.
+
+## Negozio VIP
+`/vip` apre il menu con VIP (5€), Westside (10€) e Infernal (15€); in lobby c'è il cartellone con
+gli stessi pacchetti. In `plugins/WestRanghi/config.yml`:
+- `vip.store`: il link `https://` del tuo store. Finché è vuoto, il giocatore viene mandato su Discord.
+- `vip.pacchetti`: nomi, prezzi e vantaggi mostrati. Cambiare il testo **non** cambia i permessi.
+  I prezzi disegnati dentro il menu stanno nella pack: dopo averli cambiati lancia
+  `python strumenti/genera_pack.py` e carica la nuova pack.
+
+Il pagamento non avviene nel gioco: dopo l'acquisto dai il rango con `rango NOME vip` (o fallo fare
+allo store, tipo Tebex). Cartellone altrove: `/westvip cartellone crea` (e `rimuovi`).
+
+Le regole di Mojang vietano di vendere vantaggi che danno un vantaggio sugli altri giocatori:
+controlla i pacchetti prima di mettere in vendita
+(https://www.minecraft.net/article/commercial-usage-guidelines-updated).
+
+## Menu disegnati
+Battle Pass (`/pass`), livelli, premi (`/premi`), premio giornaliero (`/daily`), missioni
+(`/missioni`) e negozio VIP hanno la grafica nella resource pack. Senza pack si vedono quadratini
+nel titolo e i pulsanti grandi restano vuoti.
 
 ## Kit
 - **A tempo** (`/kit`): VIP ogni 12 ore, Westside ogni 24, Infernal ogni 48. Chi ha un rango più
@@ -175,8 +203,9 @@ Solo owner e founder hanno tutti i permessi.
 
 ## Resource pack
 `WestSMP-Pack.zip` deve stare nella cartella principale del repository (pubblico):
-WestRanghi la scarica da lì e la invia a chi entra. Contiene taghette, logo, icone e inventari.
+WestRanghi la scarica da lì e la invia a chi entra. Contiene taghette, logo, icone, menu e modelli.
 Per rigenerarla dopo modifiche: `python strumenti/genera_pack.py`.
+Dopo un aggiornamento carica su GitHub il nuovo `WestSMP-Pack.zip`.
 
 ## Plugin base scaricati
 LuckPerms, VaultUnlocked (sostituto di Vault), EssentialsX, EssentialsXSpawn, LPC,
