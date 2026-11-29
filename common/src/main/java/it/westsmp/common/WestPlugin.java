@@ -116,7 +116,9 @@ public abstract class WestPlugin extends JavaPlugin {
 
     /** Messaggio preso da "messaggi.chiave" nel config. */
     public Component messaggio(String chiave, TagResolver... segnaposto) {
-        return testo(getConfig().getString("messaggi." + chiave, "<red>Messaggio mancante: " + chiave), segnaposto);
+        // senza il secondo argomento valgono anche i messaggi nuovi non ancora presenti nel config del server
+        String grezzo = getConfig().getString("messaggi." + chiave);
+        return testo(grezzo != null ? grezzo : "<red>Messaggio mancante: " + chiave, segnaposto);
     }
 
     /** Invia un messaggio; se nel config è vuoto non invia nulla. */

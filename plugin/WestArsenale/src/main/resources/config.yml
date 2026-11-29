@@ -1,0 +1,76 @@
+# WestArsenale - dopo le modifiche: /westarsenale reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+menu-titolo: "<dark_gray>Armeria del West"
+# serve una di queste per ogni ricarica di revolver e doppietta (nelle arene è gratis)
+munizione: GUNPOWDER
+
+# i danni sono in mezzi cuori e l'armatura li riduce
+armi:
+  revolver:
+    nome: "<gold><bold>Revolver del Pistolero"
+    descrizione: ["<gray>Clic destro: spara", "<gray>Accovacciato: ricarica", "<dark_gray>6 colpi"]
+    prezzo: 75000
+    danno: 6
+    colpi: 6
+    distanza: 30
+    pausa-millisecondi: 600
+    ricarica-secondi: 2.5
+  doppietta:
+    nome: "<red><bold>Doppietta del Bandito"
+    descrizione: ["<gray>Clic destro: spara", "<gray>Accovacciato: ricarica", "<dark_gray>2 colpi, 6 pallettoni"]
+    prezzo: 120000
+    danno: 2.5
+    colpi: 2
+    distanza: 12
+    pausa-millisecondi: 900
+    ricarica-secondi: 3.5
+  lazo:
+    nome: "<#d2a45c><bold>Lazo del Mandriano"
+    descrizione: ["<gray>Clic destro su un bersaglio", "<gray>per tirarlo verso di te"]
+    prezzo: 40000
+    distanza: 14
+    pausa-secondi: 12
+  bowie:
+    nome: "<aqua><bold>Coltello Bowie"
+    descrizione: ["<gray>I colpi lasciano una ferita"]
+    prezzo: 60000
+    ferita-secondi: 4
+
+incanti:
+  titolo: "<dark_gray>Incantesimi del West"
+  # il livello 2 costa il doppio, il 3 il triplo
+  soldi-per-livello: 15000
+  livelli-xp: 10
+  # probabilità su 100 per ogni livello
+  probabilita:
+    cercatore: 4
+    dinamite: 10
+    sonagli: 12
+    avvoltoio: 8
+    raccolto: 12
+    pescatore: 10
+  cercatore-premio: 120
+  cacciatore-percento: 12
+
+messaggi:
+  ricaricato: "<prefisso><green>Configurazione ricaricata!"
+  uso-admin: "<prefisso><gray>Usa: <white>/westarsenale dai NOME revolver|doppietta|lazo|bowie"
+  data: "<prefisso><green>Arma <arma> data a <giocatore>."
+  comprata: "<prefisso><green>Hai comprato: <white><arma> <gray>(<prezzo>)"
+  soldi-insufficienti: "<prefisso><red>Non hai abbastanza soldi."
+  inventario-pieno: "<prefisso><red>Libera un posto nell'inventario."
+  non-qui: "<prefisso><red>Qui non puoi farlo."
+  senza-munizioni: "<prefisso><red>Ti serve della polvere da sparo per ricaricare."
+  barra-colpi: "<gray>Colpi <white><colpi>/<massimo>"
+  barra-ricarica: "<yellow>Ricarica..."
+  barra-carica: "<green>Carico!"
+  barra-lazo: "<gray>Lazo pronto fra <white><secondi>s"
+  barra-lazo-vuoto: "<gray>Niente da prendere"
+  incanti-niente: "<prefisso><red>Tieni in mano un attrezzo, un'arma, gli stivali o l'elmo."
+  incanti-pochi-livelli: "<prefisso><red>Ti servono <white><livelli> <red>livelli di esperienza."
+  incantato: "<prefisso><green><nome> <livello> <white>aggiunto!"
+  barra-cercatore: "<gold>Pepita trovata: +<cifra>"
+  barra-pescatore: "<aqua>Rete piena: due pesci!"

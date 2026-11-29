@@ -184,6 +184,52 @@ final class Piante {
         return lista;
     }
 
+    // ---------------- la cripta delle ondate ----------------
+
+    static final int CRIPTE = 2;
+    static final int CRIPTA_RAGGIO = 14;
+    static final Posto CRIPTA_INGRESSO = new Posto(0.5, 0, 0.5, 0);
+    /** lungo i bordi, lontano da chi entra */
+    static final List<Posto> CRIPTA_MOSTRI = List.of(
+            new Posto(-10.5, 0, -10.5, -45), new Posto(11.5, 0, 11.5, 135), new Posto(11.5, 0, -10.5, 45),
+            new Posto(-10.5, 0, 11.5, -135), new Posto(0.5, 0, -11.5, 0), new Posto(0.5, 0, 12.5, 180),
+            new Posto(-11.5, 0, 0.5, -90), new Posto(12.5, 0, 0.5, 90));
+
+    static Punto origineCripta(int i) {
+        return new Punto(i * 80, QUOTA, 2000);
+    }
+
+    static Map<Punto, String> cripta() {
+        Map<Punto, String> m = new LinkedHashMap<>();
+        int r = CRIPTA_RAGGIO;
+        for (int x = -r - 1; x <= r + 1; x++) {
+            for (int z = -r - 1; z <= r + 1; z++) {
+                boolean parete = Math.abs(x) > r || Math.abs(z) > r;
+                boolean luce = x % 7 == 0 && z % 7 == 0;
+                m.put(new Punto(x, -1, z), luce ? "shroomlight"
+                        : Math.floorMod(x * 5 + z * 3, 13) == 0 ? "cracked_deepslate_tiles" : "deepslate_tiles");
+                // il soffitto pieno: i non morti non devono bruciare al sole
+                m.put(new Punto(x, 6, z), luce ? "shroomlight" : "polished_blackstone_bricks");
+                if (parete) {
+                    for (int y = 0; y <= 5; y++) {
+                        boolean teschio = y == 2 && Math.floorMod(x + z, 8) == 0;
+                        m.put(new Punto(x, y, z), teschio ? "chiseled_polished_blackstone"
+                                : "polished_blackstone_bricks");
+                    }
+                }
+            }
+        }
+        for (int x : new int[]{-7, 7}) {
+            for (int z : new int[]{-7, 7}) {
+                riempi(m, x, 0, z, x, 5, z, "polished_basalt");
+                m.put(new Punto(x + (x < 0 ? 1 : -1), 2, z), "soul_lantern");
+                m.put(new Punto(x + (x < 0 ? 1 : -1), 1, z), "cobbled_deepslate_wall");
+                m.put(new Punto(x + (x < 0 ? 1 : -1), 0, z), "cobbled_deepslate_wall");
+            }
+        }
+        return m;
+    }
+
     // ---------------- parkour in lobby ----------------
 
     static final int SALTI = 36;

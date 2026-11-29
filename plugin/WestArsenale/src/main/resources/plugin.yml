@@ -1,0 +1,24 @@
+name: WestArsenale
+version: '${version}'
+main: it.westsmp.arsenale.WestArsenale
+api-version: '1.21'
+description: Incantesimi del West e armi leggendarie
+authors: [Adryh01]
+softdepend: [Vault, Essentials, WestClaim, WorldGuard]
+commands:
+  armi:
+    description: L'armeria del West
+    aliases: [armeria]
+    permission: westarsenale.usa
+  incanti:
+    description: Incantesimi del West sull'oggetto in mano
+    aliases: [incantesimi]
+    permission: westarsenale.usa
+  westarsenale:
+    description: Ricarica o da un'arma
+    permission: westarsenale.admin
+permissions:
+  westarsenale.usa:
+    default: true
+  westarsenale.admin:
+    default: op

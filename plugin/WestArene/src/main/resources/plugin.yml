@@ -2,7 +2,7 @@ name: WestArene
 version: '${version}'
 main: it.westsmp.arene.WestArene
 api-version: '1.21'
-description: Duelli, corse, miniere e parkour
+description: Duelli, tornei, corse, miniere, cripta e parkour
 authors: [Adryh01]
 softdepend: [Vault, Essentials, WestLobby, WestCasse]
 commands:
@@ -16,7 +16,15 @@ commands:
     permission: westarene.usa
   miniere:
     description: Miniere abbandonate
-    aliases: [dungeon, miniera]
+    aliases: [miniera]
+    permission: westarene.usa
+  torneo:
+    description: Torneo PvP a eliminazione
+    aliases: [tornei]
+    permission: westarene.usa
+  dungeon:
+    description: La cripta delle ondate senza fine
+    aliases: [cripta]
     permission: westarene.usa
   parkour:
     description: Il parkour della lobby

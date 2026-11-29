@@ -363,7 +363,9 @@ final class Sessioni implements Listener {
         }
         String nome = event.getMessage().substring(1).trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
         nome = nome.substring(nome.indexOf(':') + 1);
-        if (!plugin.getConfig().getStringList("comandi-permessi").contains(nome)) {
+        // per uscire dalle attività nuove servono sempre, anche con un config vecchio
+        if (!nome.equals("torneo") && !nome.equals("dungeon")
+                && !plugin.getConfig().getStringList("comandi-permessi").contains(nome)) {
             event.setCancelled(true);
             plugin.invia(event.getPlayer(), "comando-bloccato");
         }

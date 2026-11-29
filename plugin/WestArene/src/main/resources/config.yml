@@ -4,7 +4,7 @@ piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
 # comandi utilizzabili durante un duello, una corsa o in miniera
-comandi-permessi: [msg, tell, w, r, reply, rispondi, sc, cc, duello, corsa, miniere, attivita]
+comandi-permessi: [msg, tell, w, r, reply, rispondi, sc, cc, duello, corsa, miniere, torneo, dungeon, attivita]
 
 duelli:
   durata-massima-secondi: 300
@@ -12,6 +12,36 @@ duelli:
   premio:
     soldi: 250
     comandi: []
+torneo:
+  # parte da solo a questi orari se ci sono abbastanza giocatori collegati
+  automatico: true
+  orari: ["20:30"]
+  fuso: "Europe/Rome"
+  iscrizioni-secondi: 120
+  minimo-giocatori: 4
+  massimo-giocatori: 16
+  premio:
+    soldi: 5000
+    comandi:
+      - "westcasse:chiave dai {player} epico 1"
+  premio-secondo:
+    soldi: 1500
+    comandi: []
+dungeon:
+  attesa-secondi: 20
+  durata-massima-minuti: 30
+  pausa-minuti: 30
+  pausa-fra-ondate-secondi: 8
+  nome-capo: "<dark_red><bold>Guardiano della cripta"
+  # l'ondata 1 vale "soldi-per-ondata", ogni ondata dopo "soldi-in-piu" in più
+  soldi-per-ondata: 80
+  soldi-in-piu: 20
+  premio-capo:
+    comandi:
+      - "westcasse:chiave dai {player} comune 1"
+  premio-decima:
+    comandi:
+      - "westcasse:chiave dai {player} raro 1"
 corse:
   attesa-secondi: 20
   velocita-cavalli: 0.28
@@ -58,6 +88,18 @@ attivita:
       nome: "<gray><bold>Miniere abbandonate"
       descrizione: ["<gray>Mostri, un capo e un premio", " ", "<yellow>Clicca per aprire"]
       comando: "miniere"
+    torneo:
+      slot: 29
+      materiale: DIAMOND_SWORD
+      nome: "<gold><bold>Torneo PvP"
+      descrizione: ["<gray>Eliminazione diretta, un campione", " ", "<yellow>Clicca per entrare"]
+      comando: "torneo"
+    dungeon:
+      slot: 33
+      materiale: SKELETON_SKULL
+      nome: "<dark_purple><bold>Cripta"
+      descrizione: ["<gray>Ondate senza fine, un capo ogni 5", " ", "<yellow>Clicca per scendere"]
+      comando: "dungeon"
     parkour:
       slot: 13
       materiale: FEATHER
@@ -190,3 +232,43 @@ messaggi:
   parkour-irregolare: "<prefisso><red>Per il parkour niente fly, elytra o pozioni di movimento."
   classifica-parkour: "<prefisso><aqua><bold>Tempi migliori nel parkour"
   parkour-cartello: "<aqua><bold>Parkour"
+  torneo-uso: "<prefisso><gray>Usa: <white>/torneo<gray>, <white>/torneo esci <gray>o <white>/torneo stato"
+  torneo-solo-staff: "<prefisso><red>Solo lo staff può farlo."
+  torneo-gia: "<prefisso><red>C'è già un torneo."
+  torneo-pieno: "<prefisso><red>Il torneo è al completo."
+  torneo-uscito: "<prefisso><gray>Ti sei ritirato dal torneo."
+  torneo-chiuso: "<prefisso><gray>Nessun torneo aperto."
+  torneo-prossimo: "<prefisso><gray>Prossimo torneo: <white><quando>"
+  torneo-in-corso: "<prefisso><gray>Torneo in corso: turno <white><turno>"
+  torneo-aperto: "<prefisso><gold><bold>Torneo PvP!</bold> <gray>Premio <gold><premio><gray>. Iscriviti entro <secondi>s: <green>/torneo <dark_gray>(minimo <minimo>)"
+  torneo-iscritto: "<prefisso><white><giocatore> <gray>partecipa al torneo (<quanti>)."
+  torneo-manca: "<prefisso><gold>Torneo: ancora <white><secondi>s <gold>per iscriversi con <green>/torneo"
+  torneo-pochi: "<prefisso><gray>Torneo annullato: servivano almeno <minimo> giocatori."
+  torneo-annullato: "<prefisso><gray>Il torneo è stato annullato."
+  torneo-inizio: "<prefisso><gold>Il torneo comincia con <white><quanti> <gold>giocatori!"
+  torneo-turno: "<prefisso><gold>Turno <turno>: <white><quanti> <gold>ancora in gara."
+  torneo-sfida: "<prefisso><white><uno> <gray>contro <white><due>"
+  torneo-finale: "<prefisso><gold><bold>Finale!</bold> <white><uno> <gray>contro <white><due>"
+  torneo-preparati: "<prefisso><yellow>Tocca a te nel torneo: esci dalle altre attività <gray>(hai un minuto)."
+  torneo-assente: "<prefisso><white><giocatore> <gray>passa il turno: l'avversario non si è presentato."
+  torneo-vincitore: "<prefisso><gold><bold><giocatore> ha vinto il torneo!"
+  torneo-secondo: "<prefisso><gray>Secondo posto: premio ricevuto."
+  torneo-senza-vincitore: "<prefisso><gray>Il torneo è finito senza vincitore."
+  cripta-annuncio: "<prefisso><white><giocatore> <light_purple>scende nella cripta! <gray>Unisciti entro <secondi>s: <green>/dungeon"
+  cripta-unito: "<prefisso><white><giocatore> <gray>è nella squadra. Si scende fra <secondi>s."
+  cripta-piena: "<prefisso><red>Le cripte sono tutte occupate."
+  cripta-pausa: "<prefisso><red>Sei ancora stanco: torna fra <white><tempo><red>."
+  cripta-inizio: "<prefisso><gray>Resisti il più possibile. <dark_gray>(/dungeon esci per tornare con il bottino)"
+  cripta-ondata: "<prefisso><red>Ondata <ondata>!"
+  cripta-capo: "<prefisso><dark_red><bold>Ondata <ondata>: arriva il Guardiano!"
+  cripta-superata: "<prefisso><green>Ondata <ondata> superata: +<premio>"
+  cripta-capo-battuto: "<prefisso><white><giocatori> <light_purple>hanno superato l'ondata <white><ondata> <light_purple>della cripta!"
+  cripta-barra: "<gray>Ondata <white><ondata> <dark_gray>| <gray>mostri <red><mostri> <dark_gray>| <gold><bottino>"
+  cripta-barra-pausa: "<gray>Ondata <white><ondata> <gray>fra <yellow><secondi>s"
+  cripta-caduto: "<prefisso><red>Sei caduto nella cripta. <gray>Non hai perso niente."
+  cripta-uscito: "<prefisso><gray>Sei uscito dalla cripta."
+  cripta-tempo-scaduto: "<prefisso><red>La cripta si chiude: tempo scaduto!"
+  cripta-bottino: "<prefisso><green>Bottino di <ondate> ondate: <gold><bottino>"
+  classifica-cripta: "<prefisso><light_purple><bold>Ondate record nella cripta"
+  classifica-cripta-riga: "<gray><posto>. <white><giocatore> <light_purple>ondata <ondata>"
+  cripta-errore: "<prefisso><red>I mostri non riescono a nascere: avvisa lo staff."

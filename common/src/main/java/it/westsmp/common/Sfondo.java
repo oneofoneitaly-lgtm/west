@@ -21,6 +21,7 @@ public final class Sfondo {
     public static final String MISSIONI = disegno(3);
     public static final String PREMI = disegno(4);
     public static final String VIP = disegno(5);
+    public static final String CASE = disegno(6);
     /** tutti i menu disegnati sono alti 6 righe */
     public static final int RIGHE = 6;
 

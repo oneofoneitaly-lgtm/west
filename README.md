@@ -61,6 +61,12 @@ Ogni plugin si ricarica con `/west<nome> reload` (es. `/westchat reload`).
 I messaggi sono nel `config.yml` di ogni plugin: scrivili normali, il font viene applicato da solo
 (`piccole-maiuscole: false` lo disattiva). Le lettere accentate restano normali.
 
+## Colore del nome dello staff
+Da Helper a Founder il nome ha il colore della taghetta, in chat, nella tab e sopra la testa.
+Sopra la testa Minecraft permette solo 16 colori, quindi lì è il più vicino (Mod e SrMod sono
+entrambi blu). Per lo staff questo colore vince su quello scelto in `/cosmetici`. Si cambia in
+`plugins/WestBoard/config.yml` (`colori-staff`).
+
 ## Statistiche sotto il nome
 Sotto il nome di ogni giocatore girano due righe, una ogni 7 secondi: **vita · soldi · ore giocate**
 e **uccisioni · morti · clan**. Le icone sono nel resource pack. Tempo, colori e righe si cambiano
@@ -82,6 +88,50 @@ entro circa 10 blocchi: è un limite del gioco.
 | Booster | `/booster compra si`: esperienza doppia per tutti per 30 minuti; staff `/booster avvia 60` |
 
 Cifre, tempi e percentuali sono in `plugins/WestExtra/config.yml` e `plugins/WestSociale/config.yml`.
+
+## Spawner, armi, cappelli, clan, eventi
+Plugin nuovi: **WestSpawner**, **WestArsenale**, **WestGuardaroba**, **WestCucina**. Le altre funzioni
+sono dentro i plugin che c'erano già. Orari sempre in ora italiana, tutti modificabili.
+
+| Funzione | Come si usa | Staff |
+|---|---|---|
+| Spawner | piccone con Tocco di velluto per prenderli; clic con un altro uguale per impilarli (max 10) | `/westspawner dai NOME MOSTRO` |
+| Incantesimi del West | `/incanti` con l'oggetto in mano (soldi + livelli) | |
+| Armi leggendarie | `/armi`: revolver, doppietta, lazo, coltello Bowie; polvere da sparo per ricaricare | `/westarsenale dai NOME ARMA` |
+| Cappelli 3D | `/cappelli`, solo estetici, nello slot elmo libero | `/westguardaroba dai`, `togli` |
+| Cucina | `/cucina` vicino a un falò, fornace o affumicatore | |
+| Livelli del clan | `/clan banca`, `/clan livello`, `/clan potenzia si` | |
+| Guerre tra clan | ogni giorno alle 21:00: resta da solo col tuo clan nella zona | `/guerra zona crea NOME RAGGIO`, `/guerra avvia` |
+| Torneo PvP | ogni giorno alle 20:30 con almeno 4 iscritti, `/torneo entra` | `/torneo apri`, `annulla` |
+| Cripta a ondate | `/dungeon`, ondate infinite e un guardiano ogni 5 | `/westarene ricostruisci` |
+| Sfida settimanale | `/sfida`, obiettivo di tutto il server, cambia il lunedì | |
+| Collezioni | `/collezioni`: consegni minerali, pesci, raccolti e ricevi premi | |
+| Inviti | il nuovo scrive `/invitato NOME`; premio a entrambi dopo 3 ore; `/inviti` | |
+| Sondaggi | `/sondaggio` e clic sulla risposta | `/sondaggio crea 10 Domanda \| a \| b`, `chiudi` |
+| Evento End | sabato alle 18:00 per 2 ore, `/end`; poi il mondo viene cancellato | `/end avvia`, `chiudi` |
+| Case e warp | `/home` (o `/case`) e `/luoghi`: menu a icone | |
+| Riavvii | `/riavvio` mostra il prossimo | `/riavvio MINUTI`, `annulla` |
+
+### Menu delle case
+`/home` senza nome apre il menu; `/home NOME` teletrasporta come sempre. Tre fasce: **Base** 3 case,
+**VIP** fino a 5, **Infernal** fino a 10. Clic su una casa per andarci, clic destro per eliminarla
+(con conferma), clic su una casa libera per salvarla dove sei, clic sul lucchetto per il negozio VIP.
+I numeri vengono letti da `sethome-multiple` in `plugins/Essentials/config.yml`; se li cambi il menu
+li segue, ma senza lo sfondo disegnato. Chi perde il VIP tiene le case salvate in più, che restano
+bloccate (`case.blocca-oltre-limite` in `plugins/WestMenu/config.yml`).
+
+**Da fare dopo l'aggiornamento**
+- Carica su GitHub il nuovo `WestSMP-Pack.zip` (modelli di armi, cappelli e cibi).
+- Zone di guerra: senza almeno una zona la guerra non parte.
+- La cripta si costruisce da sola al primo avvio. `/dungeon` ora porta lì, non più alle miniere.
+- Riavvii a orario: sono **spenti**. Sostituisci `start.bat` / `start.sh` sul server, poi metti
+  `riavvii.attivi: true` in `plugins/WestExtra/config.yml`. Con un pannello di hosting controlla
+  che il server riparta da solo dopo uno spegnimento.
+- Inviti: due giocatori con lo stesso IP non possono invitarsi. Se il server sta dietro un proxy
+  che non inoltra gli IP metti `inviti.stesso-ip: true`.
+- Evento End: quello che resta nell'End dell'evento viene perso. L'End normale non viene toccato.
+- I `config.yml` che hai già non vengono azzerati: le voci nuove non ci compaiono ma valgono i
+  valori di serie. Per cambiarle, copiale dal file dentro `plugin/NOME/src/main/resources/`.
 
 ## Lobby e mondo West
 La lobby (mondo `lobby`) è un regno medievale su isole volanti: castello, borgo con la fontana,

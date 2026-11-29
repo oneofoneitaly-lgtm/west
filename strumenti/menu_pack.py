@@ -301,6 +301,36 @@ def menu_vip():
         f.testo('COMPRA', x + 27, 109)
     return f.img
 
+def menu_case():
+    """/home: tre fasce (base, VIP, Infernal) con 3, 2 e 5 case."""
+    f = base('LE TUE CASE', grafica.casa())
+    fasce = [(0, VERDE, (40, 66, 40), (2, 4, 6)), (2, ORO, (88, 66, 30), (3, 5)),
+             (4, (230, 92, 34), (88, 34, 22), (0, 2, 4, 6, 8))]
+    for riga, colore, fondo, colonne in fasce:
+        y = 17 + riga * 18
+        f.pannello(7, y, 162, 17, colore, raggio=3)
+        f.pieno(7, y + 18, 162, 18, tinta(fondo, 1), 3)
+        for c in colonne:
+            x = 7 + c * 18
+            # la piazzola dove sta la casa, un poco più larga della casella (nella fila
+            # da cinque le caselle toccano i bordi, quindi niente)
+            if len(colonne) < 5:
+                f.pieno(x - 4, y + 18, 26, 18, tinta(fondo, 1.35), 4)
+            f.cella(x, y + 18, tuple(min(255, v + 36) for v in fondo))
+    # base: al centro la casella delle informazioni
+    f.testo('BASE', 43, 22)
+    f.testo('GRATIS', 133, 22)
+    f.cella(79, 17, (46, 100, 40))
+    f.testo('VIP', 88, 58)
+    f.icona(grafica.corona(), 63, 61.5, 11)
+    f.icona(grafica.corona(), 113, 61.5, 11)
+    # il tasto per il negozio, a destra
+    f.cella(151, 53, (150, 104, 24))
+    f.testo('INFERNAL', 88, 94)
+    f.icona(grafica.fiamma(), 52, 97, 12)
+    f.icona(grafica.fiamma(), 124, 97, 12)
+    return f.img
+
 def principale(slot, logo):
     """Il menu /menu (cinque righe): si disegna solo la parte della cassa."""
     f = Foglio(108, 20)
@@ -326,7 +356,8 @@ def principale(slot, logo):
 
 MENU = [('menu_pass', 0xE210, pass_principale), ('menu_livelli', 0xE214, pass_livelli),
         ('menu_giornaliero', 0xE218, giornaliero), ('menu_missioni', 0xE21C, missioni),
-        ('menu_premi', 0xE220, premi), ('menu_vip', 0xE224, menu_vip)]
+        ('menu_premi', 0xE220, premi), ('menu_vip', 0xE224, menu_vip),
+        ('menu_case', 0xE228, menu_case)]
 CODICE_PRINCIPALE = 0xE230
 
 def tessere(img, righe):
@@ -368,6 +399,9 @@ ICONE = {
     'regalo_chiuso': grafica.regalo((118, 114, 130), (170, 168, 184)),
     'fiamma': grafica.fiamma(), 'stella': grafica.stellina(),
     'avanti': grafica.freccia(destra=True), 'prima': grafica.freccia(),
+    'casa': grafica.casa(), 'casa_nether': grafica.casa((124, 30, 40), (110, 66, 66), (56, 24, 30), (255, 150, 60)),
+    'casa_end': grafica.casa((150, 86, 200), (226, 224, 170), (84, 48, 120), (60, 40, 90)),
+    'casa_libera': grafica.casa_libera(), 'casa_chiusa': grafica.casa_chiusa(),
 }
 MISSIONI = {'rompi': piccone(), 'raccogli': spiga(), 'uccidi': grafica.spada(), 'pesca': pesce(),
             'minuti': grafica.orologio(), 'fatta': grafica.spunta()}

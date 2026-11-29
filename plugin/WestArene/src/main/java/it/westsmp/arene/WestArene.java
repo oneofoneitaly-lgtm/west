@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -25,6 +26,8 @@ public final class WestArene extends WestPlugin {
     static final String MONDO = "westsmp_arene";
     /** cambia quando cambiano i disegni: le arene vengono ricostruite */
     private static final int DISEGNI = 1;
+    /** come sopra, per la sola cripta */
+    private static final int CRIPTA = 1;
 
     private Dati dati;
     private Sessioni sessioni;
@@ -32,6 +35,8 @@ public final class WestArene extends WestPlugin {
     private Corse corse;
     private Miniere miniere;
     private Parkour parkour;
+    private Torneo torneo;
+    private Dungeon dungeon;
     private World mondo;
 
     @Override
@@ -42,7 +47,10 @@ public final class WestArene extends WestPlugin {
         corse = new Corse(this, sessioni, dati);
         miniere = new Miniere(this, sessioni, dati);
         parkour = new Parkour(this, dati);
-        for (org.bukkit.event.Listener l : List.of(sessioni, corse, miniere, parkour, new Gui.Gestore(this))) {
+        torneo = new Torneo(this, sessioni, duelli);
+        dungeon = new Dungeon(this, sessioni, dati);
+        for (org.bukkit.event.Listener l : List.of(sessioni, corse, miniere, parkour, dungeon,
+                new Gui.Gestore(this))) {
             getServer().getPluginManager().registerEvents(l, this);
         }
         comandoGiocatore("duello", duelli::comando, (s, a) -> a.length == 1 ? null : List.of());
@@ -52,6 +60,11 @@ public final class WestArene extends WestPlugin {
         comandoGiocatore("parkour", parkour::comando,
                 (s, a) -> a.length == 1 ? List.of("classifica", "esci") : List.of());
         comandoGiocatore("attivita", (p, a) -> menu(p), (s, a) -> List.of());
+        comandoGiocatore("torneo", torneo::comando, (s, a) -> a.length != 1 ? List.of()
+                : s.hasPermission("westarene.admin") ? List.of("entra", "esci", "stato", "apri", "annulla")
+                : List.of("entra", "esci", "stato"));
+        comandoGiocatore("dungeon", dungeon::comando,
+                (s, a) -> a.length == 1 ? List.of("classifica", "esci") : List.of());
         comando("westarene", this::amministra,
                 (s, a) -> a.length == 1 ? List.of("reload", "ricostruisci", "parkour") : List.of());
         // dopo che WestLobby ha creato la lobby
@@ -60,6 +73,8 @@ public final class WestArene extends WestPlugin {
             duelli.tic();
             corse.secondo();
             miniere.secondo();
+            torneo.tic();
+            dungeon.secondo();
         }, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, corse::tic, 20L, 2L);
         getServer().getScheduler().runTaskTimer(this, this::cura, 100L, 100L);
@@ -70,8 +85,10 @@ public final class WestArene extends WestPlugin {
         if (sessioni == null) {
             return;
         }
+        torneo.ferma();
         corse.ferma();
         miniere.ferma();
+        dungeon.ferma();
         sessioni.chiudiTutto();
         parkour.spegni();
         Gui.chiudiTutti();
@@ -108,7 +125,23 @@ public final class WestArene extends WestPlugin {
         if (dati.yml().getInt("disegni") != DISEGNI) {
             costruisci();
         }
+        if (dati.yml().getInt("cripta-disegni") != CRIPTA) {
+            costruisciCripte();
+        }
         parkour.costruisci(false);
+    }
+
+    @Override
+    protected void ricarica() {
+        torneo.programma();
+    }
+
+    private void costruisciCripte() {
+        for (int i = 0; i < Piante.CRIPTE; i++) {
+            posa(Piante.origineCripta(i), Piante.cripta());
+        }
+        dati.yml().set("cripta-disegni", CRIPTA);
+        dati.salva();
     }
 
     private void costruisci() {
@@ -142,21 +175,31 @@ public final class WestArene extends WestPlugin {
         ConfigurationSection voci = getConfig().getConfigurationSection("attivita.voci");
         int righe = Math.max(1, Math.min(6, getConfig().getInt("attivita.righe", 4)));
         Gui gui = new Gui(righe, testo(getConfig().getString("attivita.titolo", "Attività")));
+        Map<String, ConfigurationSection> tutte = new LinkedHashMap<>();
         if (voci != null) {
-            for (String chiave : voci.getKeys(false)) {
-                ConfigurationSection v = voci.getConfigurationSection(chiave);
-                int slot = v.getInt("slot", -1);
-                Material materiale = Material.matchMaterial(v.getString("materiale", "PAPER"));
-                if (slot < 0 || slot >= righe * 9 || materiale == null) {
-                    continue;
-                }
-                String comando = v.getString("comando", "");
-                gui.metti(slot, Oggetti.crea(this, materiale, v.getString("nome", chiave),
-                        v.getStringList("descrizione").toArray(new String[0])), clic -> {
-                    clic.giocatore().closeInventory();
-                    clic.giocatore().performCommand(comando);
-                });
+            voci.getKeys(false).forEach(k -> tutte.put(k, voci.getConfigurationSection(k)));
+        }
+        // le voci nuove compaiono anche con un config creato prima
+        ConfigurationSection nuove = getConfig().getDefaults() == null ? null
+                : getConfig().getDefaults().getConfigurationSection("attivita.voci");
+        for (String k : List.of("torneo", "dungeon")) {
+            if (nuove != null && !tutte.containsKey(k) && nuove.getConfigurationSection(k) != null) {
+                tutte.put(k, nuove.getConfigurationSection(k));
             }
+        }
+        for (String chiave : tutte.keySet()) {
+            ConfigurationSection v = tutte.get(chiave);
+            int slot = v.getInt("slot", -1);
+            Material materiale = Material.matchMaterial(v.getString("materiale", "PAPER"));
+            if (slot < 0 || slot >= righe * 9 || materiale == null) {
+                continue;
+            }
+            String comando = v.getString("comando", "");
+            gui.metti(slot, Oggetti.crea(this, materiale, v.getString("nome", chiave),
+                    v.getStringList("descrizione").toArray(new String[0])), clic -> {
+                clic.giocatore().closeInventory();
+                clic.giocatore().performCommand(comando);
+            });
         }
         gui.apri(p);
     }
@@ -179,8 +222,11 @@ public final class WestArene extends WestPlugin {
         } else if (azione.equals("ricostruisci") && mondo != null) {
             corse.ferma();
             miniere.ferma();
+            torneo.ferma();
+            dungeon.ferma();
             sessioni.chiudiTutto();
             costruisci();
+            costruisciCripte();
             invia(sender, "ricostruito");
         } else if (azione.equals("parkour")) {
             parkour.costruisci(true);

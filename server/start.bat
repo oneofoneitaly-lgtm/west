@@ -21,5 +21,14 @@ if not exist paper.jar (
   pause
   exit /b 1
 )
+rem Il server riparte da solo solo dopo /riavvio o un riavvio programmato
+rem (WestExtra lascia il file riavvia.flag). Con /stop si ferma come sempre.
+:avvio
+if exist riavvia.flag del riavvia.flag
 "%JAVA%" -Xms%RAM% -Xmx%RAM% -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dfile.encoding=UTF-8 -jar paper.jar nogui
+if not exist riavvia.flag goto fine
+echo Riavvio fra 5 secondi... Chiudi la finestra per fermare.
+timeout /t 5 /nobreak >nul
+goto avvio
+:fine
 pause

@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Consumer;
 
 /** Duelli 1 contro 1: ognuno con il suo equipaggiamento, senza perdere niente. */
 final class Duelli {
@@ -26,6 +28,9 @@ final class Duelli {
         int conto = 5;
         int secondi;
         boolean finito;
+        /** solo nei duelli di torneo: riceve il vincitore */
+        Consumer<Player> esito;
+        Player passa;
 
         Duello(int arena, Player uno, Player due) {
             this.arena = arena;
@@ -165,34 +170,66 @@ final class Duelli {
             plugin.invia(p, "non-pronto");
             return;
         }
-        int libera = -1;
-        for (int i = 0; i < arene.length; i++) {
-            if (arene[i] == null) {
-                libera = i;
-                break;
-            }
-        }
-        if (libera < 0) {
+        if (!arenaLibera()) {
             plugin.invia(p, "arene-piene");
             return;
         }
         sfide.remove(p.getUniqueId());
-        Duello d = new Duello(libera, sfidante, p);
-        Piante.Punto o = Piante.origineArena(libera);
-        if (!sessioni.entra(sfidante, plugin.posto(o, Piante.DUELLO_UNO), d)) {
+        if (inizia(sfidante, p) == null) {
             plugin.invia(p, "non-disponibile");
             plugin.invia(sfidante, "non-disponibile");
-            return;
         }
-        if (!sessioni.entra(p, plugin.posto(o, Piante.DUELLO_DUE), d)) {
-            sessioni.esci(sfidante);
-            plugin.invia(p, "non-disponibile");
-            plugin.invia(sfidante, "non-disponibile");
-            return;
+    }
+
+    private int libera() {
+        for (int i = 0; i < arene.length; i++) {
+            if (arene[i] == null) {
+                return i;
+            }
         }
-        arene[libera] = d;
-        for (Player chi : List.of(sfidante, p)) {
+        return -1;
+    }
+
+    boolean arenaLibera() {
+        return libera() >= 0;
+    }
+
+    /** Porta i due nella prima arena libera; null se non è possibile. */
+    private Duello inizia(Player uno, Player due) {
+        int numero = libera();
+        if (numero < 0 || plugin.mondo() == null) {
+            return null;
+        }
+        Duello d = new Duello(numero, uno, due);
+        Piante.Punto o = Piante.origineArena(numero);
+        if (!sessioni.entra(uno, plugin.posto(o, Piante.DUELLO_UNO), d)) {
+            return null;
+        }
+        if (!sessioni.entra(due, plugin.posto(o, Piante.DUELLO_DUE), d)) {
+            sessioni.esci(uno);
+            return null;
+        }
+        arene[numero] = d;
+        for (Player chi : List.of(uno, due)) {
             chi.setMetadata("westsmp_duello", new FixedMetadataValue(plugin, true));
+        }
+        return d;
+    }
+
+    /** Un duello del torneo: c'è sempre un vincitore, comunicato quando l'arena è di nuovo libera. */
+    boolean avviaTorneo(Player uno, Player due, Consumer<Player> esito) {
+        Duello d = inizia(uno, due);
+        if (d == null) {
+            return false;
+        }
+        d.esito = esito;
+        return true;
+    }
+
+    /** Chi si ritira dal torneo perde il duello di torneo che sta facendo. */
+    void arrenditi(Player p) {
+        if (sessioni.gioco(p) instanceof Duello d && d.esito != null) {
+            fine(d, d.altro(p));
         }
     }
 
@@ -212,6 +249,13 @@ final class Duelli {
         d.finito = true;
         d.uno.removeMetadata("westsmp_duello", plugin);
         d.due.removeMetadata("westsmp_duello", plugin);
+        if (vincitore == null && d.esito != null) {
+            // nel torneo il pareggio va a chi ha più vita, e a sorte se è uguale
+            double a = d.uno.getHealth();
+            double b = d.due.getHealth();
+            vincitore = a > b || a == b && ThreadLocalRandom.current().nextBoolean() ? d.uno : d.due;
+        }
+        d.passa = vincitore;
         if (vincitore == null) {
             plugin.invia(d.uno, "duello-pari");
             plugin.invia(d.due, "duello-pari");
@@ -220,7 +264,7 @@ final class Duelli {
             plugin.invia(vincitore, "duello-vinto", WestArene.val("giocatore", perdente.getName()));
             plugin.invia(perdente, "duello-perso", WestArene.val("giocatore", vincitore.getName()));
             // contano solo i duelli veri: chi si arrende subito non regala vittorie
-            if (d.secondi >= 15) {
+            if (d.secondi >= 15 && d.esito == null) {
                 registra(vincitore, perdente);
             }
         }
@@ -235,6 +279,9 @@ final class Duelli {
         }
         if (arene[d.arena] == d) {
             arene[d.arena] = null;
+            if (d.esito != null) {
+                d.esito.accept(d.passa);
+            }
         }
     }
 

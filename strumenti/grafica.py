@@ -204,6 +204,24 @@ def lucchetto():
             rett(ORO, 8, 21, 40, 44, 5), ovale(NERO, 20, 26, 28, 34, piatto=True, contorno=False),
             rett(NERO, 22, 31, 26, 39, piatto=True, contorno=False)]
 
+def casa(tetto=ROSSO, muro=(240, 218, 172), porta=LEGNO_SCURO, vetro=(112, 200, 244)):
+    return [rett(tono(tetto, .7), 32, 7, 39, 22, 1),
+            rett(muro, 9, 21, 39, 44, 2),
+            poli(tetto, (2, 25), (24, 4), (46, 25), (43, 28), (5, 28)),
+            rett(porta, 20, 31, 29, 44, 3), ovale(ORO, 25, 37, 28, 40, contorno=False, piatto=True),
+            rett(vetro, 12, 31, 18, 37, 1), rett(vetro, 31, 31, 37, 37, 1)]
+
+def casa_libera():
+    """Una casa ancora da costruire, col più verde."""
+    return casa((150, 160, 172), (206, 212, 220), (112, 120, 134), (170, 180, 194)) + [
+        ovale(VERDE, 25, 24, 48, 47), rett(BIANCO, 34, 29, 39, 42, 1, contorno=False),
+        rett(BIANCO, 30, 33, 43, 38, 1, contorno=False)]
+
+def casa_chiusa():
+    return casa((116, 110, 126), (164, 158, 172), (76, 70, 86), (110, 104, 120)) + [
+        rett(FERRO, 29, 20, 43, 36, 7), rett((60, 58, 70), 33, 24, 39, 34, 3, piatto=True),
+        rett(ORO, 26, 30, 46, 47, 3), rett(NERO, 34, 35, 38, 43, 2, piatto=True, contorno=False)]
+
 def spunta():
     return [ovale(VERDE, 3, 3, 45, 45),
             poli(BIANCO, (11, 25), (17, 19), (22, 24), (33, 13), (39, 19), (22, 36))]

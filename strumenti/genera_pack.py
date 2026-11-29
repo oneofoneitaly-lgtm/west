@@ -2,6 +2,7 @@
 import json, math, os, random, shutil, zipfile
 from PIL import Image, ImageDraw
 import menu_pack
+import oggetti_pack
 import grafica
 
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -638,6 +639,8 @@ def principale():
         salva(freccia(24, 16, (236, 120, 24, 255)), *base, 'burn_progress.png')
 
     casse_e_chiavi()
+    # armi, cappelli e cibi
+    oggetti_pack.genera(salva, scrivi_json, os.path.join(PACK, 'assets', 'westsmp'))
 
     scrivi_json(os.path.join(PACK, 'pack.mcmeta'), {"pack": {
         "description": "§6WestSMP §fpack ufficiale", "min_format": [75, 0], "max_format": 999}})
