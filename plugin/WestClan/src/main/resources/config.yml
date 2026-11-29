@@ -9,6 +9,32 @@ lunghezza-tag: 5
 tag-vietati: [admin, mod, staff, owner, founder, helper]
 tag-in-chat: true
 
+# Livelli del clan: si comprano con i soldi della banca comune (/clan potenzia).
+# I vantaggi valgono per ogni livello oltre il primo.
+livelli:
+  costi: [0, 25000, 75000, 200000, 500000]
+  membri-in-piu: 2
+  esperienza-percento: 5
+  minerali-percento: 3
+  premio-guerra-percento: 10
+
+# Guerre per i territori. Le zone si creano in gioco: /guerra zona crea NOME RAGGIO
+guerra:
+  attive: true
+  # "21:00" per ogni giorno, oppure "sabato 21:00"
+  orari: ["21:00"]
+  fuso: "Europe/Rome"
+  durata-minuti: 15
+  # secondi minimi da soli nella zona per conquistarla
+  minimo-secondi: 60
+  premio: 20000
+  # ogni ora a chi possiede la zona, se un membro è collegato
+  rendita-oraria: 1000
+
+aiuto-guerre:
+  - "<white>/clan banca [deposita|preleva] <gray>• <white>/clan livello <gray>• <white>/clan potenzia"
+  - "<white>/guerra <gray>territori e prossima guerra"
+
 aiuto:
   - "<gold><bold>Clan WestSMP"
   - "<white>/clan crea TAG <gray>crea un clan"
@@ -53,3 +79,38 @@ messaggi:
   fuoco-spento: "<prefisso><green>Fuoco amico disattivato."
   uso-chat: "<prefisso><gray>Usa: <white>/cc MESSAGGIO"
   chat: "<dark_gray>[<yellow>clan<dark_gray>] <white><giocatore> <dark_gray>» <yellow><testo>"
+  info-livello: "<gray>Livello <white><livello> <dark_gray>• <gray>posti <white><posti>"
+  banca-saldo: "<prefisso><gray>Banca del clan: <gold><saldo>"
+  banca-uso: "<prefisso><gray>Usa: <white>/clan banca deposita|preleva CIFRA"
+  banca-deposito: "<prefisso><green><giocatore> ha versato <gold><cifra><green>. <gray>Banca: <saldo>"
+  banca-prelievo: "<prefisso><yellow><giocatore> ha prelevato <gold><cifra><yellow>. <gray>Banca: <saldo>"
+  banca-insufficiente: "<prefisso><red>In banca ci sono solo <gold><saldo><red>."
+  banca-non-disponibile: "<prefisso><red>L'economia non risponde: riprova più tardi."
+  livello-info: "<prefisso><yellow><tag> <gray>livello <white><livello>/<massimo> <gray>• banca <gold><saldo>"
+  livello-vantaggi: "<gray>Esperienza +<xp>% <dark_gray>• <gray>minerali doppi <minerali>% <dark_gray>• <gray>posti <posti> <dark_gray>• <gray>premio di guerra +<guerra>%"
+  livello-prossimo: "<gray>Livello <white><livello><gray>: <gold><costo> <gray>dalla banca (<white>/clan potenzia<gray>)"
+  livello-massimo: "<prefisso><green>Il clan è al livello massimo."
+  livello-conferma: "<prefisso><yellow>Salire al livello <livello> per <gold><costo><yellow>? Scrivi <white>/clan potenzia si"
+  livello-salito: "<prefisso><gold>Il clan <yellow><tag> <gold>è salito al livello <white><livello><gold>!"
+  guerra-solo-staff: "<prefisso><red>Solo lo staff può farlo."
+  guerra-uso: "<prefisso><gray>Usa: <white>/guerra zona crea NOME RAGGIO<gray>, <white>zona rimuovi NOME<gray>, <white>avvia [minuti]<gray>, <white>ferma"
+  guerra-gia: "<prefisso><red>C'è già una guerra in corso."
+  guerra-nessuna: "<prefisso><red>Non c'è nessuna guerra."
+  guerra-senza-zone: "<prefisso><gray>Non ci sono ancora territori."
+  guerra-titolo: "<prefisso><gold>Territori"
+  guerra-riga: "<yellow><zona> <dark_gray>• <white><tag> <dark_gray>• <gray><x>, <z> (<mondo>)"
+  guerra-in-corso: "<red>Guerra in corso, finisce fra <white><tempo>"
+  guerra-prossima: "<gray>Prossima guerra: <white><quando>"
+  zona-creata: "<prefisso><green>Territorio <zona> creato (raggio <raggio>)."
+  zona-rimossa: "<prefisso><gray>Territorio <zona> rimosso."
+  zona-inesistente: "<prefisso><red>Questo territorio non esiste."
+  guerra-inizio: "<prefisso><red><bold>Guerra tra clan!</bold> <gray><minuti> minuti per conquistare: <white><zone> <gray>(<white>/guerra<gray>)"
+  guerra-barra: "<red>Guerra tra clan <white><tempo>"
+  guerra-conquista: "<green><zona>: i tuoi secondi <white><secondi> <gray>• in testa <primo>"
+  guerra-contesa: "<red><zona> contesa! <gray>I tuoi secondi: <secondi>"
+  guerra-senza-clan: "<gray><zona>: serve un clan per conquistarla"
+  guerra-fine: "<prefisso><gold><bold>Guerra finita!"
+  guerra-fermata: "<prefisso><gray>La guerra è stata annullata."
+  guerra-zona-vinta: "<yellow><zona> <gray>va al clan <white><tag> <gray>(+<premio> in banca)"
+  guerra-zona-invariata: "<yellow><zona> <gray>resta a <white><tag>"
+  guerra-rendita: "<prefisso><gray>Il territorio <yellow><zona> <gray>rende <gold><cifra> <gray>alla banca."

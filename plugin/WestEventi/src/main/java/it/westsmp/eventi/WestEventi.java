@@ -4,6 +4,7 @@ import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Dati;
 import it.westsmp.common.Gui;
 import it.westsmp.common.Ologrammi;
+import it.westsmp.common.Piazzati;
 import it.westsmp.common.WestPlugin;
 import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.GameMode;
@@ -14,6 +15,7 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
@@ -47,6 +49,7 @@ public final class WestEventi extends WestPlugin implements Listener {
     private int numeroEvento;
     private int minutiPassati;
     private Interaction cassa;
+    private Sfida sfida;
 
     @Override
     protected void avvia() {
@@ -55,6 +58,15 @@ public final class WestEventi extends WestPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(taglie, this);
         getServer().getPluginManager().registerEvents(new Gui.Gestore(this), this);
+        sfida = new Sfida(this);
+        Sondaggi sondaggi = new Sondaggi(this);
+        getServer().getPluginManager().registerEvents(sfida, this);
+        getServer().getPluginManager().registerEvents(sondaggi, this);
+        getServer().getPluginManager().registerEvents(new Piazzati(this), this);
+        comandoGiocatore("sfida", (p, a) -> sfida.comando(p), (s, a) -> List.of());
+        comando("sondaggio", sondaggi::comando, sondaggi::suggerimenti);
+        getServer().getScheduler().runTaskTimer(this, sfida::minuto, 600L, 1200L);
+        getServer().getScheduler().runTaskTimer(this, sondaggi::tic, 100L, 100L);
         comandoGiocatore("taglia", taglie::metti, (s, a) -> a.length == 1 ? null : List.of());
         comandoGiocatore("taglie", (p, a) -> taglie.apri(p), (s, a) -> List.of());
         comando("evento", this::comando, (s, a) -> {
@@ -70,7 +82,19 @@ public final class WestEventi extends WestPlugin implements Listener {
     @Override
     public void onDisable() {
         ferma();
+        if (sfida != null) {
+            sfida.chiudi();
+        }
         Gui.chiudiTutti();
+    }
+
+    /** Una sezione del config del server; se manca (config vecchio) quella di serie. */
+    ConfigurationSection sezione(String percorso) {
+        if (getConfig().isSet(percorso)) {
+            return getConfig().getConfigurationSection(percorso);
+        }
+        return getConfig().getDefaults() == null ? null
+                : getConfig().getDefaults().getConfigurationSection(percorso);
     }
 
     private void ogniMinuto() {

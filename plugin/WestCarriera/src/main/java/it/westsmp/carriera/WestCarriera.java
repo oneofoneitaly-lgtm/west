@@ -24,6 +24,8 @@ public final class WestCarriera extends WestPlugin implements Listener {
         pass = new Pass(this, Dati.apri(new File(getDataFolder(), "pass.yml")));
         titoli = new Titoli(this, Dati.apri(new File(getDataFolder(), "titoli.yml")), abilita);
         Voti voti = new Voti(this, Dati.apri(new File(getDataFolder(), "voti.yml")));
+        Collezioni collezioni = new Collezioni(this, Dati.apri(new File(getDataFolder(), "collezioni.yml")));
+        comandoGiocatore("collezioni", (p, a) -> collezioni.apri(p), (s, a) -> List.of());
         for (Listener l : List.of(this, new Piazzati(this), abilita, titoli, voti, new Gui.Gestore(this))) {
             getServer().getPluginManager().registerEvents(l, this);
         }

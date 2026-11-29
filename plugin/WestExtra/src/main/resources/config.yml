@@ -28,6 +28,16 @@ booster:
   minuti: 30
   minuti-massimi: 180
 
+# Riavvii programmati. Servono gli script di avvio nuovi (start.bat / start.sh):
+# il server si spegne e lo script lo fa ripartire. Con un pannello di hosting
+# controlla che dopo uno spegnimento il server riparta da solo.
+# A mano: /riavvio MINUTI  oppure  /riavvio annulla
+riavvii:
+  attivi: false
+  orari: ["06:00"]
+  fuso: "Europe/Rome"
+  preavviso-minuti: 10
+
 messaggi:
   errore-salvataggio: "<prefisso><red>Errore di salvataggio, operazione annullata."
   non-qui: "<prefisso><red>Qui non puoi farlo."
@@ -57,3 +67,12 @@ messaggi:
   booster-avviato: "<prefisso><green><giocatore> ha attivato l'<bold>esperienza doppia</bold> per tutti! <gray>Restano <tempo>"
   booster-finito: "<prefisso><gray>Il booster di esperienza è finito."
   booster-barra: "<green><bold>Esperienza doppia</bold> <white><tempo>"
+  riavvio-uso: "<prefisso><gray>Usa: <white>/riavvio MINUTI <gray>oppure <white>/riavvio annulla"
+  riavvio-nessuno: "<prefisso><gray>Nessun riavvio programmato."
+  riavvio-prossimo: "<prefisso><gray>Prossimo riavvio: <white><quando>"
+  riavvio-fra: "<prefisso><red><bold>Riavvio del server</bold> <gray>fra <white><tempo><gray>."
+  riavvio-annullato: "<prefisso><green>Il riavvio è stato annullato."
+  riavvio-barra: "<red>Riavvio fra <white><tempo>"
+  riavvio-titolo: "<red><bold><secondi>"
+  riavvio-sottotitolo: "<gray>Il server si sta riavviando"
+  riavvio-espulso: "<gold><bold>WestSMP<newline><gray>Il server si sta riavviando: torna fra un minuto!"

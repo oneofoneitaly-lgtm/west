@@ -21,6 +21,9 @@ final class Clan {
     final Map<UUID, Membro> membri = new LinkedHashMap<>();
     boolean fuocoAmico;
     int uccisioni;
+    int livello = 1;
+    /** soldi della banca comune */
+    double banca;
     /** mondo, x, y, z, rotazione, inclinazione; null se non impostata */
     String casa;
 

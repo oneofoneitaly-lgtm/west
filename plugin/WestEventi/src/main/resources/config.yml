@@ -25,6 +25,41 @@ eventi:
     durata-secondi: 600
     premio: ["eco give {player} 3000", "chiave dai {player} raro 1"]
 
+# La sfida di tutto il server: cambia ogni lunedì, girando fra gli obiettivi.
+sfida:
+  attiva: true
+  fuso: "Europe/Rome"
+  # a ognuno di quelli che hanno dato almeno il "minimo" dell'obiettivo
+  premio:
+    soldi: 3000
+    comandi:
+      - "westcasse:chiave dai {player} raro 1"
+  # tipo: minerali, mostri (non da spawner), pesci, raccolto (piante mature)
+  obiettivi:
+    minatori:
+      nome: "Estraete minerali"
+      tipo: minerali
+      obiettivo: 5000
+      minimo: 100
+    cacciatori:
+      nome: "Eliminate mostri"
+      tipo: mostri
+      obiettivo: 3000
+      minimo: 60
+    pescatori:
+      nome: "Pescate pesci"
+      tipo: pesci
+      obiettivo: 600
+      minimo: 20
+    contadini:
+      nome: "Raccogliete colture mature"
+      tipo: raccolto
+      obiettivo: 8000
+      minimo: 150
+
+sondaggi:
+  durata-minuti: 10
+
 messaggi:
   taglia-uso: "<prefisso><gray>Usa: <white>/taglia NOME CIFRA"
   giocatore-non-trovato: "<prefisso><red>Giocatore non trovato."
@@ -51,3 +86,26 @@ messaggi:
   evento-fermato: "<prefisso><gray>Evento fermato."
   koth-impostato: "<prefisso><green>Zona KOTH impostata qui."
   evento-uso: "<prefisso><gray>Usa: <white>/evento avvia quiz|cassa|koth<gray>, <white>/evento ferma<gray>, <white>/evento kothqui [raggio]"
+  sfida-nuova: "<newline><prefisso><gold><bold>Nuova sfida settimanale:</bold> <white><nome> <gray>(<obiettivo>) <yellow>/sfida<newline>"
+  sfida-avanza: "<prefisso><gray>Sfida <white><nome><gray>: siamo al <gold><percento>%<gray>!"
+  sfida-completata: "<newline><prefisso><green><bold>Sfida completata:</bold> <white><nome><newline><prefisso><gray>Premio a <white><premiati> <gray>giocatori (almeno <minimo> ciascuno).<newline>"
+  sfida-premio: "<prefisso><gold>Hai ricevuto il premio della sfida settimanale!"
+  sfida-nessuna: "<prefisso><gray>Nessuna sfida in questo momento."
+  sfida-titolo: "<prefisso><gold>Sfida della settimana: <white><nome>"
+  sfida-progresso: "<green><pieni><dark_gray><vuoti> <white><fatti>/<obiettivo> <gray>(<percento>%)"
+  sfida-contributo: "<gray>Il tuo contributo: <white><mio> <gray>(per il premio ne servono <minimo>)"
+  sfida-tempo: "<gray>Finisce fra <white><tempo> <dark_gray>• <gray>premio <gold><premio> <gray>e una chiave"
+  sfida-fatta: "<green>Completata! <gray>La prossima fra <white><tempo>"
+  sondaggio-nessuno: "<prefisso><gray>Nessun sondaggio aperto."
+  sondaggio-solo-staff: "<prefisso><red>Solo lo staff può farlo."
+  sondaggio-gia: "<prefisso><red>C'è già un sondaggio aperto: <white>/sondaggio chiudi"
+  sondaggio-uso: "<prefisso><gray>Usa: <white>/sondaggio <gray>e clicca la risposta, oppure <white>/sondaggio vota NUMERO"
+  sondaggio-uso-crea: "<prefisso><gray>Usa: <white>/sondaggio crea [minuti] Domanda | risposta | risposta <gray>(da 2 a 6 risposte)"
+  sondaggio-creato: "<prefisso><green>Sondaggio aperto per <minuti> minuti."
+  sondaggio-domanda: "<newline><prefisso><aqua><bold>Sondaggio:</bold> <white><domanda>"
+  sondaggio-opzione: "<dark_gray>[<yellow><numero><dark_gray>] <white><opzione>"
+  sondaggio-opzione-scelta: "<dark_gray>[<green><numero><dark_gray>] <green><opzione> <gray>(il tuo voto)"
+  sondaggio-tempo: "<gray>Clicca una risposta. Chiude fra <white><tempo>"
+  sondaggio-votato: "<prefisso><green>Voto registrato: <white><opzione>"
+  sondaggio-risultati: "<newline><prefisso><aqua><bold>Risultati:</bold> <white><domanda> <gray>(<voti> voti)"
+  sondaggio-risultato: "<yellow><percento>% <white><opzione> <dark_gray>(<voti>)"

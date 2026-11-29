@@ -2,7 +2,7 @@ name: WestEventi
 version: '${version}'
 main: it.westsmp.eventi.WestEventi
 api-version: '1.21'
-description: Taglie ed eventi di WestSMP
+description: Taglie, eventi, sfida settimanale e sondaggi di WestSMP
 authors: [Adryh01]
 softdepend: [Vault, Essentials, WestCasse, WestClan]
 commands:
@@ -15,6 +15,14 @@ commands:
   evento:
     description: Gestisce gli eventi
     permission: westeventi.admin
+  sfida:
+    description: La sfida settimanale del server
+    aliases: [sfide, settimanale]
+    permission: westeventi.usa
+  sondaggio:
+    description: Sondaggi del server
+    aliases: [sondaggi]
+    permission: westeventi.usa
   westeventi:
     description: Ricarica il plugin
     permission: westeventi.admin

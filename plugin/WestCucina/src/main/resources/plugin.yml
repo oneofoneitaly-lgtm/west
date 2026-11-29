@@ -1,0 +1,20 @@
+name: WestCucina
+version: '${version}'
+main: it.westsmp.cucina.WestCucina
+api-version: '1.21'
+description: Cucina del West, nuovi cibi con effetti
+authors: [Adryh01]
+softdepend: [WestStaff]
+commands:
+  cucina:
+    description: Prepara i piatti del West
+    aliases: [cucinare, ricette]
+    permission: westcucina.usa
+  westcucina:
+    description: Ricarica WestCucina
+    permission: westcucina.admin
+permissions:
+  westcucina.usa:
+    default: true
+  westcucina.admin:
+    default: op

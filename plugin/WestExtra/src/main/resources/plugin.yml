@@ -2,7 +2,7 @@ name: WestExtra
 version: '${version}'
 main: it.westsmp.extra.WestExtra
 api-version: '1.21'
-description: Banca, sedie, teste, vita dei mostri, bottiglie e booster per WestSMP
+description: Banca, sedie, teste, vita dei mostri, bottiglie, booster e riavvii per WestSMP
 authors: [Adryh01]
 softdepend: [Vault, Essentials, LPC]
 commands:
@@ -23,6 +23,10 @@ commands:
     permission: westextra.usa
   booster:
     description: Esperienza doppia per tutti
+    permission: westextra.usa
+  riavvio:
+    description: Prossimo riavvio del server
+    aliases: [riavvii]
     permission: westextra.usa
   westextra:
     description: Ricarica il plugin

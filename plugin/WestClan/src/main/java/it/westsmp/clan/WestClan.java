@@ -3,20 +3,28 @@ package it.westsmp.clan;
 import it.westsmp.common.Cifre;
 import it.westsmp.common.ComandoReload;
 import it.westsmp.common.Dati;
+import it.westsmp.common.Piazzati;
 import it.westsmp.common.Soldi;
 import it.westsmp.common.WestPlugin;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerExpChangeEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
 import java.io.File;
@@ -29,6 +37,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Clan: tag in chat e tab, chat privata, casa comune e fuoco amico. */
 @SuppressWarnings("deprecation")
@@ -42,29 +51,45 @@ public final class WestClan extends WestPlugin implements Listener {
     /** letto anche dal thread della chat */
     private final Map<UUID, String> tag = new ConcurrentHashMap<>();
     private Dati dati;
+    private Guerre guerre;
 
     @Override
     protected void avvia() {
         dati = Dati.apri(new File(getDataFolder(), "clan.yml"));
         carica();
+        guerre = new Guerre(this);
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new Piazzati(this), this);
         comandoGiocatore("clan", this::comando, (s, a) -> {
             if (a.length == 1) {
                 return List.of("crea", "invita", "accetta", "esci", "caccia", "promuovi", "degrada", "sciogli",
-                        "sethome", "home", "fuocoamico", "info", "lista");
+                        "sethome", "home", "fuocoamico", "info", "lista", "banca", "livello", "potenzia");
+            }
+            if (a.length == 2 && a[0].equalsIgnoreCase("banca")) {
+                return List.of("deposita", "preleva");
             }
             return a.length == 2 ? null : List.of();
         });
         comandoGiocatore("cc", this::chat, (s, a) -> List.of());
         comando("westclan", new ComandoReload(this));
+        comando("guerra", guerre::comando, guerre::suggerimenti);
+        getServer().getScheduler().runTaskTimer(this, guerre::tic, 20L, 20L);
         getServer().getOnlinePlayers().forEach(this::segna);
     }
 
     @Override
     public void onDisable() {
+        if (guerre != null) {
+            guerre.spegni();
+        }
         for (Player p : getServer().getOnlinePlayers()) {
             p.removeMetadata("westsmp_clan", this);
         }
+    }
+
+    @Override
+    protected void ricarica() {
+        guerre.programma();
     }
 
     private void carica() {
@@ -81,6 +106,8 @@ public final class WestClan extends WestPlugin implements Listener {
             c.fuocoAmico = v.getBoolean("fuoco-amico", false);
             c.uccisioni = v.getInt("uccisioni");
             c.casa = v.getString("casa");
+            c.livello = Math.max(1, v.getInt("livello", 1));
+            c.banca = Math.max(0, v.getDouble("banca"));
             ConfigurationSection m = v.getConfigurationSection("membri");
             if (m != null) {
                 for (String id : m.getKeys(false)) {
@@ -93,7 +120,7 @@ public final class WestClan extends WestPlugin implements Listener {
         }
     }
 
-    private void salva(Clan c) {
+    void salva(Clan c) {
         String base = "clan." + Clan.chiave(c.tag);
         dati.yml().set(base, null);
         if (clan.containsKey(Clan.chiave(c.tag))) {
@@ -102,6 +129,8 @@ public final class WestClan extends WestPlugin implements Listener {
             dati.yml().set(base + ".fuoco-amico", c.fuocoAmico);
             dati.yml().set(base + ".uccisioni", c.uccisioni);
             dati.yml().set(base + ".casa", c.casa);
+            dati.yml().set(base + ".livello", c.livello);
+            dati.yml().set(base + ".banca", c.banca);
             c.membri.forEach((id, m) -> {
                 dati.yml().set(base + ".membri." + id + ".nome", m.nome);
                 dati.yml().set(base + ".membri." + id + ".ufficiale", m.ufficiale);
@@ -131,7 +160,17 @@ public final class WestClan extends WestPlugin implements Listener {
         }
     }
 
-    private void aiClan(Clan c, String chiave, net.kyori.adventure.text.minimessage.tag.resolver.TagResolver... v) {
+    Clan clan(String chiave) {
+        return clan.get(chiave);
+    }
+
+    /** La chiave del clan di un giocatore, o null. */
+    String chiaveDi(UUID id) {
+        String t = tag.get(id);
+        return t == null ? null : Clan.chiave(t);
+    }
+
+    void aiClan(Clan c, String chiave, net.kyori.adventure.text.minimessage.tag.resolver.TagResolver... v) {
         for (UUID id : c.membri.keySet()) {
             Player p = getServer().getPlayer(id);
             if (p != null) {
@@ -172,7 +211,7 @@ public final class WestClan extends WestPlugin implements Listener {
                     invia(p, "gia-in-clan");
                 } else if (c == null || i.scade() < System.currentTimeMillis()) {
                     invia(p, "nessun-invito");
-                } else if (c.membri.size() >= getConfig().getInt("membri-massimi", 10)) {
+                } else if (c.membri.size() >= posti(c)) {
                     invia(p, "clan-pieno");
                 } else {
                     entraNel(c, p);
@@ -196,14 +235,25 @@ public final class WestClan extends WestPlugin implements Listener {
                         .forEach(c -> invia(p, "lista-riga", val("posto", posto[0]++), val("tag", c.tag),
                                 val("membri", c.membri.size()), val("uccisioni", c.uccisioni)));
             }
-            case "invita", "esci", "caccia", "promuovi", "degrada", "sciogli", "sethome", "home", "fuocoamico" -> {
+            case "invita", "esci", "caccia", "promuovi", "degrada", "sciogli", "sethome", "home", "fuocoamico",
+                    "livello", "potenzia" -> {
                 if (mio == null) {
                     invia(p, "non-in-clan");
                 } else {
                     gestisci(p, mio, azione, argomento);
                 }
             }
-            default -> righe("aiuto").forEach(p::sendMessage);
+            case "banca" -> {
+                if (mio == null) {
+                    invia(p, "non-in-clan");
+                } else {
+                    banca(p, mio, argomento, args.length > 2 ? args[2] : null);
+                }
+            }
+            default -> {
+                righe("aiuto").forEach(p::sendMessage);
+                righe("aiuto-guerre").forEach(p::sendMessage);
+            }
         }
     }
 
@@ -235,6 +285,7 @@ public final class WestClan extends WestPlugin implements Listener {
                 (id.equals(c.capo) ? "★" : m.ufficiale ? "☆" : "") + m.nome));
         invia(p, "info", val("tag", c.tag), val("membri", String.join(", ", nomi)),
                 val("numero", c.membri.size()), val("uccisioni", c.uccisioni));
+        invia(p, "info-livello", val("livello", c.livello), val("posti", posti(c)));
     }
 
     private void gestisci(Player p, Clan c, String azione, String argomento) {
@@ -249,7 +300,7 @@ public final class WestClan extends WestPlugin implements Listener {
                     invia(p, "giocatore-non-trovato");
                 } else if (di(altro.getUniqueId()) != null) {
                     invia(p, "ha-gia-clan");
-                } else if (c.membri.size() >= getConfig().getInt("membri-massimi", 10)) {
+                } else if (c.membri.size() >= posti(c)) {
                     invia(p, "clan-pieno");
                 } else {
                     inviti.put(altro.getUniqueId(),
@@ -297,9 +348,14 @@ public final class WestClan extends WestPlugin implements Listener {
                     invia(p, "solo-capo");
                 } else if (argomento == null || !argomento.equalsIgnoreCase("si")) {
                     invia(p, "conferma-sciogli");
+                } else if (c.banca > 0 && !Soldi.aggiungi(getServer().getOfflinePlayer(c.capo), c.banca)) {
+                    // senza economia i soldi andrebbero persi
+                    invia(p, "banca-non-disponibile");
                 } else {
+                    c.banca = 0;
                     annuncia("sciolto", val("tag", c.tag));
                     clan.remove(Clan.chiave(c.tag));
+                    guerre.dimentica(Clan.chiave(c.tag));
                     for (UUID membro : new ArrayList<>(c.membri.keySet())) {
                         tag.remove(membro);
                         aggiorna(membro);
@@ -340,9 +396,141 @@ public final class WestClan extends WestPlugin implements Listener {
                     aiClan(c, c.fuocoAmico ? "fuoco-acceso" : "fuoco-spento");
                 }
             }
+            case "livello" -> livello(p, c);
+            case "potenzia" -> potenzia(p, c, argomento);
             default -> {
             }
         }
+    }
+
+    // ---------------- banca e livelli ----------------
+
+    /** Il costo di ogni livello: il primo è quello di partenza. */
+    private List<Double> costi() {
+        List<Double> costi = new ArrayList<>();
+        if (getConfig().isSet("livelli.costi")) {
+            for (Object o : getConfig().getList("livelli.costi", List.of())) {
+                if (o instanceof Number n) {
+                    costi.add(n.doubleValue());
+                }
+            }
+        }
+        return costi.isEmpty() ? List.of(0.0, 25000.0, 75000.0, 200000.0, 500000.0) : costi;
+    }
+
+    private int posti(Clan c) {
+        return Livelli.membriMassimi(getConfig().getInt("membri-massimi", 10), c.livello,
+                getConfig().getInt("livelli.membri-in-piu", 2));
+    }
+
+    private int percentoEsperienza(int livello) {
+        return Livelli.bonus(livello, getConfig().getInt("livelli.esperienza-percento", 5));
+    }
+
+    private int percentoMinerali(int livello) {
+        return Livelli.bonus(livello, getConfig().getInt("livelli.minerali-percento", 3));
+    }
+
+    private void banca(Player p, Clan c, String azione, String quanto) {
+        boolean deposita = azione != null && azione.equalsIgnoreCase("deposita");
+        boolean preleva = azione != null && azione.equalsIgnoreCase("preleva");
+        if (!deposita && !preleva) {
+            invia(p, "banca-saldo", val("saldo", Cifre.soldi(c.banca)));
+            return;
+        }
+        if (preleva && !c.comanda(p.getUniqueId())) {
+            invia(p, "solo-ufficiali");
+            return;
+        }
+        double disponibile = deposita ? Soldi.saldo(p) : c.banca;
+        double cifra = quanto != null && quanto.equalsIgnoreCase("tutto")
+                ? Math.floor(disponibile * 100) / 100 : Cifre.leggi(quanto);
+        if (cifra <= 0) {
+            invia(p, "banca-uso");
+        } else if (deposita) {
+            if (!Soldi.togli(p, cifra)) {
+                invia(p, "soldi-insufficienti", val("prezzo", Cifre.soldi(cifra)));
+                return;
+            }
+            c.banca += cifra;
+            salva(c);
+            aiClan(c, "banca-deposito", val("giocatore", p.getName()), val("cifra", Cifre.soldi(cifra)),
+                    val("saldo", Cifre.soldi(c.banca)));
+        } else if (cifra > c.banca) {
+            invia(p, "banca-insufficiente", val("saldo", Cifre.soldi(c.banca)));
+        } else if (!Soldi.aggiungi(p, cifra)) {
+            invia(p, "banca-non-disponibile");
+        } else {
+            c.banca = Math.max(0, c.banca - cifra);
+            salva(c);
+            aiClan(c, "banca-prelievo", val("giocatore", p.getName()), val("cifra", Cifre.soldi(cifra)),
+                    val("saldo", Cifre.soldi(c.banca)));
+        }
+    }
+
+    private void livello(Player p, Clan c) {
+        double costo = Livelli.costoProssimo(costi(), c.livello);
+        invia(p, "livello-info", val("tag", c.tag), val("livello", c.livello), val("massimo",
+                Livelli.massimo(costi())), val("saldo", Cifre.soldi(c.banca)));
+        invia(p, "livello-vantaggi", val("xp", percentoEsperienza(c.livello)),
+                val("minerali", percentoMinerali(c.livello)), val("posti", posti(c)),
+                val("guerra", Livelli.bonus(c.livello, getConfig().getInt("livelli.premio-guerra-percento", 10))));
+        if (costo < 0) {
+            invia(p, "livello-massimo");
+        } else {
+            invia(p, "livello-prossimo", val("livello", c.livello + 1), val("costo", Cifre.soldi(costo)));
+        }
+    }
+
+    private void potenzia(Player p, Clan c, String conferma) {
+        double costo = Livelli.costoProssimo(costi(), c.livello);
+        if (!c.comanda(p.getUniqueId())) {
+            invia(p, "solo-ufficiali");
+        } else if (costo < 0) {
+            invia(p, "livello-massimo");
+        } else if (c.banca < costo) {
+            invia(p, "banca-insufficiente", val("saldo", Cifre.soldi(c.banca)));
+            invia(p, "livello-prossimo", val("livello", c.livello + 1), val("costo", Cifre.soldi(costo)));
+        } else if (conferma == null || !conferma.equalsIgnoreCase("si")) {
+            invia(p, "livello-conferma", val("livello", c.livello + 1), val("costo", Cifre.soldi(costo)));
+        } else {
+            c.banca -= costo;
+            c.livello++;
+            salva(c);
+            annuncia("livello-salito", val("tag", c.tag), val("livello", c.livello));
+        }
+    }
+
+    /** Esperienza in più dai globi (non da quella persa dai giocatori). */
+    @EventHandler
+    public void esperienza(PlayerExpChangeEvent event) {
+        Clan c = di(event.getPlayer().getUniqueId());
+        if (c == null || c.livello < 2 || event.getAmount() <= 0
+                || !(event.getSource() instanceof ExperienceOrb globo)
+                || globo.getSpawnReason() == ExperienceOrb.SpawnReason.PLAYER_DEATH) {
+            return;
+        }
+        event.setAmount(event.getAmount() + Livelli.esperienzaInPiu(event.getAmount(),
+                percentoEsperienza(c.livello), ThreadLocalRandom.current().nextInt(100)));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void minerale(BlockBreakEvent event) {
+        Block b = event.getBlock();
+        String tipo = b.getType().name();
+        if (!tipo.endsWith("_ORE") && !tipo.equals("ANCIENT_DEBRIS")) {
+            return;
+        }
+        Player p = event.getPlayer();
+        Clan c = di(p.getUniqueId());
+        ItemStack mano = p.getInventory().getItemInMainHand();
+        // i detriti antichi cadono sempre come blocco: solo quelli trovati nel mondo
+        if (c == null || p.getGameMode() != GameMode.SURVIVAL || mano.containsEnchantment(Enchantment.SILK_TOUCH)
+                || Piazzati.piazzato(b)
+                || ThreadLocalRandom.current().nextInt(100) >= percentoMinerali(c.livello)) {
+            return;
+        }
+        b.getDrops(mano).forEach(d -> b.getWorld().dropItemNaturally(b.getLocation().add(0.5, 0.3, 0.5), d));
     }
 
     private Location leggi(String testo) {

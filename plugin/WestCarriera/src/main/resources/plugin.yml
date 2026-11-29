@@ -2,7 +2,7 @@ name: WestCarriera
 version: '${version}'
 main: it.westsmp.carriera.WestCarriera
 api-version: '1.21'
-description: Pass stagionale, titoli, abilità e voti
+description: Pass stagionale, titoli, abilità, voti e collezioni
 authors: [Adryh01]
 softdepend: [Vault, Essentials, WestCasse, WestKit, Votifier, NuVotifier, azuvotifier]
 commands:
@@ -17,6 +17,10 @@ commands:
   abilita:
     description: Le tue abilità
     aliases: [skill]
+    permission: westcarriera.usa
+  collezioni:
+    description: Completa le collezioni e ricevi premi
+    aliases: [collezione]
     permission: westcarriera.usa
   vota:
     description: Vota il server

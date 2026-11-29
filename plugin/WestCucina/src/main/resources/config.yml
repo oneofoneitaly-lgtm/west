@@ -1,0 +1,82 @@
+# WestCucina - dopo le modifiche: /westcucina reload
+versione: 1
+piccole-maiuscole: true
+prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
+
+titolo-menu: "<dark_gray>Cucina del West"
+# per cucinare serve un falò acceso, una fornace o un affumicatore vicino
+serve-fuoco: true
+raggio-fuoco: 4
+
+# Il nome della voce deve essere quello del modello nella pack.
+# effetti: "EFFETTO:secondi:livello" (nomi del gioco: speed, strength, haste, ...)
+piatti:
+  fagioli:
+    nome: "<#d08050><bold>Fagioli del cowboy"
+    base: BEETROOT_SOUP
+    fame: 7
+    sazieta: 8
+    ingredienti: ["BEETROOT:6", "BROWN_MUSHROOM:1", "BOWL:1"]
+    effetti: ["speed:180:1"]
+  bistecca:
+    nome: "<red><bold>Bistecca alla brace"
+    base: COOKED_BEEF
+    fame: 9
+    sazieta: 13
+    ingredienti: ["COOKED_BEEF:1", "CHARCOAL:1"]
+    effetti: ["strength:90:1"]
+  stufato:
+    nome: "<gold><bold>Stufato del pioniere"
+    base: RABBIT_STEW
+    fame: 10
+    sazieta: 12
+    ingredienti: ["COOKED_MUTTON:2", "POTATO:3", "CARROT:2", "BOWL:1"]
+    effetti: ["regeneration:20:1", "resistance:60:1"]
+  torta:
+    nome: "<yellow><bold>Torta di zucca dello sceriffo"
+    base: PUMPKIN_PIE
+    fame: 8
+    sazieta: 6
+    ingredienti: ["PUMPKIN:2", "SUGAR:3", "EGG:2", "APPLE:1"]
+    effetti: ["absorption:120:2", "luck:300:1"]
+  pane:
+    nome: "<#e8b266><bold>Pane del minatore"
+    base: BREAD
+    porzioni: 2
+    fame: 6
+    sazieta: 7
+    ingredienti: ["WHEAT:6", "COAL:2"]
+    effetti: ["haste:240:1", "night_vision:240:1"]
+  zuppa:
+    nome: "<aqua><bold>Zuppa di pesce"
+    base: BEETROOT_SOUP
+    fame: 8
+    sazieta: 9
+    ingredienti: ["COD|SALMON:3", "POTATO:1", "BOWL:1"]
+    effetti: ["water_breathing:300:1", "dolphins_grace:60:1"]
+  biscotti:
+    nome: "<#d2a45c><bold>Biscotti della nonna"
+    base: COOKIE
+    porzioni: 4
+    fame: 3
+    sazieta: 2
+    ingredienti: ["WHEAT:4", "COCOA_BEANS:2", "SUGAR:2"]
+    effetti: ["jump_boost:90:1", "speed:45:1"]
+  carote:
+    nome: "<#ffaa40><bold>Carote glassate"
+    base: GOLDEN_CARROT
+    porzioni: 2
+    fame: 6
+    sazieta: 14
+    ingredienti: ["GOLDEN_CARROT:2", "HONEY_BOTTLE:1", "SUGAR:2"]
+    effetti: ["night_vision:300:1", "luck:180:2"]
+
+messaggi:
+  riga-effetto: "<gray><effetto><livello> <dark_gray>(<durata>)"
+  titolo-ingredienti: "<white>Ingredienti:"
+  riga-ingrediente: "<gray><quanti>x <ingrediente>"
+  clic-cucina: "<yellow>Clic: cucina (<porzioni>) · Shift: fino a 8 volte"
+  serve-fuoco: "<prefisso><red>Avvicinati a un falò acceso, a una fornace o a un affumicatore."
+  mancano-ingredienti: "<prefisso><red>Ti mancano degli ingredienti."
+  cucinato: "<prefisso><green>Cucinato: <white><quanti>x <piatto>"
+  non-qui: "<prefisso><red>Qui non puoi cucinare."

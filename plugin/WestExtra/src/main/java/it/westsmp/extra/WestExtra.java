@@ -14,6 +14,7 @@ public final class WestExtra extends WestPlugin {
     private Sedie sedie;
     private Danni danni;
     private Booster booster;
+    private Riavvii riavvii;
 
     @Override
     protected void avvia() {
@@ -31,6 +32,10 @@ public final class WestExtra extends WestPlugin {
         comandoGiocatore("danni", (p, a) -> danni.cambia(p), (s, a) -> List.of());
         comandoGiocatore("bottiglia", bottiglie::comando, (s, a) -> a.length == 1 ? List.of("tutto") : List.of());
         comando("booster", booster::comando, (s, a) -> a.length == 1 ? List.of("compra") : List.of());
+        riavvii = new Riavvii(this);
+        comando("riavvio", riavvii::comando, (s, a) -> a.length == 1 && s.hasPermission("westextra.admin")
+                ? List.of("5", "10", "30", "annulla") : List.of());
+        getServer().getScheduler().runTaskTimer(this, riavvii::tic, 20L, 20L);
         comando("westextra", new ComandoReload(this));
         getServer().getScheduler().runTaskTimer(this, booster::aggiorna, 20L, 20L);
     }
@@ -42,6 +47,9 @@ public final class WestExtra extends WestPlugin {
 
     @Override
     public void onDisable() {
+        if (riavvii != null) {
+            riavvii.chiudi();
+        }
         if (sedie != null) {
             sedie.spegni();
         }

@@ -3,6 +3,46 @@ versione: 1
 piccole-maiuscole: true
 prefisso: "<gradient:#ff9a3c:#ffd56b><bold>WestSMP</bold></gradient> <dark_gray>» "
 
+# Collezioni: si consegnano gli oggetti (spariscono) e a set completo arriva il premio.
+collezioni:
+  titolo: "<dark_gray>Collezioni"
+  insiemi:
+    minerali:
+      nome: "<aqua><bold>Collezione del minatore"
+      icona: DIAMOND
+      oggetti: ["COAL:64", "COPPER_INGOT:64", "IRON_INGOT:64", "GOLD_INGOT:32", "REDSTONE:64", "LAPIS_LAZULI:32", "DIAMOND:16", "EMERALD:8"]
+      premio:
+        soldi: 6000
+        comandi: ["westcasse:chiave dai {player} epico 1"]
+    pesci:
+      nome: "<blue><bold>Collezione del pescatore"
+      icona: COD
+      oggetti: ["COD:32", "SALMON:24", "TROPICAL_FISH:4", "PUFFERFISH:8"]
+      premio:
+        soldi: 3500
+        comandi: ["westcasse:chiave dai {player} raro 1"]
+    campi:
+      nome: "<yellow><bold>Collezione del contadino"
+      icona: WHEAT
+      oggetti: ["WHEAT:128", "CARROT:128", "POTATO:128", "BEETROOT:64", "PUMPKIN:64", "MELON_SLICE:128", "SUGAR_CANE:128", "APPLE:16"]
+      premio:
+        soldi: 3000
+        comandi: ["westcasse:chiave dai {player} raro 1"]
+    caccia:
+      nome: "<red><bold>Collezione del cacciatore"
+      icona: BONE
+      oggetti: ["ROTTEN_FLESH:64", "BONE:64", "STRING:48", "GUNPOWDER:32", "SPIDER_EYE:16", "ENDER_PEARL:16", "SLIME_BALL:16", "BLAZE_ROD:8"]
+      premio:
+        soldi: 5000
+        comandi: ["westcasse:chiave dai {player} raro 2"]
+    nether:
+      nome: "<dark_red><bold>Collezione del Nether"
+      icona: ANCIENT_DEBRIS
+      oggetti: ["ANCIENT_DEBRIS:4", "QUARTZ:64", "GLOWSTONE_DUST:64", "MAGMA_CREAM:16", "NETHER_WART:64", "GHAST_TEAR:2"]
+      premio:
+        soldi: 10000
+        comandi: ["westcasse:chiave dai {player} epico 1"]
+
 abilita:
   livello-massimo: 50
   # soldi al passaggio di livello, moltiplicati per il livello
@@ -558,3 +598,7 @@ messaggi:
   voto-progresso: "<prefisso><gray>Vote party: <white><voti><gray>/<white><soglia>"
   voto-registrato: "<prefisso><green>Voto di <white><giocatore> <green>registrato."
   uso-votoricevuto: "<prefisso><red>Usa /votoricevuto NOME [sito] con un giocatore già entrato."
+  collezione-consegnati: "<prefisso><green>Consegnati <white><quanti> <green>oggetti alla collezione."
+  collezione-niente: "<prefisso><red>Non hai oggetti che servono a questa collezione."
+  collezione-completata: "<prefisso><white><giocatore> <gold>ha completato la <white><collezione><gold>!"
+  collezione-non-qui: "<prefisso><red>Qui non puoi consegnare oggetti."

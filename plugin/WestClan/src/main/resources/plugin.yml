@@ -15,6 +15,10 @@ commands:
   westclan:
     description: Ricarica il plugin
     permission: westclan.admin
+  guerra:
+    description: Guerre tra clan per i territori
+    aliases: [guerre, territori]
+    permission: westclan.usa
 permissions:
   westclan.usa:
     default: true
